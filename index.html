@@ -2,8 +2,11 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IMPÉRIO LANCHES | HAMBURGUERIA ARTESANAL & COMBOS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Império Lanches | Hamburgueria Artesanal & Combos</title>
+  <link rel="icon" type="image/jpeg" href="./img/Logo Imperio.jpeg" />
+  <link rel="icon" type="image/png" href="./img/Logo Imperio.png" />
+  <link rel="apple-touch-icon" href="./img/Logo Imperio.jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -23,17 +26,8 @@
       --border: rgba(255, 255, 255, 0.09);
       --border-gold: rgba(251, 191, 36, 0.45);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background-color: var(--bg);
@@ -43,16 +37,9 @@
       padding-bottom: 120px;
       position: relative;
       overflow-x: hidden;
+      -webkit-tap-highlight-color: rgba(251, 191, 36, 0.2);
     }
-
-    .bg-stage {
-      position: fixed;
-      inset: 0;
-      z-index: -3;
-      overflow: hidden;
-      background: #07080c;
-    }
-
+    .bg-stage { position: fixed; inset: 0; z-index: -3; overflow: hidden; background: #07080c; }
     .bg-slide {
       position: absolute;
       inset: -4%;
@@ -62,26 +49,9 @@
       transform: scale(1);
       transition: opacity 1.4s ease, transform 9s ease;
     }
-
-    .bg-slide.active {
-      opacity: 0.36;
-      transform: scale(1.08);
-    }
-
-    .bg-video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.38;
-      display: none;
-    }
-
-    .bg-video.active {
-      display: block;
-    }
-
+    .bg-slide.active { opacity: 0.36; transform: scale(1.08); }
+    .bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.38; display: none; }
+    .bg-video.active { display: block; }
     .cyber-grid {
       position: fixed;
       inset: 0;
@@ -93,7 +63,6 @@
       background-size: 44px 44px;
       mask-image: radial-gradient(circle at 50% 20%, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.25) 85%);
     }
-
     .bg-overlay {
       position: fixed;
       inset: 0;
@@ -104,7 +73,6 @@
         radial-gradient(circle at 85% 25%, rgba(56, 189, 248, 0.08), transparent 45%),
         linear-gradient(180deg, rgba(7, 8, 12, 0.72) 0%, rgba(7, 8, 12, 0.9) 60%, rgba(7, 8, 12, 0.98) 100%);
     }
-
     .top-hud {
       position: sticky;
       top: 0;
@@ -113,7 +81,6 @@
       background: rgba(10, 12, 18, 0.78);
       border-bottom: 1px solid rgba(251, 191, 36, 0.18);
     }
-
     .top-hud-inner {
       max-width: 1080px;
       margin: 0 auto;
@@ -123,7 +90,6 @@
       justify-content: space-between;
       gap: 12px;
     }
-
     .hud-brand {
       display: flex;
       align-items: center;
@@ -132,62 +98,37 @@
       font-size: 1.45rem;
       letter-spacing: 0.06em;
       color: var(--gold-bright);
+      min-width: 0;
     }
-
     .hud-tag {
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      font-size: 0.7rem;
+      font-weight: 700;
       padding: 3px 8px;
       border-radius: 6px;
       background: rgba(251, 191, 36, 0.14);
       color: var(--gold-bright);
       border: 1px solid rgba(251, 191, 36, 0.3);
+      white-space: nowrap;
     }
-
-    .hud-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .hud-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .hud-btn {
       background: rgba(255, 255, 255, 0.05);
       color: var(--text);
       border: 1px solid var(--border);
       padding: 7px 13px;
       border-radius: 10px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
       text-decoration: none;
       transition: all 0.2s ease;
+      white-space: nowrap;
     }
-
-    .hud-btn:hover {
-      border-color: var(--border-gold);
-      color: var(--gold-bright);
-      transform: translateY(-1px);
-    }
-
-    .hud-btn.wa {
-      background: rgba(34, 197, 94, 0.16);
-      border-color: rgba(34, 197, 94, 0.4);
-      color: #4ade80;
-    }
-
-    .hud-btn.wa:hover {
-      background: rgba(34, 197, 94, 0.26);
-    }
-
-    .hero {
-      position: relative;
-      padding: 36px 20px 30px;
-    }
-
+    .hud-btn:hover { border-color: var(--border-gold); color: var(--gold-bright); transform: translateY(-1px); }
+    .hud-btn.wa { background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.4); color: #4ade80; }
+    .hud-btn.wa:hover { background: rgba(34, 197, 94, 0.26); }
+    .hero { position: relative; padding: 36px 20px 30px; }
     .hero-card {
       max-width: 880px;
       margin: 0 auto;
@@ -207,7 +148,6 @@
       position: relative;
       overflow: hidden;
     }
-
     .hero-card::after {
       content: "";
       position: absolute;
@@ -218,7 +158,6 @@
       background: linear-gradient(90deg, transparent, var(--gold-bright), var(--cyan), var(--gold-bright), transparent);
       opacity: 0.75;
     }
-
     .logo-ring {
       width: 128px;
       height: 128px;
@@ -233,16 +172,7 @@
       justify-content: center;
       overflow: hidden;
     }
-
-    .brand-logo {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-      background: #141417;
-    }
-
+    .brand-logo { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; background: #141417; }
     .logo-fallback {
       width: 100%;
       height: 100%;
@@ -259,38 +189,21 @@
       letter-spacing: 0.06em;
       padding: 8px;
     }
-
-    .logo-fallback .crown {
-      font-size: 1rem;
-      margin-bottom: 2px;
-      color: var(--gold-bright);
-    }
-
-    .logo-fallback strong {
-      font-size: 1.75rem;
-      color: #ffffff;
-    }
-
-    .logo-fallback span {
-      font-size: 0.95rem;
-      color: var(--gold-bright);
-    }
-
+    .logo-fallback .crown { font-size: 1rem; margin-bottom: 2px; color: var(--gold-bright); }
+    .logo-fallback strong { font-size: 1.75rem; color: #ffffff; }
+    .logo-fallback span { font-size: 0.95rem; color: var(--gold-bright); }
     .status-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      font-size: 0.78rem;
+      font-weight: 700;
       background: rgba(34, 197, 94, 0.14);
       color: #4ade80;
       border: 1px solid rgba(34, 197, 94, 0.38);
     }
-
     .status-dot {
       width: 8px;
       height: 8px;
@@ -299,87 +212,48 @@
       box-shadow: 0 0 12px #22c55e;
       animation: pulse 2s infinite;
     }
-
     @keyframes pulse {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.3); opacity: 0.65; }
     }
-
-    .hero h1 {
-      font-family: "Bebas Neue", sans-serif;
-      font-size: clamp(3rem, 7.2vw, 4.4rem);
-      letter-spacing: 0.05em;
-      line-height: 0.98;
-      color: var(--text);
-    }
-
+    .hero h1 { font-family: "Bebas Neue", sans-serif; font-size: clamp(3rem, 7.2vw, 4.4rem); letter-spacing: 0.05em; line-height: 0.98; color: var(--text); }
     .hero h1 span {
       background: linear-gradient(90deg, var(--gold-bright), var(--gold));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-
-    .hero-sub {
-      color: var(--muted);
-      max-width: 560px;
-      font-size: 0.96rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 8px;
-    }
-
+    .hero-sub { color: var(--muted); max-width: 560px; font-size: 0.98rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; width: 100%; }
     .btn-primary-hero {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
       color: #09090b;
       text-decoration: none;
       font-weight: 800;
-      font-size: 0.88rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-size: 0.9rem;
       padding: 12px 22px;
       border-radius: 12px;
       transition: transform 0.18s ease, box-shadow 0.18s ease;
       box-shadow: 0 8px 22px rgba(245, 158, 11, 0.28);
+      text-align: center;
     }
-
-    .btn-primary-hero:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.4);
-    }
-
+    .btn-primary-hero:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(245, 158, 11, 0.4); }
     .btn-wa-hero {
       background: linear-gradient(135deg, #4ade80, var(--whatsapp-hover));
       color: #052e16;
       text-decoration: none;
       font-weight: 800;
-      font-size: 0.88rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-size: 0.9rem;
       padding: 12px 22px;
       border-radius: 12px;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       transition: transform 0.18s ease, box-shadow 0.18s ease;
       box-shadow: 0 8px 22px rgba(34, 197, 94, 0.28);
     }
-
-    .btn-wa-hero:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(34, 197, 94, 0.42);
-    }
-
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 24px 18px;
-    }
-
+    .btn-wa-hero:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(34, 197, 94, 0.42); }
+    .container { max-width: 1080px; margin: 0 auto; padding: 24px 18px; }
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -393,13 +267,15 @@
       margin-bottom: 28px;
       backdrop-filter: blur(12px);
     }
-
     .tabs {
       display: flex;
       gap: 8px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      max-width: 100%;
     }
-
+    .tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
       background: rgba(255, 255, 255, 0.04);
       color: var(--muted);
@@ -407,32 +283,15 @@
       padding: 9px 16px;
       border-radius: 11px;
       cursor: pointer;
-      font-weight: 800;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-weight: 700;
+      font-size: 0.84rem;
       white-space: nowrap;
       transition: all 0.2s ease;
+      flex-shrink: 0;
     }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #09090b;
-      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.25);
-    }
-
-    .tab-btn:hover:not(.active) {
-      color: var(--text);
-      border-color: var(--border-gold);
-    }
-
-    .search-box {
-      position: relative;
-      flex: 1;
-      min-width: 220px;
-      max-width: 320px;
-    }
-
+    .tab-btn.active { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: #09090b; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.25); }
+    .tab-btn:hover:not(.active) { color: var(--text); border-color: var(--border-gold); }
+    .search-box { position: relative; flex: 1; min-width: 220px; max-width: 320px; }
     .search-box input {
       width: 100%;
       padding: 10px 14px;
@@ -440,33 +299,13 @@
       border: 1px solid var(--border);
       background: rgba(9, 10, 15, 0.88);
       color: var(--text);
-      font-size: 0.9rem;
+      font-size: 16px;
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-
-    .search-box input:focus {
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.14);
-    }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-    }
-
-    .section-title {
-      font-family: "Bebas Neue", sans-serif;
-      font-size: 2.1rem;
-      letter-spacing: 0.04em;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .search-box input:focus { border-color: var(--gold-bright); box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.14); }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .section-title { font-family: "Bebas Neue", sans-serif; font-size: 2.1rem; letter-spacing: 0.04em; color: var(--text); display: flex; align-items: center; gap: 10px; }
     .section-title::before {
       content: "";
       width: 6px;
@@ -475,24 +314,17 @@
       background: linear-gradient(180deg, var(--gold-bright), var(--gold-dark));
       box-shadow: 0 0 12px rgba(251, 191, 36, 0.5);
     }
-
     .count-pill {
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
+      font-size: 0.8rem;
+      font-weight: 700;
       color: var(--gold-bright);
       background: rgba(251, 191, 36, 0.08);
       border: 1px solid rgba(251, 191, 36, 0.25);
       padding: 5px 12px;
       border-radius: 999px;
+      white-space: nowrap;
     }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 22px;
-    }
-
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 22px; }
     .card {
       --mx: 50%;
       --my: 50%;
@@ -506,7 +338,6 @@
       position: relative;
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-
     .card::before {
       content: "";
       position: absolute;
@@ -517,44 +348,12 @@
       transition: opacity 0.25s ease;
       z-index: 1;
     }
-
-    .card:hover::before {
-      opacity: 1;
-    }
-
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: var(--border-gold);
-      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.72), 0 0 24px rgba(245, 158, 11, 0.12);
-    }
-
-    .img-wrap {
-      position: relative;
-      height: 235px;
-      background: #12141c;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.45s ease;
-    }
-
-    .card:hover .img-wrap img {
-      transform: scale(1.06);
-    }
-
-    .img-gradient {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 45%, rgba(16, 18, 25, 0.94) 100%);
-      pointer-events: none;
-    }
-
+    .card:hover::before { opacity: 1; }
+    .card:hover { transform: translateY(-6px); border-color: var(--border-gold); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.72), 0 0 24px rgba(245, 158, 11, 0.12); }
+    .img-wrap { position: relative; height: 235px; background: #12141c; overflow: hidden; cursor: pointer; }
+    .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
+    .card:hover .img-wrap img { transform: scale(1.06); }
+    .img-gradient { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 45%, rgba(16, 18, 25, 0.94) 100%); pointer-events: none; }
     .badge {
       position: absolute;
       top: 12px;
@@ -562,15 +361,12 @@
       z-index: 2;
       padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      font-size: 0.74rem;
+      font-weight: 700;
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
       color: #09090b;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
     }
-
     .btn-zoom {
       position: absolute;
       bottom: 12px;
@@ -581,20 +377,13 @@
       border: 1px solid rgba(255, 255, 255, 0.2);
       padding: 6px 11px;
       border-radius: 9px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
+      font-size: 0.76rem;
+      font-weight: 700;
       cursor: pointer;
       backdrop-filter: blur(6px);
       transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
-
-    .btn-zoom:hover {
-      background: var(--gold-bright);
-      color: #09090b;
-      border-color: var(--gold-bright);
-    }
-
+    .btn-zoom:hover { background: var(--gold-bright); color: #09090b; border-color: var(--gold-bright); }
     .img-placeholder {
       width: 100%;
       height: 100%;
@@ -605,76 +394,18 @@
       padding: 16px;
       text-align: center;
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       gap: 6px;
     }
-
-    .img-placeholder code {
-      color: var(--gold-bright);
-      background: rgba(0, 0, 0, 0.55);
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-
-    .card-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      justify-content: space-between;
-      gap: 16px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .card-title {
-      font-size: 1.14rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      color: var(--text);
-      margin-bottom: 6px;
-      cursor: pointer;
-      transition: color 0.2s ease;
-    }
-
-    .card-title:hover {
-      color: var(--gold-bright);
-    }
-
-    .card-desc {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .card-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-
-    .price-box {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .price-label {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      font-weight: 800;
-    }
-
-    .price {
-      font-size: 1.32rem;
-      font-weight: 800;
-      color: var(--gold-bright);
-    }
-
+    .img-placeholder code { color: var(--gold-bright); background: rgba(0, 0, 0, 0.55); padding: 3px 8px; border-radius: 6px; }
+    .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 16px; position: relative; z-index: 2; }
+    .card-title { font-size: 1.14rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; color: var(--text); margin-bottom: 6px; cursor: pointer; transition: color 0.2s ease; }
+    .card-title:hover { color: var(--gold-bright); }
+    .card-desc { font-size: 0.9rem; color: var(--muted); }
+    .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .price-box { display: flex; flex-direction: column; }
+    .price-label { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+    .price { font-size: 1.32rem; font-weight: 800; color: var(--gold-bright); }
     .btn-add {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
       color: #09090b;
@@ -682,23 +413,73 @@
       padding: 11px 16px;
       border-radius: 12px;
       font-weight: 800;
-      font-size: 0.84rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+      font-size: 0.86rem;
       cursor: pointer;
       transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
     }
-
-    .btn-add:hover {
-      filter: brightness(1.07);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 18px rgba(251, 191, 36, 0.28);
+    .btn-add:hover { filter: brightness(1.07); transform: translateY(-1px); box-shadow: 0 8px 18px rgba(251, 191, 36, 0.28); }
+    .btn-add:active { transform: scale(0.97); }
+    .feedback-section { margin-top: 44px; }
+    .feedback-card {
+      background: var(--surface);
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
     }
-
-    .btn-add:active {
-      transform: scale(0.97);
+    .feedback-sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+    .stars-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .star-btn {
+      background: rgba(9, 10, 15, 0.9);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 1.55rem;
+      line-height: 1;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
     }
-
+    .star-btn:hover { transform: translateY(-2px); border-color: var(--border-gold); color: var(--gold-bright); }
+    .star-btn.active { background: rgba(251, 191, 36, 0.16); border-color: var(--gold-bright); color: var(--gold-bright); box-shadow: 0 0 14px rgba(251, 191, 36, 0.22); }
+    .rating-label { font-size: 0.86rem; font-weight: 700; color: var(--gold-bright); margin-left: 6px; }
+    .feedback-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
+    .btn-feedback-send {
+      background: linear-gradient(135deg, #4ade80, var(--whatsapp-hover));
+      color: #052e16;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(34, 197, 94, 0.25);
+    }
+    .btn-feedback-send:hover { filter: brightness(1.06); }
+    .privacy-note { font-size: 0.8rem; color: var(--muted); }
+    .admin-trigger {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      margin-top: 12px;
+    }
+    .admin-trigger:hover { color: var(--gold-bright); }
+    .admin-entry {
+      background: rgba(9, 10, 15, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .admin-entry-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--gold-bright); font-weight: 700; margin-bottom: 4px; }
+    .admin-entry-msg { font-size: 0.9rem; color: var(--text); white-space: pre-line; }
     .toast {
       position: fixed;
       top: 66px;
@@ -710,20 +491,14 @@
       padding: 12px 16px;
       border-radius: 14px;
       font-size: 0.86rem;
-      font-weight: 800;
-      text-transform: uppercase;
+      font-weight: 700;
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.7);
       transform: translateY(-20px);
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s ease;
     }
-
-    .toast.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
-
+    .toast.show { transform: translateY(0); opacity: 1; }
     .cart-bar {
       position: fixed;
       bottom: 20px;
@@ -738,44 +513,21 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       font-weight: 800;
-      text-transform: uppercase;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       box-shadow: 0 16px 38px rgba(0, 0, 0, 0.82), 0 0 24px rgba(251, 191, 36, 0.3);
       cursor: pointer;
       z-index: 90;
       transition: transform 0.2s ease;
     }
-
-    .cart-bar:hover {
-      transform: translateX(-50%) translateY(-2px);
-    }
-
-    .cart-bar.hidden {
-      display: none;
-    }
-
-    .cart-badge {
-      background: #09090b;
-      color: var(--gold-bright);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-    }
-
-    .wa-float-wrap {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 95;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 10px;
-    }
-
+    .cart-bar:hover { transform: translateX(-50%) translateY(-2px); }
+    .cart-bar.hidden { display: none; }
+    .cart-badge { background: #09090b; color: var(--gold-bright); padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; white-space: nowrap; }
+    .wa-float-wrap { position: fixed; bottom: 20px; right: 20px; z-index: 95; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
     .wa-popover {
       width: 268px;
+      max-width: calc(100vw - 32px);
       background: var(--surface-elevated);
       border: 1px solid rgba(34, 197, 94, 0.45);
       border-radius: 18px;
@@ -786,24 +538,9 @@
       gap: 10px;
       backdrop-filter: blur(12px);
     }
-
-    .wa-popover.open {
-      display: flex;
-    }
-
-    .wa-popover-title {
-      font-size: 0.8rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: #4ade80;
-      letter-spacing: 0.04em;
-    }
-
-    .wa-popover-text {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
+    .wa-popover.open { display: flex; }
+    .wa-popover-title { font-size: 0.84rem; font-weight: 800; color: #4ade80; }
+    .wa-popover-text { font-size: 0.84rem; color: var(--muted); }
     .wa-popover-link {
       display: flex;
       align-items: center;
@@ -813,14 +550,12 @@
       color: #052e16;
       text-decoration: none;
       font-weight: 800;
-      font-size: 0.82rem;
-      text-transform: uppercase;
+      font-size: 0.84rem;
       padding: 10px 12px;
       border-radius: 11px;
       border: none;
       cursor: pointer;
     }
-
     .wa-float-btn {
       width: 58px;
       height: 58px;
@@ -836,33 +571,14 @@
       animation: waGlow 2.4s infinite;
       transition: transform 0.2s ease;
     }
-
-    .wa-float-btn:hover {
-      transform: scale(1.07);
-    }
-
+    .wa-float-btn:hover { transform: scale(1.07); }
     @keyframes waGlow {
       0% { box-shadow: 0 12px 28px rgba(34, 197, 94, 0.42), 0 0 0 0 rgba(34, 197, 94, 0.45); }
       70% { box-shadow: 0 12px 28px rgba(34, 197, 94, 0.42), 0 0 0 14px rgba(34, 197, 94, 0); }
       100% { box-shadow: 0 12px 28px rgba(34, 197, 94, 0.42), 0 0 0 0 rgba(34, 197, 94, 0); }
     }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.84);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.84); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--surface-elevated);
       border: 1px solid var(--border-gold);
@@ -872,163 +588,48 @@
       padding: 24px;
       max-height: 90vh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
     }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .modal-header h2 {
-      font-size: 1.2rem;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-
-    .close-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      font-size: 1.3rem;
-      cursor: pointer;
-    }
-
-    .detail-img {
+    .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .modal-header h2 { font-size: 1.2rem; font-weight: 800; }
+    .close-btn { background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: var(--text); width: 38px; height: 38px; border-radius: 10px; font-size: 1.3rem; cursor: pointer; flex-shrink: 0; }
+    .detail-img { width: 100%; max-height: 280px; object-fit: cover; border-radius: 16px; margin-bottom: 14px; border: 1px solid var(--border); }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .qty-controls { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .qty-btn { width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.06); color: var(--text); font-weight: 800; font-size: 1rem; cursor: pointer; }
+    .form-group { margin-top: 14px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea {
       width: 100%;
-      max-height: 280px;
-      object-fit: cover;
-      border-radius: 16px;
-      margin-bottom: 14px;
-      border: 1px solid var(--border);
-    }
-
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .qty-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .form-group {
-      margin-top: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 11px 14px;
+      padding: 12px 14px;
       border-radius: 11px;
       border: 1px solid var(--border);
       background: rgba(9, 10, 15, 0.92);
       color: var(--text);
-      font-size: 0.92rem;
+      font-size: 16px;
       outline: none;
     }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--gold-bright);
-    }
-
-    .cep-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .cep-row input {
-      flex: 1;
-    }
-
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold-bright); }
+    .cep-row { display: flex; gap: 8px; }
+    .cep-row input { flex: 1; min-width: 0; }
     .btn-cep {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
       color: #09090b;
       border: none;
       padding: 0 14px;
+      min-height: 44px;
       border-radius: 11px;
       font-weight: 800;
-      font-size: 0.8rem;
-      text-transform: uppercase;
+      font-size: 0.82rem;
       cursor: pointer;
       white-space: nowrap;
     }
-
-    .fee-box {
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: rgba(9, 10, 15, 0.8);
-      border: 1px solid var(--border-gold);
-    }
-
-    .fee-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .fee-line:last-child {
-      margin-bottom: 0;
-    }
-
-    .fee-status {
-      font-size: 0.78rem;
-      color: var(--gold-bright);
-      font-weight: 700;
-      margin-top: 4px;
-    }
-
-    .total-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 1.25rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      margin: 20px 0 16px;
-      color: var(--gold-bright);
-    }
-
+    .fee-box { margin-top: 16px; padding: 14px 16px; border-radius: 16px; background: rgba(9, 10, 15, 0.8); border: 1px solid var(--border-gold); }
+    .fee-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; }
+    .fee-line:last-child { margin-bottom: 0; }
+    .fee-status { font-size: 0.8rem; color: var(--gold-bright); font-weight: 600; margin-top: 4px; }
+    .total-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 1.25rem; font-weight: 800; margin: 20px 0 16px; color: var(--gold-bright); }
     .btn-whatsapp {
       width: 100%;
       background: linear-gradient(135deg, #4ade80, var(--whatsapp-hover));
@@ -1038,42 +639,71 @@
       border-radius: 13px;
       font-size: 0.94rem;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
       cursor: pointer;
       box-shadow: 0 10px 24px rgba(34, 197, 94, 0.28);
     }
-
-    .btn-whatsapp:hover {
-      filter: brightness(1.06);
-    }
-
+    .btn-whatsapp:hover { filter: brightness(1.06); }
     footer {
       text-align: center;
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       padding: 28px 18px;
       border-top: 1px solid var(--border);
       background: rgba(7, 8, 12, 0.92);
       backdrop-filter: blur(8px);
     }
-
     @media (max-width: 640px) {
+      body { padding-bottom: 145px; }
+      .top-hud-inner { padding: 8px 12px; gap: 8px; }
+      .hud-brand { font-size: 1.2rem; gap: 6px; }
+      .hud-tag { display: none; }
+      .hud-actions { gap: 5px; }
+      .hud-btn { padding: 6px 9px; font-size: 0.74rem; border-radius: 8px; }
+      .hero { padding: 20px 14px 18px; }
+      .hero-card { padding: 24px 16px; border-radius: 22px; gap: 10px; }
+      .logo-ring { width: 104px; height: 104px; }
+      .hero-sub { font-size: 0.9rem; }
+      .hero-actions { flex-direction: column; gap: 10px; }
+      .btn-primary-hero, .btn-wa-hero { width: 100%; padding: 12px 16px; font-size: 0.86rem; }
+      .container { padding: 14px 14px; }
+      .toolbar { padding: 12px; gap: 10px; margin-bottom: 20px; border-radius: 16px; }
+      .search-box { max-width: 100%; width: 100%; min-width: 0; }
+      .section-title { font-size: 1.75rem; }
+      .grid { grid-template-columns: 1fr; gap: 16px; }
+      .img-wrap { height: 205px; }
+      .card-body { padding: 16px; gap: 12px; }
+      .card-title { font-size: 1.06rem; }
+      .price { font-size: 1.2rem; }
+      .btn-add { padding: 11px 14px; font-size: 0.82rem; }
+      .feedback-card { padding: 18px 16px; border-radius: 18px; }
+      .star-btn { width: 44px; height: 44px; font-size: 1.35rem; }
+      .btn-feedback-send { width: 100%; }
+      .toast { top: 58px; right: 12px; left: 12px; text-align: center; font-size: 0.8rem; }
       .cart-bar {
-        width: calc(100% - 96px);
-        left: 16px;
+        width: calc(100% - 92px);
+        left: 14px;
+        bottom: 16px;
         transform: none;
-        padding: 14px 16px;
+        padding: 12px 14px;
+        font-size: 0.8rem;
+        border-radius: 15px;
       }
-
-      .cart-bar:hover {
-        transform: translateY(-2px);
-      }
+      .cart-bar:hover { transform: translateY(-2px); }
+      .cart-badge { font-size: 0.72rem; padding: 3px 8px; }
+      .wa-float-wrap { bottom: 16px; right: 14px; }
+      .wa-float-btn { width: 52px; height: 52px; }
+      .modal-backdrop { padding: 10px; align-items: flex-end; }
+      .modal { padding: 18px 16px; border-radius: 20px; max-height: 92vh; }
+      .total-row { font-size: 1.08rem; }
+      .cep-row { flex-direction: column; }
+      .btn-cep { width: 100%; }
+    }
+    @media (max-width: 400px) {
+      .cart-bar span:nth-child(2) { display: none; }
     }
   </style>
 </head>
 <body>
-
   <div class="bg-stage" aria-hidden="true">
     <video id="bg-video" class="bg-video active" autoplay loop muted playsinline>
       <source src="./img/Hambúrguer em Chamas_ Animação Cinematogr.mp4" type="video/mp4" />
@@ -1088,58 +718,39 @@
   <nav class="top-hud" aria-label="Navegação rápida">
     <div class="top-hud-inner">
       <div class="hud-brand">
-        <span>IMPÉRIO LANCHES</span>
-        <span class="hud-tag">DELIVERY PRO</span>
+        <span>Império Lanches</span>
+        <span class="hud-tag">Delivery Pro</span>
       </div>
       <div class="hud-actions">
-        <a href="#cardapio" class="hud-btn">CARDÁPIO</a>
-        <button type="button" class="hud-btn" onclick="openCart()">CARRINHO</button>
-        <a
-          href="https://wa.me/5511946295309?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Imp%C3%A9rio%20Lanches!"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hud-btn wa"
-        >
-          WHATSAPP
-        </a>
+        <a href="#cardapio" class="hud-btn">Cardápio</a>
+        <button type="button" class="hud-btn" onclick="openCart()">Carrinho</button>
+        <a href="https://wa.me/5511946295309" target="_blank" rel="noopener noreferrer" class="hud-btn wa">WhatsApp</a>
       </div>
     </div>
   </nav>
 
-  <div id="toast" class="toast">ITEM ADICIONADO AO PEDIDO!</div>
+  <div id="toast" class="toast">Item adicionado ao pedido!</div>
 
   <header class="hero">
     <div class="hero-card">
       <div class="logo-ring" id="logo-ring">
-        <img
-          id="brand-logo-img"
-          class="brand-logo"
-          src="./img/Logo Imperio.jpeg"
-          alt="LOGO IMPÉRIO LANCHES"
-          data-fallback-attempt="0"
-          onerror="tryLogoFallback(this);"
-        />
+        <img id="brand-logo-img" class="brand-logo" src="./img/Logo Imperio.jpeg" alt="Logo Império Lanches" data-fallback-attempt="0" onerror="tryLogoFallback(this);" />
         <div id="logo-fallback" class="logo-fallback" style="display: none;">
           <div class="crown">👑</div>
           <strong>IMPÉRIO</strong>
           <span>LANCHES</span>
         </div>
       </div>
-      <div class="status-badge"><span class="status-dot"></span> PEDIDOS ABERTOS</div>
-      <h1>IMPÉRIO <span>LANCHES</span></h1>
-      <p class="hero-sub">COMBOS CAPRICHADOS COM HAMBÚRGUERES SUCULENTOS, BATATA COMPLETA E PORÇÕES CROCANTES. MONTE SEU PEDIDO E ENVIE DIRETO NO WHATSAPP.</p>
+      <div class="status-badge"><span class="status-dot"></span> Pedidos abertos</div>
+      <h1>Império <span>Lanches</span></h1>
+      <p class="hero-sub">Combos caprichados com hambúrgueres suculentos, batata completa e porções crocantes. Monte seu pedido e envie direto no WhatsApp.</p>
       <div class="hero-actions">
-        <a href="#cardapio" class="btn-primary-hero">VER COMBOS</a>
-        <a
-          href="https://wa.me/5511946295309?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20pedido%20no%20Imp%C3%A9rio%20Lanches!"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-wa-hero"
-        >
+        <a href="#cardapio" class="btn-primary-hero">Ver combos</a>
+        <a href="https://wa.me/5511946295309" target="_blank" rel="noopener noreferrer" class="btn-wa-hero">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.76 14.02c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.19-1.58-1.19-3.01 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.57.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/>
           </svg>
-          WHATSAPP (11) 94629-5309
+          WhatsApp (11) 94629-5309
         </a>
       </div>
     </div>
@@ -1148,52 +759,98 @@
   <main id="cardapio" class="container">
     <div class="toolbar">
       <div class="tabs" role="tablist">
-        <button class="tab-btn active" onclick="filterCategory('todos', this)">TODOS OS COMBOS</button>
-        <button class="tab-btn" onclick="filterCategory('trio', this)">COMBOS TRIO</button>
-        <button class="tab-btn" onclick="filterCategory('casal', this)">COMBOS CASAL</button>
-        <button class="tab-btn" onclick="filterCategory('familia', this)">COMBOS FAMÍLIA</button>
+        <button class="tab-btn active" onclick="filterCategory('todos', this)">Todos os combos</button>
+        <button class="tab-btn" onclick="filterCategory('trio', this)">Combos trio</button>
+        <button class="tab-btn" onclick="filterCategory('casal', this)">Combos casal</button>
+        <button class="tab-btn" onclick="filterCategory('familia', this)">Combos família</button>
       </div>
       <div class="search-box">
-        <input type="text" id="search-input" placeholder="BUSCAR POR LANCHE, BACON, ONIONS..." oninput="renderMenu()" />
+        <input type="text" id="search-input" placeholder="Buscar por lanche, bacon, onions..." oninput="renderMenu()" />
       </div>
     </div>
-
     <div id="menu-container"></div>
+
+    <section id="avaliacao" class="feedback-section" aria-label="Avaliar atendimento e sugestões">
+      <div class="section-head">
+        <h2 class="section-title">Avaliar atendimento & sugestões</h2>
+        <span class="count-pill">Privado para você</span>
+      </div>
+      <div class="feedback-card">
+        <p class="feedback-sub">Como foi o atendimento? Deixe sua nota de 1 a 5 estrelas e sua sugestão. As sugestões não ficam públicas no site e vão direto para o seu WhatsApp.</p>
+
+        <div class="form-group" style="margin-top: 0;">
+          <label>Avaliar atendimento *</label>
+          <div class="stars-row" id="stars-row" role="group" aria-label="Nota de 1 a 5 estrelas">
+            <button type="button" class="star-btn active" data-star="1" onclick="setRating(1)" aria-label="1 estrela">★</button>
+            <button type="button" class="star-btn active" data-star="2" onclick="setRating(2)" aria-label="2 estrelas">★</button>
+            <button type="button" class="star-btn active" data-star="3" onclick="setRating(3)" aria-label="3 estrelas">★</button>
+            <button type="button" class="star-btn active" data-star="4" onclick="setRating(4)" aria-label="4 estrelas">★</button>
+            <button type="button" class="star-btn active" data-star="5" onclick="setRating(5)" aria-label="5 estrelas">★</button>
+            <span id="rating-text" class="rating-label">5 estrelas — Excelente</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="sugestao-nome">Seu nome (opcional)</label>
+          <input type="text" id="sugestao-nome" placeholder="Ex: Fernando" />
+        </div>
+
+        <div class="form-group">
+          <label for="sugestao-texto">Caixinha de sugestões</label>
+          <textarea id="sugestao-texto" rows="3" placeholder="Deixe sua sugestão de lanche, combo, bebida ou atendimento..."></textarea>
+        </div>
+
+        <div class="feedback-actions">
+          <span class="privacy-note">Apenas você recebe no WhatsApp. Nenhuma sugestão é exibida para outros clientes.</span>
+          <button type="button" class="btn-feedback-send" onclick="sendFeedback()">Enviar avaliação e sugestão</button>
+        </div>
+
+        <button type="button" class="admin-trigger" onclick="openAdminModal()">Ver registro privado (Admin)</button>
+      </div>
+    </section>
   </main>
 
   <div id="cart-bar" class="cart-bar hidden" onclick="openCart()">
-    <span id="cart-badge" class="cart-badge">0 ITENS</span>
-    <span>VER CARRINHO & PEDIR</span>
+    <span id="cart-badge" class="cart-badge">0 itens</span>
+    <span>Ver carrinho & pedir</span>
     <span id="cart-total-bar">R$ 0,00</span>
   </div>
 
   <div class="wa-float-wrap">
     <div id="wa-popover" class="wa-popover" role="dialog" aria-label="Atendimento WhatsApp">
-      <div class="wa-popover-title">ATENDIMENTO IMPÉRIO LANCHES</div>
-      <p class="wa-popover-text">TIRE DÚVIDAS, PEÇA COMBOS OU ENVIE SEU PEDIDO PRONTO PELO WHATSAPP.</p>
-      <a
-        href="https://wa.me/5511946295309?text=Ol%C3%A1%2C%20quero%20fazer%20um%20pedido%20no%20Imp%C3%A9rio%20Lanches!"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="wa-popover-link"
-      >
-        ABRIR CHAT NO WHATSAPP
-      </a>
-      <button type="button" class="wa-popover-link" style="background: rgba(251, 191, 36, 0.16); color: var(--gold-bright);" onclick="openCart()">
-        MONTAR PEDIDO NO CARRINHO
-      </button>
+      <div class="wa-popover-title">Atendimento Império Lanches</div>
+      <p class="wa-popover-text">Tire dúvidas, peça combos ou envie seu pedido pronto pelo WhatsApp.</p>
+      <a href="https://wa.me/5511946295309?text=Ol%C3%A1%2C%20quero%20fazer%20um%20pedido%20no%20Imp%C3%A9rio%20Lanches!" target="_blank" rel="noopener noreferrer" class="wa-popover-link">Abrir chat no WhatsApp</a>
+      <button type="button" class="wa-popover-link" style="background: rgba(251, 191, 36, 0.16); color: var(--gold-bright);" onclick="openCart()">Montar pedido no carrinho</button>
     </div>
-
-    <button
-      type="button"
-      class="wa-float-btn"
-      aria-label="Abrir opções de WhatsApp"
-      onclick="toggleWaPopover()"
-    >
+    <button type="button" class="wa-float-btn" aria-label="Abrir opções de WhatsApp" onclick="toggleWaPopover()">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.76 14.02c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.19-1.58-1.19-3.01 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.57.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/>
       </svg>
     </button>
+  </div>
+
+  <div id="admin-backdrop" class="modal-backdrop" onclick="closeAdminOutside(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Sugestões & avaliações (Privado)</h2>
+        <button class="close-btn" onclick="closeAdminModal()" aria-label="Fechar">&times;</button>
+      </div>
+      <p style="color: var(--muted); font-size: 0.86rem; margin-bottom: 12px;">
+        Este histórico fica salvo apenas neste navegador e é protegido por PIN. Para ver todas as mensagens de qualquer celular, elas também são enviadas ao seu WhatsApp.
+      </p>
+      <div id="admin-auth-box">
+        <div class="form-group" style="margin-top: 0;">
+          <label for="admin-pin-input">Digite seu PIN de acesso</label>
+          <input type="password" id="admin-pin-input" placeholder="PIN (padrão: 1999)" />
+        </div>
+        <button type="button" class="btn-add" style="width: 100%; margin-top: 12px; padding: 12px;" onclick="unlockAdminList()">Desbloquear visualização</button>
+      </div>
+      <div id="admin-entries-box" style="display: none;">
+        <div id="admin-entries-list"></div>
+        <button type="button" class="qty-btn" style="width: 100%; height: 38px; margin-top: 10px;" onclick="clearAdminEntries()">Limpar histórico local</button>
+      </div>
+    </div>
   </div>
 
   <div id="detail-backdrop" class="modal-backdrop" onclick="closeDetailOutside(event)">
@@ -1205,227 +862,205 @@
       <img id="detail-img" class="detail-img" src="" alt="" />
       <p id="detail-desc" style="color: var(--muted); font-size: 0.94rem; margin-bottom: 16px;"></p>
       <div class="total-row" style="margin: 12px 0 18px;">
-        <span>VALOR:</span>
+        <span>Valor:</span>
         <span id="detail-price">R$ 0,00</span>
       </div>
-      <button id="detail-add-btn" class="btn-add" style="width: 100%; padding: 14px;">+ ADICIONAR AO CARRINHO</button>
+      <button id="detail-add-btn" class="btn-add" style="width: 100%; padding: 14px;">+ Adicionar ao carrinho</button>
     </div>
   </div>
 
   <div id="modal-backdrop" class="modal-backdrop" onclick="closeCartOutside(event)">
     <div class="modal">
       <div class="modal-header">
-        <h2>SEU PEDIDO</h2>
+        <h2>Seu pedido</h2>
         <button class="close-btn" onclick="closeCart()" aria-label="Fechar">&times;</button>
       </div>
-
       <div id="cart-items"></div>
-
       <div class="form-group">
-        <label>SEU NOME *</label>
-        <input type="text" id="cliente-nome" placeholder="COMO PODEMOS TE CHAMAR?" />
+        <label>Seu nome *</label>
+        <input type="text" id="cliente-nome" placeholder="Como podemos te chamar?" />
       </div>
-
       <div class="form-group">
-        <label>MODALIDADE *</label>
+        <label>Modalidade *</label>
         <select id="tipo-entrega" onchange="toggleEndereco()">
-          <option value="Entrega">ENTREGA (DELIVERY)</option>
-          <option value="Retirada">RETIRAR NO LOCAL</option>
+          <option value="Entrega">Entrega (Delivery)</option>
+          <option value="Retirada">Retirar no local</option>
         </select>
       </div>
-
       <div id="grupo-entrega">
         <div class="form-group">
-          <label>CEP PARA CÁLCULO AUTOMÁTICO *</label>
+          <label>CEP para cálculo automático *</label>
           <div class="cep-row">
-            <input
-              type="text"
-              id="cliente-cep"
-              placeholder="00000-000"
-              maxlength="9"
-              oninput="formatCepInput()"
-              onblur="calculateByCep()"
-            />
-            <button type="button" class="btn-cep" onclick="calculateByCep()">CALCULAR CEP</button>
+            <input type="text" id="cliente-cep" inputmode="numeric" placeholder="00000-000" maxlength="9" oninput="formatCepInput()" onblur="calculateByCep()" />
+            <button type="button" class="btn-cep" onclick="calculateByCep()">Calcular CEP</button>
           </div>
         </div>
-
         <div class="form-group">
-          <label>ENDEREÇO COMPLETO (RUA, NÚMERO, BAIRRO) *</label>
-          <input
-            type="text"
-            id="cliente-endereco"
-            placeholder="RUA, NÚMERO E BAIRRO"
-          />
+          <label>Endereço completo (rua, número, bairro) *</label>
+          <input type="text" id="cliente-endereco" placeholder="Rua, número e bairro" />
         </div>
       </div>
-
       <div class="form-group">
-        <label>FORMA DE PAGAMENTO *</label>
+        <label>Forma de pagamento *</label>
         <select id="forma-pagamento">
-          <option value="Pix">PIX</option>
-          <option value="Cartão (Maquininha)">CARTÃO (MAQUININHA)</option>
-          <option value="Dinheiro">DINHEIRO</option>
+          <option value="Pix">Pix</option>
+          <option value="Cartão (Maquininha)">Cartão (Maquininha)</option>
+          <option value="Dinheiro">Dinheiro</option>
         </select>
       </div>
-
       <div class="form-group">
-        <label>OBSERVAÇÕES (OPCIONAL)</label>
-        <textarea id="observacoes" rows="2" placeholder="EX: SEM SALADA, CAPRICHAR NO CHEDDAR, TROCO PARA R$ 100..."></textarea>
+        <label>Observações (opcional)</label>
+        <textarea id="observacoes" rows="2" placeholder="Ex: sem salada, caprichar no cheddar, troco para R$ 100..."></textarea>
       </div>
-
       <div class="fee-box">
         <div class="fee-line">
-          <span>SUBTOTAL DOS COMBOS:</span>
+          <span>Subtotal dos combos:</span>
           <strong id="subtotal-combos">R$ 0,00</strong>
         </div>
         <div class="fee-line">
-          <span>TAXA DE ENTREGA:</span>
+          <span>Taxa de entrega:</span>
           <strong id="taxa-entrega-valor" style="color: var(--gold-bright);">R$ 5,00</strong>
         </div>
-        <div id="fee-status-text" class="fee-status">INFORME O CEP PARA CALCULAR A ENTREGA.</div>
+        <div id="fee-status-text" class="fee-status">Informe o CEP para calcular a entrega.</div>
       </div>
-
       <div class="total-row">
-        <span>TOTAL DO PEDIDO:</span>
+        <span>Total do pedido:</span>
         <span id="modal-total">R$ 0,00</span>
       </div>
-
-      <button class="btn-whatsapp" onclick="sendWhatsApp()">ENVIAR PEDIDO NO WHATSAPP</button>
+      <button class="btn-whatsapp" onclick="sendWhatsApp()">Enviar pedido no WhatsApp</button>
     </div>
   </div>
 
   <footer>
-    <strong>IMPÉRIO LANCHES</strong> • PEDIDOS DIRETOS PELO WHATSAPP: (11) 94629-5309
+    <strong>Império Lanches</strong> • Pedidos diretos pelo WhatsApp: (11) 94629-5309
   </footer>
 
   <script>
     const WHATSAPP_NUMBER = "5511946295309";
+    const ADMIN_PIN = "1999";
+    const PRIVATE_FEEDBACK_KEY = "imperio_lanches_private_feedback_v1";
     const BASE_RADIUS_KM = 1.5;
-
     const menuItems = [
-      {
-        id: 1,
-        category: "trio",
-        badge: "COXINHA CROCANTE",
-        name: "COMBO AMIGOS TURBINADO",
-        desc: "3 HAMBÚRGUER SUCULENTO + PORÇÃO COMPLETA DE FRITAS KETCHUP, MAIONESE, CHEDDAR E BACON + COXINHA CROCANTE",
-        price: 110.00,
-        img: "./img/Combo Amigos Turbinado.jpg"
-      },
-      {
-        id: 2,
-        category: "trio",
-        badge: "3 HAMBÚRGUERES",
-        name: "COMBO IMPÉRIO TRIO",
-        desc: "3 HAMBÚRGUER SUCULENTO + PORÇÃO COMPLETA DE FRITAS, KETCHUP, MAIONESE, CHEDDAR E BACON + PORÇÃO DE CALABRESA",
-        price: 99.99,
-        img: "./img/Combo Imperio Trio.jpg"
-      },
-      {
-        id: 3,
-        category: "trio",
-        badge: "ESPECIAL AMIGOS",
-        name: "COMBO AMIGOS SUPREMO",
-        desc: "HAMBÚRGUERES SUCULENTOS + BATATA FRITA COMPLETA COM CHEDDAR E BACON + ANÉIS DE CEBOLA (ONIONS) E PORÇÕES",
-        price: 119.99,
-        img: "./img/Combo amigos Supremo.jpg"
-      },
-      {
-        id: 4,
-        category: "casal",
-        badge: "3 PORÇÕES",
-        name: "COMBO CASAL BRABO 3 PORÇÕES",
-        desc: "2 HAMBÚRGUER SUCULENTO + PORÇÃO DE ONIONS + FRITAS COMPLETA KETCHUP, MAIONESE, CHEDDAR E BACON + CALABRESA",
-        price: 89.99,
-        img: "./img/Combo Casal Brabo.jpg"
-      },
-      {
-        id: 5,
-        category: "casal",
-        badge: "DESTAQUE BACON",
-        name: "COMBO CASAL SUPREMO BACON",
-        desc: "2 HAMBÚRGUER BEM SUCULENTO DE BACON + PORÇÃO DE FRITAS COMPLETA KETCHUP, MAIONESE, CHEDDAR E BACON + COXINHA",
-        price: 84.99,
-        img: "./img/Combo Casal Supremo Bacon.jpg"
-      },
-      {
-        id: 6,
-        category: "casal",
-        badge: "CLÁSSICO",
-        name: "COMBO CASAL SUCULENTO",
-        desc: "2 HAMBÚRGUER SUCULENTOS + PORÇÃO DE FRITAS COMPLETA KETCHUP, MAIONESE, CHEDDAR E BACON + NUGGETS",
-        price: 79.99,
-        img: "./img/Combo Casal Suculento.jpg"
-      },
-      {
-        id: 7,
-        category: "familia",
-        badge: "FAMÍLIA",
-        name: "COMBO FAMILIA SUPREMO",
-        desc: "HAMBÚRGUERES ARTESANAIS + BATATA FRITA COMPLETA COM CHEDDAR E BACON + PORÇÕES VARIADAS PARA A FAMÍLIA",
-        price: 149.99,
-        img: "./img/COMBO FAMILIA SUPREMO.jpg"
-      },
-      {
-        id: 8,
-        category: "familia",
-        badge: "TURBINADO",
-        name: "COMBO FAMILIA TURBINADO",
-        desc: "HAMBÚRGUERES SUCULENTOS + PORÇÃO COMPLETA DE FRITAS COM CHEDDAR E BACON + PORÇÕES CROCANTES",
-        price: 159.99,
-        img: "./img/COMBO FAMILIA TURBINADO.jpg"
-      },
-      {
-        id: 9,
-        category: "familia",
-        badge: "MEGA PORÇÃO",
-        name: "COMBO FAMILIA MONSTRO",
-        desc: "COMBO FAMÍLIA CAPRICHADO COM HAMBÚRGUERES, BATATA COMPLETA COM CHEDDAR E BACON, CALABRESA E ONIONS",
-        price: 169.99,
-        img: "./img/Combo Familia Monstro.jpg"
-      }
-    ].map(item => ({
-      ...item,
-      name: item.name.toUpperCase(),
-      desc: item.desc.toUpperCase(),
-      badge: item.badge ? item.badge.toUpperCase() : ""
-    }));
-
-    const logoCandidates = [
-      "./img/Logo Imperio.jpeg",
-      "./img/Logo Imperio.jpg",
-      "./img/Logo Imperio.png",
-      "./img/logo imperio.jpeg",
-      "./img/logo imperio.jpg"
-    ];
-
+      { id: 1, category: "trio", badge: "Coxinha crocante", name: "COMBO TRIO AMIGOS TURBINADO", desc: "3 hambúrgueres suculentos + porção completa de fritas com ketchup, maionese, cheddar e bacon + coxinha crocante", price: 110.00, img: "./img/Combo Amigos Turbinado.jpg" },
+      { id: 2, category: "trio", badge: "3 hambúrgueres", name: "COMBO TRIO IMPÉRIO", desc: "3 hambúrgueres suculentos + porção completa de fritas com ketchup, maionese, cheddar e bacon + porção de calabresa", price: 99.99, img: "./img/Combo Imperio Trio.jpg" },
+      { id: 3, category: "trio", badge: "Especial amigos", name: "COMBO TRIO AMIGOS SUPREMO", desc: "Hambúrgueres suculentos + batata frita completa com cheddar e bacon + anéis de cebola (onions) e porções", price: 119.99, img: "./img/Combo amigos Supremo.jpg" },
+      { id: 4, category: "casal", badge: "3 porções", name: "COMBO CASAL BRABO", desc: "2 hambúrgueres suculentos + porção de onions + fritas completa com ketchup, maionese, cheddar e bacon + calabresa", price: 89.99, img: "./img/Combo Casal Brabo.jpg" },
+      { id: 5, category: "casal", badge: "Destaque bacon", name: "COMBO CASAL SUPREMO BACON", desc: "2 hambúrgueres bem suculentos de bacon + porção de fritas completa com ketchup, maionese, cheddar e bacon + coxinha", price: 84.99, img: "./img/Combo Casal Supremo Bacon.jpg" },
+      { id: 6, category: "casal", badge: "Clássico", name: "COMBO CASAL SUCULENTO", desc: "2 hambúrgueres suculentos + porção de fritas completa com ketchup, maionese, cheddar e bacon + nuggets", price: 79.99, img: "./img/Combo Casal Suculento.jpg" },
+      { id: 7, category: "familia", badge: "Família", name: "COMBO FAMÍLIA SUPREMO", desc: "Hambúrgueres artesanais + batata frita completa com cheddar e bacon + porções variadas para a família", price: 149.99, img: "./img/COMBO FAMILIA SUPREMO.jpg" },
+      { id: 8, category: "familia", badge: "Turbinado", name: "COMBO FAMÍLIA TURBINADO", desc: "Hambúrgueres suculentos + porção completa de fritas com cheddar e bacon + porções crocantes", price: 159.99, img: "./img/COMBO FAMILIA TURBINADO.jpg" },
+      { id: 9, category: "familia", badge: "Mega porção", name: "COMBO FAMÍLIA MONSTRO", desc: "Combo família caprichado com hambúrgueres, batata completa com cheddar e bacon, calabresa e onions", price: 169.99, img: "./img/Combo Familia Monstro.jpg" }
+    ].map(item => ({ ...item, name: item.name.toUpperCase() }));
+    const logoCandidates = ["./img/Logo Imperio.jpeg", "./img/Logo Imperio.jpg", "./img/Logo Imperio.png", "./img/logo imperio.jpeg", "./img/logo imperio.jpg"];
+    const ratingLabels = {
+      1: "1 estrela — Precisa melhorar",
+      2: "2 estrelas — Regular",
+      3: "3 estrelas — Bom",
+      4: "4 estrelas — Muito bom",
+      5: "5 estrelas — Excelente"
+    };
+    let selectedRating = 5;
     let cart = {};
     let currentCategory = "todos";
     let toastTimer = null;
-    let deliveryState = {
-      fee: 5.00,
-      label: "UNIÃO DE VILA NOVA / LAPENA",
-      detail: "UNIÃO DE VILA NOVA E LAPENA — R$ 5,00",
-      distanceKm: null
-    };
+    let deliveryState = { fee: 5.00, label: "União de Vila Nova / Lapena", detail: "União de Vila Nova e Lapena — R$ 5,00", distanceKm: null };
 
-    function formatBRL(val) {
-      return val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    function setRating(stars) {
+      selectedRating = stars;
+      document.querySelectorAll(".star-btn").forEach(btn => {
+        const val = parseInt(btn.dataset.star || "0", 10);
+        btn.classList.toggle("active", val <= stars);
+      });
+      const txt = document.getElementById("rating-text");
+      if (txt) txt.textContent = ratingLabels[stars] || `${stars} estrelas`;
+    }
+    function savePrivateFeedbackEntry(entry) {
+      try {
+        const raw = localStorage.getItem(PRIVATE_FEEDBACK_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        list.unshift(entry);
+        localStorage.setItem(PRIVATE_FEEDBACK_KEY, JSON.stringify(list.slice(0, 100)));
+      } catch (_) {}
+    }
+    function sendFeedback() {
+      const nome = (document.getElementById("sugestao-nome").value || "").trim() || "Não informado";
+      const sugestao = (document.getElementById("sugestao-texto").value || "").trim();
+      if (!sugestao && !selectedRating) {
+        alert("Escolha uma nota ou escreva uma sugestão.");
+        return;
+      }
+      const entry = {
+        date: new Date().toLocaleString("pt-BR"),
+        name: nome,
+        stars: selectedRating,
+        suggestion: sugestao || "Sem sugestão escrita (apenas avaliação)"
+      };
+      savePrivateFeedbackEntry(entry);
+
+      let msg = `*Avaliação & Sugestão — Império Lanches*\n\n`;
+      msg += `*Nota do atendimento:* ${"★".repeat(selectedRating)}${"☆".repeat(5 - selectedRating)} (${selectedRating}/5)\n`;
+      msg += `*Cliente:* ${nome}\n`;
+      if (sugestao) {
+        msg += `*Sugestão:* ${sugestao}\n`;
+      }
+      document.getElementById("sugestao-texto").value = "";
+      showToast("Avaliação pronta para envio no WhatsApp!");
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+    function openAdminModal() {
+      document.getElementById("admin-pin-input").value = "";
+      document.getElementById("admin-auth-box").style.display = "block";
+      document.getElementById("admin-entries-box").style.display = "none";
+      document.getElementById("admin-backdrop").classList.add("open");
+    }
+    function closeAdminModal() { document.getElementById("admin-backdrop").classList.remove("open"); }
+    function closeAdminOutside(e) { if (e.target.id === "admin-backdrop") closeAdminModal(); }
+    function unlockAdminList() {
+      const pin = document.getElementById("admin-pin-input").value.trim();
+      if (pin !== ADMIN_PIN) {
+        alert("PIN incorreto.");
+        return;
+      }
+      document.getElementById("admin-auth-box").style.display = "none";
+      document.getElementById("admin-entries-box").style.display = "block";
+      renderAdminEntries();
+    }
+    function renderAdminEntries() {
+      const box = document.getElementById("admin-entries-list");
+      let list = [];
+      try {
+        const raw = localStorage.getItem(PRIVATE_FEEDBACK_KEY);
+        list = raw ? JSON.parse(raw) : [];
+      } catch (_) { list = []; }
+      if (!list.length) {
+        box.innerHTML = `<p style="color: var(--muted); font-size: 0.88rem; padding: 10px 0;">Nenhuma avaliação ou sugestão registrada neste navegador ainda.</p>`;
+        return;
+      }
+      box.innerHTML = list.map(item => `
+        <div class="admin-entry">
+          <div class="admin-entry-top">
+            <span>${"★".repeat(item.stars || 5)} (${item.stars || 5}/5) • ${item.name || "Cliente"}</span>
+            <span style="color: var(--muted); font-weight: 500;">${item.date || ""}</span>
+          </div>
+          <div class="admin-entry-msg">${item.suggestion || ""}</div>
+        </div>
+      `).join("");
+    }
+    function clearAdminEntries() {
+      try { localStorage.removeItem(PRIVATE_FEEDBACK_KEY); } catch (_) {}
+      renderAdminEntries();
+      showToast("Histórico local limpo");
     }
 
+    function formatBRL(val) { return val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
     function showToast(text) {
       const toast = document.getElementById("toast");
-      toast.textContent = text.toUpperCase();
+      toast.textContent = text;
       toast.classList.add("show");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
     }
-
-    function toggleWaPopover() {
-      document.getElementById("wa-popover").classList.toggle("open");
-    }
-
+    function toggleWaPopover() { document.getElementById("wa-popover").classList.toggle("open"); }
     function tryLogoFallback(imgEl) {
       const attempt = parseInt(imgEl.dataset.fallbackAttempt || "0", 10);
       const nextAttempt = attempt + 1;
@@ -1438,7 +1073,6 @@
       const fallback = document.getElementById("logo-fallback");
       if (fallback) fallback.style.display = "flex";
     }
-
     function initCardSpotlight() {
       document.querySelectorAll(".card").forEach(card => {
         card.addEventListener("mousemove", e => {
@@ -1450,11 +1084,9 @@
         });
       });
     }
-
     function initBackgroundMotion() {
       const video = document.getElementById("bg-video");
       const slides = Array.from(document.querySelectorAll(".bg-slide"));
-
       if (video) {
         video.addEventListener("loadeddata", () => {
           video.classList.add("active");
@@ -1465,7 +1097,6 @@
           if (slides[0]) slides[0].classList.add("active");
         });
       }
-
       if (slides.length > 1) {
         let idx = 0;
         setInterval(() => {
@@ -1476,7 +1107,6 @@
         }, 5500);
       }
     }
-
     function getCandidatePaths(basePath) {
       const candidates = [basePath];
       if (basePath.endsWith(".jpg")) {
@@ -1489,67 +1119,51 @@
       }
       return candidates;
     }
-
     function tryFallbackImage(imgEl, originalPath, altText) {
       const attempt = parseInt(imgEl.dataset.fallbackAttempt || "0", 10);
       const candidates = getCandidatePaths(originalPath);
       const nextAttempt = attempt + 1;
-
       if (nextAttempt < candidates.length) {
         imgEl.dataset.fallbackAttempt = String(nextAttempt);
         imgEl.src = candidates[nextAttempt];
         return;
       }
-
       handleImageError(imgEl, originalPath, altText);
     }
-
     function handleImageError(imgEl, imgPath, altText) {
       const wrap = imgEl.parentElement;
       if (!wrap) return;
       imgEl.remove();
       const box = document.createElement("div");
       box.className = "img-placeholder";
-      box.innerHTML = `<strong>${altText}</strong><span>ARQUIVO NÃO ENCONTRADO EM:</span><code>${imgPath}</code>`;
+      box.innerHTML = `<strong>${altText}</strong><span>Arquivo não encontrado em:</span><code>${imgPath}</code>`;
       wrap.appendChild(box);
     }
-
     function renderMenu() {
       const container = document.getElementById("menu-container");
       const searchTerm = (document.getElementById("search-input").value || "").toLowerCase().trim();
-
       const filtered = menuItems.filter(item => {
         const matchCat = currentCategory === "todos" || item.category === currentCategory;
-        const matchSearch =
-          !searchTerm ||
-          item.name.toLowerCase().includes(searchTerm) ||
-          item.desc.toLowerCase().includes(searchTerm);
+        const matchSearch = !searchTerm || item.name.toLowerCase().includes(searchTerm) || item.desc.toLowerCase().includes(searchTerm);
         return matchCat && matchSearch;
       });
-
       if (filtered.length === 0) {
-        container.innerHTML = `<p style="color: var(--muted); padding: 24px 0;">NENHUM ITEM ENCONTRADO NESSA CATEGORIA OU BUSCA.</p>`;
+        container.innerHTML = `<p style="color: var(--muted); padding: 24px 0;">Nenhum item encontrado nessa categoria ou busca.</p>`;
         return;
       }
-
       container.innerHTML = `
         <div class="section-head">
-          <h2 class="section-title">COMBOS EM DESTAQUE</h2>
-          <span class="count-pill">${filtered.length} ${filtered.length === 1 ? "OPÇÃO" : "OPÇÕES"}</span>
+          <h2 class="section-title">Combos em destaque</h2>
+          <span class="count-pill">${filtered.length} ${filtered.length === 1 ? "opção" : "opções"}</span>
         </div>
         <div class="grid">
           ${filtered.map(item => `
             <article class="card">
               <div class="img-wrap" onclick="openDetail(${item.id})">
                 ${item.badge ? `<span class="badge">${item.badge}</span>` : ""}
-                <img
-                  src="${item.img}"
-                  alt="${item.name}"
-                  data-fallback-attempt="0"
-                  onerror="tryFallbackImage(this, '${item.img.replace(/'/g, "\\'")}', '${item.name.replace(/'/g, "\\'")}')"
-                />
+                <img src="${item.img}" alt="${item.name}" data-fallback-attempt="0" onerror="tryFallbackImage(this, '${item.img.replace(/'/g, "\\'")}', '${item.name.replace(/'/g, "\\'")}')" />
                 <div class="img-gradient"></div>
-                <button type="button" class="btn-zoom" onclick="event.stopPropagation(); openDetail(${item.id})">AMPLIAR</button>
+                <button type="button" class="btn-zoom" onclick="event.stopPropagation(); openDetail(${item.id})">Ampliar</button>
               </div>
               <div class="card-body">
                 <div>
@@ -1558,10 +1172,10 @@
                 </div>
                 <div class="card-bottom">
                   <div class="price-box">
-                    <span class="price-label">VALOR</span>
+                    <span class="price-label">Valor</span>
                     <span class="price">${formatBRL(item.price)}</span>
                   </div>
-                  <button type="button" class="btn-add" onclick="addToCart(${item.id})">+ ADICIONAR</button>
+                  <button type="button" class="btn-add" onclick="addToCart(${item.id})">+ Adicionar</button>
                 </div>
               </div>
             </article>
@@ -1570,7 +1184,6 @@
       `;
       initCardSpotlight();
     }
-
     function openDetail(id) {
       const item = menuItems.find(i => i.id === id);
       if (!item) return;
@@ -1583,35 +1196,23 @@
       document.getElementById("detail-desc").textContent = item.desc;
       document.getElementById("detail-price").textContent = formatBRL(item.price);
       const addBtn = document.getElementById("detail-add-btn");
-      addBtn.onclick = () => {
-        addToCart(item.id);
-        closeDetail();
-      };
+      addBtn.onclick = () => { addToCart(item.id); closeDetail(); };
       document.getElementById("detail-backdrop").classList.add("open");
     }
-
-    function closeDetail() {
-      document.getElementById("detail-backdrop").classList.remove("open");
-    }
-
-    function closeDetailOutside(e) {
-      if (e.target.id === "detail-backdrop") closeDetail();
-    }
-
+    function closeDetail() { document.getElementById("detail-backdrop").classList.remove("open"); }
+    function closeDetailOutside(e) { if (e.target.id === "detail-backdrop") closeDetail(); }
     function filterCategory(cat, btn) {
       currentCategory = cat;
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       renderMenu();
     }
-
     function addToCart(id) {
       cart[id] = (cart[id] || 0) + 1;
       const item = menuItems.find(i => i.id === id);
       updateTotals();
-      if (item) showToast(`ADICIONADO: ${item.name}`);
+      if (item) showToast(`Adicionado: ${item.name}`);
     }
-
     function changeQty(id, delta) {
       if (!cart[id]) return;
       cart[id] += delta;
@@ -1619,14 +1220,12 @@
       updateTotals();
       renderCartItems();
     }
-
     function normalizeText(text) {
       return (text || "")
         .toLowerCase()
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "");
     }
-
     function isFixedFeeNeighborhood(normalizedBairro) {
       return (
         normalizedBairro.includes("uniao de vila nova") ||
@@ -1634,7 +1233,6 @@
         normalizedBairro.includes("lapena")
       );
     }
-
     function formatCepInput() {
       const input = document.getElementById("cliente-cep");
       let digits = input.value.replace(/\D/g, "").slice(0, 8);
@@ -1643,13 +1241,11 @@
       }
       input.value = digits;
     }
-
     function feeFromKm(km) {
-      if (km <= 3) return { fee: 5.00, label: `FORA DO BAIRRO (${km.toFixed(1)} KM — 1 A 3 KM)` };
-      if (km <= 6) return { fee: 8.00, label: `FORA DO BAIRRO (${km.toFixed(1)} KM — 4 A 6 KM)` };
-      return { fee: 10.00, label: `FORA DO BAIRRO (${km.toFixed(1)} KM — 7 A 8 KM)` };
+      if (km <= 3) return { fee: 5.00, label: `Fora do bairro (${km.toFixed(1)} km — 1 a 3 km)` };
+      if (km <= 6) return { fee: 8.00, label: `Fora do bairro (${km.toFixed(1)} km — 4 a 6 km)` };
+      return { fee: 10.00, label: `Fora do bairro (${km.toFixed(1)} km — 7 a 8 km)` };
     }
-
     async function geocodeAddress(query) {
       const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q=${encodeURIComponent(query)}`;
       const res = await fetch(url, { headers: { "Accept": "application/json" } });
@@ -1658,7 +1254,6 @@
       if (!data || !data.length) return null;
       return { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) };
     }
-
     async function routeDistanceKm(origin, dest) {
       const url = `https://router.project-osrm.org/route/v1/driving/${origin.lon},${origin.lat};${dest.lon},${dest.lat}?overview=false`;
       const res = await fetch(url);
@@ -1667,109 +1262,60 @@
       if (!data || !data.routes || !data.routes.length) return null;
       return data.routes[0].distance / 1000;
     }
-
     async function calculateByCep() {
       const tipo = document.getElementById("tipo-entrega").value;
-      if (tipo !== "Entrega") {
-        updateTotals();
-        return;
-      }
-
+      if (tipo !== "Entrega") { updateTotals(); return; }
       const cepDigits = document.getElementById("cliente-cep").value.replace(/\D/g, "");
-      if (cepDigits.length !== 8) {
-        updateTotals();
-        return;
-      }
-
-      document.getElementById("fee-status-text").textContent = "CONSULTANDO CEP E CALCULANDO TAXA...";
-
+      if (cepDigits.length !== 8) { updateTotals(); return; }
+      document.getElementById("fee-status-text").textContent = "Consultando CEP e calculando taxa...";
       try {
         const res = await fetch(`https://viacep.com.br/ws/${cepDigits}/json/`);
         const data = await res.json();
-
         if (data.erro) {
-          deliveryState = {
-            fee: 10.00,
-            label: "CEP NÃO ENCONTRADO",
-            detail: "CEP NÃO LOCALIZADO — VERIFIQUE O CEP DIGITADO",
-            distanceKm: null
-          };
+          deliveryState = { fee: 10.00, label: "CEP não encontrado", detail: "CEP não localizado — verifique o CEP digitado", distanceKm: null };
           updateTotals();
           return;
         }
-
         const bairroNorm = normalizeText(data.bairro);
         const enderecoInput = document.getElementById("cliente-endereco");
         if (!enderecoInput.value.trim()) {
           const rua = data.logradouro ? `${data.logradouro}, ` : "";
-          enderecoInput.value = `${rua}${data.bairro} - ${data.localidade}/${data.uf}`.toUpperCase();
+          enderecoInput.value = `${rua}${data.bairro} - ${data.localidade}/${data.uf}`;
         }
-
         if (isFixedFeeNeighborhood(bairroNorm)) {
-          deliveryState = {
-            fee: 5.00,
-            label: `BAIRRO ${String(data.bairro || "").toUpperCase()}`,
-            detail: `BAIRRO ${String(data.bairro || "").toUpperCase()} — TAXA FIXA DE R$ 5,00`,
-            distanceKm: BASE_RADIUS_KM
-          };
+          deliveryState = { fee: 5.00, label: `Bairro ${data.bairro || ""}`, detail: `Bairro ${data.bairro || ""} — taxa fixa de R$ 5,00`, distanceKm: BASE_RADIUS_KM };
           updateTotals();
           return;
         }
-
         const [originCoord, destCoord] = await Promise.all([
           geocodeAddress("Uniao de Vila Nova, Sao Paulo, SP, Brazil"),
           geocodeAddress(`${data.logradouro || ""}, ${data.bairro || ""}, ${data.localidade}, ${data.uf}, Brazil`)
         ]);
-
         if (originCoord && destCoord) {
           const km = await routeDistanceKm(originCoord, destCoord);
           if (typeof km === "number" && !Number.isNaN(km)) {
             const tier = feeFromKm(km);
-            deliveryState = {
-              fee: tier.fee,
-              label: tier.label,
-              detail: `${String(data.bairro || "FORA DO BAIRRO").toUpperCase()} (${km.toFixed(1)} KM) — ${formatBRL(tier.fee)}`,
-              distanceKm: km
-            };
+            deliveryState = { fee: tier.fee, label: tier.label, detail: `${data.bairro || "Fora do bairro"} (${km.toFixed(1)} km) — ${formatBRL(tier.fee)}`, distanceKm: km };
             updateTotals();
             return;
           }
         }
-
-        deliveryState = {
-          fee: 10.00,
-          label: `FORA DO BAIRRO (${String(data.bairro || "CEP " + cepDigits).toUpperCase()})`,
-          detail: `FORA DA ÁREA DE R$ 5,00 — DISTÂNCIA ESTIMADA NA FAIXA MÁXIMA (R$ 10,00)`,
-          distanceKm: null
-        };
+        deliveryState = { fee: 10.00, label: `Fora do bairro (${data.bairro || "CEP " + cepDigits})`, detail: "Fora da área de R$ 5,00 — distância estimada na faixa máxima (R$ 10,00)", distanceKm: null };
       } catch (_) {
-        deliveryState = {
-          fee: 10.00,
-          label: "CONSULTA INDISPONÍVEL NO MOMENTO",
-          detail: "NÃO FOI POSSÍVEL CALCULAR AUTOMATICAMENTE AGORA — TENTE NOVAMENTE PELO CEP",
-          distanceKm: null
-        };
+        deliveryState = { fee: 10.00, label: "Consulta indisponível no momento", detail: "Não foi possível calcular automaticamente agora — tente novamente pelo CEP", distanceKm: null };
       }
-
       updateTotals();
     }
-
     function getDeliveryInfo() {
       const tipo = document.getElementById("tipo-entrega").value;
       if (tipo === "Retirada") {
-        return {
-          fee: 0,
-          label: "RETIRADA NO LOCAL",
-          detail: "RETIRADA NO LOCAL — SEM TAXA DE ENTREGA"
-        };
+        return { fee: 0, label: "Retirada no local", detail: "Retirada no local — sem taxa de entrega" };
       }
       return deliveryState;
     }
-
     function updateTotals() {
       let totalQty = 0;
       let subtotal = 0;
-
       for (const id in cart) {
         const item = menuItems.find(i => i.id == id);
         if (item) {
@@ -1777,34 +1323,28 @@
           subtotal += item.price * cart[id];
         }
       }
-
       const delivery = getDeliveryInfo();
       const grandTotal = subtotal + delivery.fee;
-
       const bar = document.getElementById("cart-bar");
       if (totalQty === 0) {
         bar.classList.add("hidden");
       } else {
         bar.classList.remove("hidden");
-        document.getElementById("cart-badge").textContent = `${totalQty} ${totalQty === 1 ? "ITEM" : "ITENS"}`;
+        document.getElementById("cart-badge").textContent = `${totalQty} ${totalQty === 1 ? "item" : "itens"}`;
         document.getElementById("cart-total-bar").textContent = formatBRL(grandTotal);
       }
-
       document.getElementById("subtotal-combos").textContent = formatBRL(subtotal);
       document.getElementById("taxa-entrega-valor").textContent = formatBRL(delivery.fee);
       document.getElementById("fee-status-text").textContent = delivery.detail;
       document.getElementById("modal-total").textContent = formatBRL(grandTotal);
     }
-
     function renderCartItems() {
       const container = document.getElementById("cart-items");
       const ids = Object.keys(cart);
-
       if (ids.length === 0) {
-        container.innerHTML = `<p style="color: var(--muted); padding: 12px 0;">SEU CARRINHO ESTÁ VAZIO.</p>`;
+        container.innerHTML = `<p style="color: var(--muted); padding: 12px 0;">Seu carrinho está vazio.</p>`;
         return;
       }
-
       container.innerHTML = ids.map(id => {
         const item = menuItems.find(i => i.id == id);
         return `
@@ -1822,85 +1362,56 @@
         `;
       }).join("");
     }
-
     function openCart() {
       document.getElementById("wa-popover").classList.remove("open");
       renderCartItems();
       updateTotals();
       document.getElementById("modal-backdrop").classList.add("open");
     }
-
-    function closeCart() {
-      document.getElementById("modal-backdrop").classList.remove("open");
-    }
-
-    function closeCartOutside(e) {
-      if (e.target.id === "modal-backdrop") closeCart();
-    }
-
+    function closeCart() { document.getElementById("modal-backdrop").classList.remove("open"); }
+    function closeCartOutside(e) { if (e.target.id === "modal-backdrop") closeCart(); }
     function toggleEndereco() {
       const tipo = document.getElementById("tipo-entrega").value;
       document.getElementById("grupo-entrega").style.display = tipo === "Entrega" ? "block" : "none";
       updateTotals();
     }
-
     function sendWhatsApp() {
       const ids = Object.keys(cart);
-      if (ids.length === 0) {
-        alert("ADICIONE PELO MENOS UM COMBO AO CARRINHO.");
-        return;
-      }
-
-      const nome = document.getElementById("cliente-nome").value.trim().toUpperCase();
-      const tipo = document.getElementById("tipo-entrega").value.toUpperCase();
+      if (ids.length === 0) { alert("Adicione pelo menos um combo ao carrinho."); return; }
+      const nome = document.getElementById("cliente-nome").value.trim();
+      const tipo = document.getElementById("tipo-entrega").value;
       const cep = document.getElementById("cliente-cep").value.trim();
-      const endereco = document.getElementById("cliente-endereco").value.trim().toUpperCase();
-      const pagamento = document.getElementById("forma-pagamento").value.toUpperCase();
-      const obs = document.getElementById("observacoes").value.trim().toUpperCase();
-
-      if (!nome) {
-        alert("PREENCHA O SEU NOME PARA ENVIAR O PEDIDO.");
-        return;
-      }
-
-      if (tipo === "ENTREGA" && !endereco) {
-        alert("INFORME O ENDEREÇO DE ENTREGA.");
-        return;
-      }
-
+      const endereco = document.getElementById("cliente-endereco").value.trim();
+      const pagamento = document.getElementById("forma-pagamento").value;
+      const obs = document.getElementById("observacoes").value.trim();
+      if (!nome) { alert("Preencha o seu nome para enviar o pedido."); return; }
+      if (tipo === "Entrega" && !endereco) { alert("Informe o endereço de entrega."); return; }
       let subtotal = 0;
       let linhasItens = "";
-
       ids.forEach(id => {
         const item = menuItems.find(i => i.id == id);
         const itemSubtotal = item.price * cart[id];
         subtotal += itemSubtotal;
-        linhasItens += `• ${cart[id]}X ${item.name} — ${formatBRL(itemSubtotal)}\n`;
+        linhasItens += `• ${cart[id]}x ${item.name} — ${formatBRL(itemSubtotal)}\n`;
       });
-
       const delivery = getDeliveryInfo();
       const total = subtotal + delivery.fee;
-
-      let msg = `*NOVO PEDIDO — IMPÉRIO LANCHES*\n\n`;
-      msg += `*CLIENTE:* ${nome}\n`;
-      msg += `*MODALIDADE:* ${tipo}\n`;
-      if (tipo === "ENTREGA") {
+      let msg = `*Novo Pedido — Império Lanches*\n\n`;
+      msg += `*Cliente:* ${nome}\n`;
+      msg += `*Modalidade:* ${tipo}\n`;
+      if (tipo === "Entrega") {
         if (cep) msg += `*CEP:* ${cep}\n`;
-        msg += `*ENDEREÇO:* ${endereco}\n`;
-        msg += `*REGRA DE ENTREGA:* ${delivery.label}\n`;
+        msg += `*Endereço:* ${endereco}\n`;
+        msg += `*Regra de entrega:* ${delivery.label}\n`;
       }
-      msg += `\n*ITENS:*\n${linhasItens}`;
-      msg += `\n*SUBTOTAL:* ${formatBRL(subtotal)}\n`;
-      msg += `*TAXA DE ENTREGA:* ${formatBRL(delivery.fee)}\n`;
-      msg += `*TOTAL:* ${formatBRL(total)}\n`;
-      msg += `*PAGAMENTO:* ${pagamento}\n`;
-      if (obs) {
-        msg += `*OBSERVAÇÕES:* ${obs}\n`;
-      }
-
+      msg += `\n*Itens:*\n${linhasItens}`;
+      msg += `\n*Subtotal:* ${formatBRL(subtotal)}\n`;
+      msg += `*Taxa de entrega:* ${formatBRL(delivery.fee)}\n`;
+      msg += `*Total:* ${formatBRL(total)}\n`;
+      msg += `*Pagamento:* ${pagamento}\n`;
+      if (obs) { msg += `*Observações:* ${obs}\n`; }
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
     }
-
     initBackgroundMotion();
     renderMenu();
   </script>
