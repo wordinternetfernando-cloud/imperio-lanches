@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMPÉRIO LANCHES | HAMBURGUERIA ARTESANAL & COMBOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07080c;
+      --surface: rgba(16, 18, 25, 0.86);
+      --surface-elevated: rgba(23, 26, 36, 0.96);
+      --gold: #f59e0b;
+      --gold-bright: #fcd34d;
+      --gold-dark: #b45309;
+      --cyan: #38bdf8;
+      --whatsapp: #22c55e;
+      --whatsapp-hover: #16a34a;
+      --text: #f8fafc;
+      --muted: #9ca3af;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(251, 191, 36, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 120px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      overflow: hidden;
+      background: #07080c;
+    }
+
+    .bg-slide {
+      position: absolute;
+      inset: -4%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1);
+      transition: opacity 1.4s ease, transform 9s ease;
+    }
+
+    .bg-slide.active {
+      opacity: 0.36;
+      transform: scale(1.08);
+    }
+
+    .bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.38;
+      display: none;
+    }
+
+    .bg-video.active {
+      display: block;
+    }
+
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(251, 191, 36, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(251, 191, 36, 0.045) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at 50% 20%, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.25) 85%);
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.18), transparent 55%),
+        radial-gradient(circle at 85% 25%, rgba(56, 189, 248, 0.08), transparent 45%),
+        linear-gradient(180deg, rgba(7, 8, 12, 0.72) 0%, rgba(7, 8, 12, 0.9) 60%, rgba(7, 8, 12, 0.98) 100%);
+    }
+
+    .top-hud {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      backdrop-filter: blur(14px);
+      background: rgba(10, 12, 18, 0.78);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.18);
+    }
+
+    .top-hud-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hud-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.06em;
+      color: var(--gold-bright);
+    }
+
+    .hud-tag {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--gold-bright);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hud-btn {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .hud-btn:hover {
+      border-color: var(--border-gold);
+      color: var(--gold-bright);
+      transform: translateY(-1px);
+    }
+
+    .hud-btn.wa {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(34, 197, 94, 0.4);
+      color: #4ade80;
+    }
+
+    .hud-btn.wa:hover {
+      background: rgba(34, 197, 94, 0.26);
+    }
+
+    .hero {
+      position: relative;
+      padding: 36px 20px 30px;
+    }
+
+    .hero-card {
+      max-width: 880px;
+      margin: 0 auto;
+      background: linear-gradient(160deg, rgba(20, 23, 33, 0.88), rgba(12, 14, 20, 0.92));
+      border: 1px solid var(--border-gold);
+      border-radius: 28px;
+      padding: 34px 24px;
+      text-align: center;
+      box-shadow:
+        0 26px 64px rgba(0, 0, 0, 0.72),
+        0 0 38px rgba(245, 158, 11, 0.12),
+        0 0 0 1px rgba(251, 191, 36, 0.12) inset;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 15%;
+      right: 15%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), var(--cyan), var(--gold-bright), transparent);
+      opacity: 0.75;
+    }
+
+    .logo-ring {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--cyan));
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.35);
+      margin-bottom: 4px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .brand-logo {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #141417;
+    }
+
+    .logo-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #2b2310, #0d0f16 78%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--gold-bright);
+      font-family: "Bebas Neue", sans-serif;
+      line-height: 0.95;
+      letter-spacing: 0.06em;
+      padding: 8px;
+    }
+
+    .logo-fallback .crown {
+      font-size: 1rem;
+      margin-bottom: 2px;
+      color: var(--gold-bright);
+    }
+
+    .logo-fallback strong {
+      font-size: 1.75rem;
+      color: #ffffff;
+    }
+
+    .logo-fallback span {
+      font-size: 0.95rem;
+      color: var(--gold-bright);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.38);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 12px #22c55e;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.65; }
+    }
+
+    .hero h1 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(3rem, 7.2vw, 4.4rem);
+      letter-spacing: 0.05em;
+      line-height: 0.98;
+      color: var(--text);
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--gold-bright), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      max-width: 560px;
+      font-size: 0.96rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn-primary-hero {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #09090b;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 12px 22px;
+      border-radius: 12px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.28);
+    }
+
+    .btn-primary-hero:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.4);
+    }
+
+    .btn-wa-hero {
+      background: linear-gradient(135deg, #4ade80, var(--whatsapp-hover));
+      color: #052e16;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 12px 22px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 8px 22px rgba(34, 197, 94, 0.28);
+    }
+
+    .btn-wa-hero:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(34, 197, 94, 0.42);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 18px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 18px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(12px);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      border: 1px solid transparent;
+      padding: 9px 16px;
+      border-radius: 11px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #09090b;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.25);
+    }
+
+    .tab-btn:hover:not(.active) {
+      color: var(--text);
+      border-color: var(--border-gold);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(9, 10, 15, 0.88);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.14);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 2.1rem;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 6px;
+      height: 26px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold-dark));
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.5);
+    }
+
+    .count-pill {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      --mx: 50%;
+      --my: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(12px);
+      position: relative;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(320px circle at var(--mx) var(--my), rgba(251, 191, 36, 0.14), transparent 70%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 1;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-gold);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.72), 0 0 24px rgba(245, 158, 11, 0.12);
+    }
+
+    .img-wrap {
+      position: relative;
+      height: 235px;
+      background: #12141c;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .card:hover .img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .img-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 45%, rgba(16, 18, 25, 0.94) 100%);
+      pointer-events: none;
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #09090b;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-zoom {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      z-index: 2;
+      background: rgba(9, 10, 15, 0.82);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-zoom:hover {
+      background: var(--gold-bright);
+      color: #09090b;
+      border-color: var(--gold-bright);
+    }
+
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      gap: 6px;
+    }
+
+    .img-placeholder code {
+      color: var(--gold-bright);
+      background: rgba(0, 0, 0, 0.55);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-title {
+      font-size: 1.14rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .card-title:hover {
+      color: var(--gold-bright);
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .price {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .btn-add {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #09090b;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-add:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(251, 191, 36, 0.28);
+    }
+
+    .btn-add:active {
+      transform: scale(0.97);
+    }
+
+    .toast {
+      position: fixed;
+      top: 66px;
+      right: 20px;
+      z-index: 120;
+      background: rgba(18, 21, 31, 0.96);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.7);
+      transform: translateY(-20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .cart-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 104px);
+      max-width: 620px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #09090b;
+      padding: 15px 22px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.88rem;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.82), 0 0 24px rgba(251, 191, 36, 0.3);
+      cursor: pointer;
+      z-index: 90;
+      transition: transform 0.2s ease;
+    }
+
+    .cart-bar:hover {
+      transform: translateX(-50%) translateY(-2px);
+    }
+
+    .cart-bar.hidden {
+      display: none;
+    }
+
+    .cart-badge {
+      background: #09090b;
+      color: var(--gold-bright);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    .wa-float-wrap {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .wa-popover {
+      width: 268px;
+      background: var(--surface-elevated);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      backdrop-filter: blur(12px);
+    }
+
+    .wa-popover.open {
+      display: flex;
+    }
+
+    .wa-popover-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #4ade80;
+      letter-spacing: 0.04em;
+    }
+
+    .wa-popover-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .wa-popover-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #4ade80, var(--whatsapp-hover));
+      color: #052e16;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .wa-float-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2px solid rgba(134, 239, 172, 0.65);
+      background: linear-gradient(135deg, #4ade80, var(--whatsapp-hover));
+      color: #052e16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(34, 197, 94, 0.42), 0 0 0 0 rgba(34, 197, 94, 0.5);
+      animation: waGlow 2.4s infinite;
+      transition: transform 0.2s ease;
+    }
+
+    .wa-float-btn:hover {
+      transform: scale(1.07);
+    }
+
+    @keyframes waGlow {
+      0% { box-shadow: 0 12px 28px rgba(34, 197, 94, 0.42), 0 0 0 0 rgba(34, 197, 94, 0.45); }
+      70% { box-shadow: 0 12px 28px rgba(34, 197, 94, 0.42), 0 0 0 14px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 12px 28px rgba(34, 197, 94, 0.42), 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-gold);
+      width: 100%;
+      max-width: 540px;
+      border-radius: 24px;
+      padding: 24px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .detail-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-top: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(9, 10, 15, 0.92);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold-bright);
+    }
+
+    .cep-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .cep-row input {
+      flex: 1;
+    }
+
+    .btn-cep {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #09090b;
+      border: none;
+      padding: 0 14px;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .fee-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(9, 10, 15, 0.8);
+      border: 1px solid var(--border-gold);
+    }
+
+    .fee-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .fee-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .fee-status {
+      font-size: 0.78rem;
+      color: var(--gold-bright);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin: 20px 0 16px;
+      color: var(--gold-bright);
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      background: linear-gradient(135deg, #4ade80, var(--whatsapp-hover));
+      color: #052e16;
+      border: none;
+      padding: 15px;
+      border-radius: 13px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(34, 197, 94, 0.28);
+    }
+
+    .btn-whatsapp:hover {
+      filter: brightness(1.06);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 28px 18px;
+      border-top: 1px solid var(--border);
+      background: rgba(7, 8, 12, 0.92);
+      backdrop-filter: blur(8px);
+    }
+
+    @media (max-width: 640px) {
+      .cart-bar {
+        width: calc(100% - 96px);
+        left: 16px;
+        transform: none;
+        padding: 14px 16px;
+      }
+
+      .cart-bar:hover {
+        transform: translateY(-2px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-stage" aria-hidden="true">
+    <video id="bg-video" class="bg-video active" autoplay loop muted playsinline>
+      <source src="./img/Hambúrguer em Chamas_ Animação Cinematogr.mp4" type="video/mp4" />
+    </video>
+    <div class="bg-slide active" style="background-image: url('./img/Combo Amigos Turbinado.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('./img/Combo Imperio Trio.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('./img/Combo Casal Brabo.jpg');"></div>
+  </div>
+  <div class="cyber-grid" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <nav class="top-hud" aria-label="Navegação rápida">
+    <div class="top-hud-inner">
+      <div class="hud-brand">
+        <span>IMPÉRIO LANCHES</span>
+        <span class="hud-tag">DELIVERY PRO</span>
+      </div>
+      <div class="hud-actions">
+        <a href="#cardapio" class="hud-btn">CARDÁPIO</a>
+        <button type="button" class="hud-btn" onclick="openCart()">CARRINHO</button>
+        <a
+          href="https://wa.me/5511946295309?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Imp%C3%A9rio%20Lanches!"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hud-btn wa"
+        >
+          WHATSAPP
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div id="toast" class="toast">ITEM ADICIONADO AO PEDIDO!</div>
+
+  <header class="hero">
+    <div class="hero-card">
+      <div class="logo-ring" id="logo-ring">
+        <img
+          id="brand-logo-img"
+          class="brand-logo"
+          src="./img/Logo Imperio.jpeg"
+          alt="LOGO IMPÉRIO LANCHES"
+          data-fallback-attempt="0"
+          onerror="tryLogoFallback(this);"
+        />
+        <div id="logo-fallback" class="logo-fallback" style="display: none;">
+          <div class="crown">👑</div>
+          <strong>IMPÉRIO</strong>
+          <span>LANCHES</span>
+        </div>
+      </div>
+      <div class="status-badge"><span class="status-dot"></span> PEDIDOS ABERTOS</div>
+      <h1>IMPÉRIO <span>LANCHES</span></h1>
+      <p class="hero-sub">COMBOS CAPRICHADOS COM HAMBÚRGUERES SUCULENTOS, BATATA COMPLETA E PORÇÕES CROCANTES. MONTE SEU PEDIDO E ENVIE DIRETO NO WHATSAPP.</p>
+      <div class="hero-actions">
+        <a href="#cardapio" class="btn-primary-hero">VER COMBOS</a>
+        <a
+          href="https://wa.me/5511946295309?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20pedido%20no%20Imp%C3%A9rio%20Lanches!"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-wa-hero"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.76 14.02c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.19-1.58-1.19-3.01 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.57.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/>
+          </svg>
+          WHATSAPP (11) 94629-5309
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="cardapio" class="container">
+    <div class="toolbar">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" onclick="filterCategory('todos', this)">TODOS OS COMBOS</button>
+        <button class="tab-btn" onclick="filterCategory('trio', this)">COMBOS TRIO</button>
+        <button class="tab-btn" onclick="filterCategory('casal', this)">COMBOS CASAL</button>
+        <button class="tab-btn" onclick="filterCategory('familia', this)">COMBOS FAMÍLIA</button>
+      </div>
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="BUSCAR POR LANCHE, BACON, ONIONS..." oninput="renderMenu()" />
+      </div>
+    </div>
+
+    <div id="menu-container"></div>
+  </main>
+
+  <div id="cart-bar" class="cart-bar hidden" onclick="openCart()">
+    <span id="cart-badge" class="cart-badge">0 ITENS</span>
+    <span>VER CARRINHO & PEDIR</span>
+    <span id="cart-total-bar">R$ 0,00</span>
+  </div>
+
+  <div class="wa-float-wrap">
+    <div id="wa-popover" class="wa-popover" role="dialog" aria-label="Atendimento WhatsApp">
+      <div class="wa-popover-title">ATENDIMENTO IMPÉRIO LANCHES</div>
+      <p class="wa-popover-text">TIRE DÚVIDAS, PEÇA COMBOS OU ENVIE SEU PEDIDO PRONTO PELO WHATSAPP.</p>
+      <a
+        href="https://wa.me/5511946295309?text=Ol%C3%A1%2C%20quero%20fazer%20um%20pedido%20no%20Imp%C3%A9rio%20Lanches!"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="wa-popover-link"
+      >
+        ABRIR CHAT NO WHATSAPP
+      </a>
+      <button type="button" class="wa-popover-link" style="background: rgba(251, 191, 36, 0.16); color: var(--gold-bright);" onclick="openCart()">
+        MONTAR PEDIDO NO CARRINHO
+      </button>
+    </div>
+
+    <button
+      type="button"
+      class="wa-float-btn"
+      aria-label="Abrir opções de WhatsApp"
+      onclick="toggleWaPopover()"
+    >
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.76 14.02c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.19-1.58-1.19-3.01 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.57.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/>
+      </svg>
+    </button>
+  </div>
+
+  <div id="detail-backdrop" class="modal-backdrop" onclick="closeDetailOutside(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="detail-title">DETALHES DO COMBO</h2>
+        <button class="close-btn" onclick="closeDetail()" aria-label="Fechar">&times;</button>
+      </div>
+      <img id="detail-img" class="detail-img" src="" alt="" />
+      <p id="detail-desc" style="color: var(--muted); font-size: 0.94rem; margin-bottom: 16px;"></p>
+      <div class="total-row" style="margin: 12px 0 18px;">
+        <span>VALOR:</span>
+        <span id="detail-price">R$ 0,00</span>
+      </div>
+      <button id="detail-add-btn" class="btn-add" style="width: 100%; padding: 14px;">+ ADICIONAR AO CARRINHO</button>
+    </div>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop" onclick="closeCartOutside(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>SEU PEDIDO</h2>
+        <button class="close-btn" onclick="closeCart()" aria-label="Fechar">&times;</button>
+      </div>
+
+      <div id="cart-items"></div>
+
+      <div class="form-group">
+        <label>SEU NOME *</label>
+        <input type="text" id="cliente-nome" placeholder="COMO PODEMOS TE CHAMAR?" />
+      </div>
+
+      <div class="form-group">
+        <label>MODALIDADE *</label>
+        <select id="tipo-entrega" onchange="toggleEndereco()">
+          <option value="Entrega">ENTREGA (DELIVERY)</option>
+          <option value="Retirada">RETIRAR NO LOCAL</option>
+        </select>
+      </div>
+
+      <div id="grupo-entrega">
+        <div class="form-group">
+          <label>CEP PARA CÁLCULO AUTOMÁTICO *</label>
+          <div class="cep-row">
+            <input
+              type="text"
+              id="cliente-cep"
+              placeholder="00000-000"
+              maxlength="9"
+              oninput="formatCepInput()"
+              onblur="calculateByCep()"
+            />
+            <button type="button" class="btn-cep" onclick="calculateByCep()">CALCULAR CEP</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>ENDEREÇO COMPLETO (RUA, NÚMERO, BAIRRO) *</label>
+          <input
+            type="text"
+            id="cliente-endereco"
+            placeholder="RUA, NÚMERO E BAIRRO"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>FORMA DE PAGAMENTO *</label>
+        <select id="forma-pagamento">
+          <option value="Pix">PIX</option>
+          <option value="Cartão (Maquininha)">CARTÃO (MAQUININHA)</option>
+          <option value="Dinheiro">DINHEIRO</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>OBSERVAÇÕES (OPCIONAL)</label>
+        <textarea id="observacoes" rows="2" placeholder="EX: SEM SALADA, CAPRICHAR NO CHEDDAR, TROCO PARA R$ 100..."></textarea>
+      </div>
+
+      <div class="fee-box">
+        <div class="fee-line">
+          <span>SUBTOTAL DOS COMBOS:</span>
+          <strong id="subtotal-combos">R$ 0,00</strong>
+        </div>
+        <div class="fee-line">
+          <span>TAXA DE ENTREGA:</span>
+          <strong id="taxa-entrega-valor" style="color: var(--gold-bright);">R$ 5,00</strong>
+        </div>
+        <div id="fee-status-text" class="fee-status">INFORME O CEP PARA CALCULAR A ENTREGA.</div>
+      </div>
+
+      <div class="total-row">
+        <span>TOTAL DO PEDIDO:</span>
+        <span id="modal-total">R$ 0,00</span>
+      </div>
+
+      <button class="btn-whatsapp" onclick="sendWhatsApp()">ENVIAR PEDIDO NO WHATSAPP</button>
+    </div>
+  </div>
+
+  <footer>
+    <strong>IMPÉRIO LANCHES</strong> • PEDIDOS DIRETOS PELO WHATSAPP: (11) 94629-5309
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "5511946295309";
+    const BASE_RADIUS_KM = 1.5;
+
+    const menuItems = [
+      {
+        id: 1,
+        category: "trio",
+        badge: "COXINHA CROCANTE",
+        name: "COMBO AMIGOS TURBINADO",
+        desc: "3 HAMBÚRGUER SUCULENTO + PORÇÃO COMPLETA DE FRITAS KETCHUP, MAIONESE, CHEDDAR E BACON + COXINHA CROCANTE",
+        price: 110.00,
+        img: "./img/Combo Amigos Turbinado.jpg"
+      },
+      {
+        id: 2,
+        category: "trio",
+        badge: "3 HAMBÚRGUERES",
+        name: "COMBO IMPÉRIO TRIO",
+        desc: "3 HAMBÚRGUER SUCULENTO + PORÇÃO COMPLETA DE FRITAS, KETCHUP, MAIONESE, CHEDDAR E BACON + PORÇÃO DE CALABRESA",
+        price: 99.99,
+        img: "./img/Combo Imperio Trio.jpg"
+      },
+      {
+        id: 3,
+        category: "trio",
+        badge: "ESPECIAL AMIGOS",
+        name: "COMBO AMIGOS SUPREMO",
+        desc: "HAMBÚRGUERES SUCULENTOS + BATATA FRITA COMPLETA COM CHEDDAR E BACON + ANÉIS DE CEBOLA (ONIONS) E PORÇÕES",
+        price: 119.99,
+        img: "./img/Combo amigos Supremo.jpg"
+      },
+      {
+        id: 4,
+        category: "casal",
+        badge: "3 PORÇÕES",
+        name: "COMBO CASAL BRABO 3 PORÇÕES",
+        desc: "2 HAMBÚRGUER SUCULENTO + PORÇÃO DE ONIONS + FRITAS COMPLETA KETCHUP, MAIONESE, CHEDDAR E BACON + CALABRESA",
+        price: 89.99,
+        img: "./img/Combo Casal Brabo.jpg"
+      },
+      {
+        id: 5,
+        category: "casal",
+        badge: "DESTAQUE BACON",
+        name: "COMBO CASAL SUPREMO BACON",
+        desc: "2 HAMBÚRGUER BEM SUCULENTO DE BACON + PORÇÃO DE FRITAS COMPLETA KETCHUP, MAIONESE, CHEDDAR E BACON + COXINHA",
+        price: 84.99,
+        img: "./img/Combo Casal Supremo Bacon.jpg"
+      },
+      {
+        id: 6,
+        category: "casal",
+        badge: "CLÁSSICO",
+        name: "COMBO CASAL SUCULENTO",
+        desc: "2 HAMBÚRGUER SUCULENTOS + PORÇÃO DE FRITAS COMPLETA KETCHUP, MAIONESE, CHEDDAR E BACON + NUGGETS",
+        price: 79.99,
+        img: "./img/Combo Casal Suculento.jpg"
+      },
+      {
+        id: 7,
+        category: "familia",
+        badge: "FAMÍLIA",
+        name: "COMBO FAMILIA SUPREMO",
+        desc: "HAMBÚRGUERES ARTESANAIS + BATATA FRITA COMPLETA COM CHEDDAR E BACON + PORÇÕES VARIADAS PARA A FAMÍLIA",
+        price: 149.99,
+        img: "./img/COMBO FAMILIA SUPREMO.jpg"
+      },
+      {
+        id: 8,
+        category: "familia",
+        badge: "TURBINADO",
+        name: "COMBO FAMILIA TURBINADO",
+        desc: "HAMBÚRGUERES SUCULENTOS + PORÇÃO COMPLETA DE FRITAS COM CHEDDAR E BACON + PORÇÕES CROCANTES",
+        price: 159.99,
+        img: "./img/COMBO FAMILIA TURBINADO.jpg"
+      },
+      {
+        id: 9,
+        category: "familia",
+        badge: "MEGA PORÇÃO",
+        name: "COMBO FAMILIA MONSTRO",
+        desc: "COMBO FAMÍLIA CAPRICHADO COM HAMBÚRGUERES, BATATA COMPLETA COM CHEDDAR E BACON, CALABRESA E ONIONS",
+        price: 169.99,
+        img: "./img/Combo Familia Monstro.jpg"
+      }
+    ].map(item => ({
+      ...item,
+      name: item.name.toUpperCase(),
+      desc: item.desc.toUpperCase(),
+      badge: item.badge ? item.badge.toUpperCase() : ""
+    }));
+
+    const logoCandidates = [
+      "./img/Logo Imperio.jpeg",
+      "./img/Logo Imperio.jpg",
+      "./img/Logo Imperio.png",
+      "./img/logo imperio.jpeg",
+      "./img/logo imperio.jpg"
+    ];
+
+    let cart = {};
+    let currentCategory = "todos";
+    let toastTimer = null;
+    let deliveryState = {
+      fee: 5.00,
+      label: "UNIÃO DE VILA NOVA / LAPENA",
+      detail: "UNIÃO DE VILA NOVA E LAPENA — R$ 5,00",
+      distanceKm: null
+    };
+
+    function formatBRL(val) {
+      return val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      toast.textContent = text.toUpperCase();
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function toggleWaPopover() {
+      document.getElementById("wa-popover").classList.toggle("open");
+    }
+
+    function tryLogoFallback(imgEl) {
+      const attempt = parseInt(imgEl.dataset.fallbackAttempt || "0", 10);
+      const nextAttempt = attempt + 1;
+      if (nextAttempt < logoCandidates.length) {
+        imgEl.dataset.fallbackAttempt = String(nextAttempt);
+        imgEl.src = logoCandidates[nextAttempt];
+        return;
+      }
+      imgEl.style.display = "none";
+      const fallback = document.getElementById("logo-fallback");
+      if (fallback) fallback.style.display = "flex";
+    }
+
+    function initCardSpotlight() {
+      document.querySelectorAll(".card").forEach(card => {
+        card.addEventListener("mousemove", e => {
+          const rect = card.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          card.style.setProperty("--mx", `${x}%`);
+          card.style.setProperty("--my", `${y}%`);
+        });
+      });
+    }
+
+    function initBackgroundMotion() {
+      const video = document.getElementById("bg-video");
+      const slides = Array.from(document.querySelectorAll(".bg-slide"));
+
+      if (video) {
+        video.addEventListener("loadeddata", () => {
+          video.classList.add("active");
+          slides.forEach(s => s.classList.remove("active"));
+        });
+        video.addEventListener("error", () => {
+          video.classList.remove("active");
+          if (slides[0]) slides[0].classList.add("active");
+        });
+      }
+
+      if (slides.length > 1) {
+        let idx = 0;
+        setInterval(() => {
+          if (video && video.classList.contains("active")) return;
+          slides[idx].classList.remove("active");
+          idx = (idx + 1) % slides.length;
+          slides[idx].classList.add("active");
+        }, 5500);
+      }
+    }
+
+    function getCandidatePaths(basePath) {
+      const candidates = [basePath];
+      if (basePath.endsWith(".jpg")) {
+        candidates.push(basePath.slice(0, -4) + ".jpeg");
+        candidates.push(basePath.slice(0, -4) + ".png");
+        candidates.push(basePath.slice(0, -4) + ".JPG");
+      } else if (basePath.endsWith(".jpeg")) {
+        candidates.push(basePath.slice(0, -5) + ".jpg");
+        candidates.push(basePath.slice(0, -5) + ".png");
+      }
+      return candidates;
+    }
+
+    function tryFallbackImage(imgEl, originalPath, altText) {
+      const attempt = parseInt(imgEl.dataset.fallbackAttempt || "0", 10);
+      const candidates = getCandidatePaths(originalPath);
+      const nextAttempt = attempt + 1;
+
+      if (nextAttempt < candidates.length) {
+        imgEl.dataset.fallbackAttempt = String(nextAttempt);
+        imgEl.src = candidates[nextAttempt];
+        return;
+      }
+
+      handleImageError(imgEl, originalPath, altText);
+    }
+
+    function handleImageError(imgEl, imgPath, altText) {
+      const wrap = imgEl.parentElement;
+      if (!wrap) return;
+      imgEl.remove();
+      const box = document.createElement("div");
+      box.className = "img-placeholder";
+      box.innerHTML = `<strong>${altText}</strong><span>ARQUIVO NÃO ENCONTRADO EM:</span><code>${imgPath}</code>`;
+      wrap.appendChild(box);
+    }
+
+    function renderMenu() {
+      const container = document.getElementById("menu-container");
+      const searchTerm = (document.getElementById("search-input").value || "").toLowerCase().trim();
+
+      const filtered = menuItems.filter(item => {
+        const matchCat = currentCategory === "todos" || item.category === currentCategory;
+        const matchSearch =
+          !searchTerm ||
+          item.name.toLowerCase().includes(searchTerm) ||
+          item.desc.toLowerCase().includes(searchTerm);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p style="color: var(--muted); padding: 24px 0;">NENHUM ITEM ENCONTRADO NESSA CATEGORIA OU BUSCA.</p>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="section-head">
+          <h2 class="section-title">COMBOS EM DESTAQUE</h2>
+          <span class="count-pill">${filtered.length} ${filtered.length === 1 ? "OPÇÃO" : "OPÇÕES"}</span>
+        </div>
+        <div class="grid">
+          ${filtered.map(item => `
+            <article class="card">
+              <div class="img-wrap" onclick="openDetail(${item.id})">
+                ${item.badge ? `<span class="badge">${item.badge}</span>` : ""}
+                <img
+                  src="${item.img}"
+                  alt="${item.name}"
+                  data-fallback-attempt="0"
+                  onerror="tryFallbackImage(this, '${item.img.replace(/'/g, "\\'")}', '${item.name.replace(/'/g, "\\'")}')"
+                />
+                <div class="img-gradient"></div>
+                <button type="button" class="btn-zoom" onclick="event.stopPropagation(); openDetail(${item.id})">AMPLIAR</button>
+              </div>
+              <div class="card-body">
+                <div>
+                  <h3 class="card-title" onclick="openDetail(${item.id})">${item.name}</h3>
+                  <p class="card-desc">${item.desc}</p>
+                </div>
+                <div class="card-bottom">
+                  <div class="price-box">
+                    <span class="price-label">VALOR</span>
+                    <span class="price">${formatBRL(item.price)}</span>
+                  </div>
+                  <button type="button" class="btn-add" onclick="addToCart(${item.id})">+ ADICIONAR</button>
+                </div>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      `;
+      initCardSpotlight();
+    }
+
+    function openDetail(id) {
+      const item = menuItems.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById("detail-title").textContent = item.name;
+      const detailImg = document.getElementById("detail-img");
+      detailImg.dataset.fallbackAttempt = "0";
+      detailImg.onerror = () => tryFallbackImage(detailImg, item.img, item.name);
+      detailImg.src = item.img;
+      detailImg.alt = item.name;
+      document.getElementById("detail-desc").textContent = item.desc;
+      document.getElementById("detail-price").textContent = formatBRL(item.price);
+      const addBtn = document.getElementById("detail-add-btn");
+      addBtn.onclick = () => {
+        addToCart(item.id);
+        closeDetail();
+      };
+      document.getElementById("detail-backdrop").classList.add("open");
+    }
+
+    function closeDetail() {
+      document.getElementById("detail-backdrop").classList.remove("open");
+    }
+
+    function closeDetailOutside(e) {
+      if (e.target.id === "detail-backdrop") closeDetail();
+    }
+
+    function filterCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderMenu();
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      const item = menuItems.find(i => i.id === id);
+      updateTotals();
+      if (item) showToast(`ADICIONADO: ${item.name}`);
+    }
+
+    function changeQty(id, delta) {
+      if (!cart[id]) return;
+      cart[id] += delta;
+      if (cart[id] <= 0) delete cart[id];
+      updateTotals();
+      renderCartItems();
+    }
+
+    function normalizeText(text) {
+      return (text || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function isFixedFeeNeighborhood(normalizedBairro) {
+      return (
+        normalizedBairro.includes("uniao de vila nova") ||
+        normalizedBairro.includes("vila nova uniao") ||
+        normalizedBairro.includes("lapena")
+      );
+    }
+
+    function formatCepInput() {
+      const input = document.getElementById("cliente-cep");
+      let digits = input.value.replace(/\D/g, "").slice(0, 8);
+      if (digits.length > 5) {
+        digits = digits.slice(0, 5) + "-" + digits.slice(5);
+      }
+      input.value = digits;
+    }
+
+    function feeFromKm(km) {
+      if (km <= 3) return { fee: 5.00, label: `FORA DO BAIRRO (${km.toFixed(1)} KM — 1 A 3 KM)` };
+      if (km <= 6) return { fee: 8.00, label: `FORA DO BAIRRO (${km.toFixed(1)} KM — 4 A 6 KM)` };
+      return { fee: 10.00, label: `FORA DO BAIRRO (${km.toFixed(1)} KM — 7 A 8 KM)` };
+    }
+
+    async function geocodeAddress(query) {
+      const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q=${encodeURIComponent(query)}`;
+      const res = await fetch(url, { headers: { "Accept": "application/json" } });
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (!data || !data.length) return null;
+      return { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) };
+    }
+
+    async function routeDistanceKm(origin, dest) {
+      const url = `https://router.project-osrm.org/route/v1/driving/${origin.lon},${origin.lat};${dest.lon},${dest.lat}?overview=false`;
+      const res = await fetch(url);
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (!data || !data.routes || !data.routes.length) return null;
+      return data.routes[0].distance / 1000;
+    }
+
+    async function calculateByCep() {
+      const tipo = document.getElementById("tipo-entrega").value;
+      if (tipo !== "Entrega") {
+        updateTotals();
+        return;
+      }
+
+      const cepDigits = document.getElementById("cliente-cep").value.replace(/\D/g, "");
+      if (cepDigits.length !== 8) {
+        updateTotals();
+        return;
+      }
+
+      document.getElementById("fee-status-text").textContent = "CONSULTANDO CEP E CALCULANDO TAXA...";
+
+      try {
+        const res = await fetch(`https://viacep.com.br/ws/${cepDigits}/json/`);
+        const data = await res.json();
+
+        if (data.erro) {
+          deliveryState = {
+            fee: 10.00,
+            label: "CEP NÃO ENCONTRADO",
+            detail: "CEP NÃO LOCALIZADO — VERIFIQUE O CEP DIGITADO",
+            distanceKm: null
+          };
+          updateTotals();
+          return;
+        }
+
+        const bairroNorm = normalizeText(data.bairro);
+        const enderecoInput = document.getElementById("cliente-endereco");
+        if (!enderecoInput.value.trim()) {
+          const rua = data.logradouro ? `${data.logradouro}, ` : "";
+          enderecoInput.value = `${rua}${data.bairro} - ${data.localidade}/${data.uf}`.toUpperCase();
+        }
+
+        if (isFixedFeeNeighborhood(bairroNorm)) {
+          deliveryState = {
+            fee: 5.00,
+            label: `BAIRRO ${String(data.bairro || "").toUpperCase()}`,
+            detail: `BAIRRO ${String(data.bairro || "").toUpperCase()} — TAXA FIXA DE R$ 5,00`,
+            distanceKm: BASE_RADIUS_KM
+          };
+          updateTotals();
+          return;
+        }
+
+        const [originCoord, destCoord] = await Promise.all([
+          geocodeAddress("Uniao de Vila Nova, Sao Paulo, SP, Brazil"),
+          geocodeAddress(`${data.logradouro || ""}, ${data.bairro || ""}, ${data.localidade}, ${data.uf}, Brazil`)
+        ]);
+
+        if (originCoord && destCoord) {
+          const km = await routeDistanceKm(originCoord, destCoord);
+          if (typeof km === "number" && !Number.isNaN(km)) {
+            const tier = feeFromKm(km);
+            deliveryState = {
+              fee: tier.fee,
+              label: tier.label,
+              detail: `${String(data.bairro || "FORA DO BAIRRO").toUpperCase()} (${km.toFixed(1)} KM) — ${formatBRL(tier.fee)}`,
+              distanceKm: km
+            };
+            updateTotals();
+            return;
+          }
+        }
+
+        deliveryState = {
+          fee: 10.00,
+          label: `FORA DO BAIRRO (${String(data.bairro || "CEP " + cepDigits).toUpperCase()})`,
+          detail: `FORA DA ÁREA DE R$ 5,00 — DISTÂNCIA ESTIMADA NA FAIXA MÁXIMA (R$ 10,00)`,
+          distanceKm: null
+        };
+      } catch (_) {
+        deliveryState = {
+          fee: 10.00,
+          label: "CONSULTA INDISPONÍVEL NO MOMENTO",
+          detail: "NÃO FOI POSSÍVEL CALCULAR AUTOMATICAMENTE AGORA — TENTE NOVAMENTE PELO CEP",
+          distanceKm: null
+        };
+      }
+
+      updateTotals();
+    }
+
+    function getDeliveryInfo() {
+      const tipo = document.getElementById("tipo-entrega").value;
+      if (tipo === "Retirada") {
+        return {
+          fee: 0,
+          label: "RETIRADA NO LOCAL",
+          detail: "RETIRADA NO LOCAL — SEM TAXA DE ENTREGA"
+        };
+      }
+      return deliveryState;
+    }
+
+    function updateTotals() {
+      let totalQty = 0;
+      let subtotal = 0;
+
+      for (const id in cart) {
+        const item = menuItems.find(i => i.id == id);
+        if (item) {
+          totalQty += cart[id];
+          subtotal += item.price * cart[id];
+        }
+      }
+
+      const delivery = getDeliveryInfo();
+      const grandTotal = subtotal + delivery.fee;
+
+      const bar = document.getElementById("cart-bar");
+      if (totalQty === 0) {
+        bar.classList.add("hidden");
+      } else {
+        bar.classList.remove("hidden");
+        document.getElementById("cart-badge").textContent = `${totalQty} ${totalQty === 1 ? "ITEM" : "ITENS"}`;
+        document.getElementById("cart-total-bar").textContent = formatBRL(grandTotal);
+      }
+
+      document.getElementById("subtotal-combos").textContent = formatBRL(subtotal);
+      document.getElementById("taxa-entrega-valor").textContent = formatBRL(delivery.fee);
+      document.getElementById("fee-status-text").textContent = delivery.detail;
+      document.getElementById("modal-total").textContent = formatBRL(grandTotal);
+    }
+
+    function renderCartItems() {
+      const container = document.getElementById("cart-items");
+      const ids = Object.keys(cart);
+
+      if (ids.length === 0) {
+        container.innerHTML = `<p style="color: var(--muted); padding: 12px 0;">SEU CARRINHO ESTÁ VAZIO.</p>`;
+        return;
+      }
+
+      container.innerHTML = ids.map(id => {
+        const item = menuItems.find(i => i.id == id);
+        return `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong><br/>
+              <small style="color: var(--gold-bright); font-weight: 700;">${formatBRL(item.price * cart[id])}</small>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="changeQty(${id}, -1)">-</button>
+              <span style="font-weight: 800; min-width: 18px; text-align: center;">${cart[id]}</span>
+              <button type="button" class="qty-btn" onclick="changeQty(${id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openCart() {
+      document.getElementById("wa-popover").classList.remove("open");
+      renderCartItems();
+      updateTotals();
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function closeCart() {
+      document.getElementById("modal-backdrop").classList.remove("open");
+    }
+
+    function closeCartOutside(e) {
+      if (e.target.id === "modal-backdrop") closeCart();
+    }
+
+    function toggleEndereco() {
+      const tipo = document.getElementById("tipo-entrega").value;
+      document.getElementById("grupo-entrega").style.display = tipo === "Entrega" ? "block" : "none";
+      updateTotals();
+    }
+
+    function sendWhatsApp() {
+      const ids = Object.keys(cart);
+      if (ids.length === 0) {
+        alert("ADICIONE PELO MENOS UM COMBO AO CARRINHO.");
+        return;
+      }
+
+      const nome = document.getElementById("cliente-nome").value.trim().toUpperCase();
+      const tipo = document.getElementById("tipo-entrega").value.toUpperCase();
+      const cep = document.getElementById("cliente-cep").value.trim();
+      const endereco = document.getElementById("cliente-endereco").value.trim().toUpperCase();
+      const pagamento = document.getElementById("forma-pagamento").value.toUpperCase();
+      const obs = document.getElementById("observacoes").value.trim().toUpperCase();
+
+      if (!nome) {
+        alert("PREENCHA O SEU NOME PARA ENVIAR O PEDIDO.");
+        return;
+      }
+
+      if (tipo === "ENTREGA" && !endereco) {
+        alert("INFORME O ENDEREÇO DE ENTREGA.");
+        return;
+      }
+
+      let subtotal = 0;
+      let linhasItens = "";
+
+      ids.forEach(id => {
+        const item = menuItems.find(i => i.id == id);
+        const itemSubtotal = item.price * cart[id];
+        subtotal += itemSubtotal;
+        linhasItens += `• ${cart[id]}X ${item.name} — ${formatBRL(itemSubtotal)}\n`;
+      });
+
+      const delivery = getDeliveryInfo();
+      const total = subtotal + delivery.fee;
+
+      let msg = `*NOVO PEDIDO — IMPÉRIO LANCHES*\n\n`;
+      msg += `*CLIENTE:* ${nome}\n`;
+      msg += `*MODALIDADE:* ${tipo}\n`;
+      if (tipo === "ENTREGA") {
+        if (cep) msg += `*CEP:* ${cep}\n`;
+        msg += `*ENDEREÇO:* ${endereco}\n`;
+        msg += `*REGRA DE ENTREGA:* ${delivery.label}\n`;
+      }
+      msg += `\n*ITENS:*\n${linhasItens}`;
+      msg += `\n*SUBTOTAL:* ${formatBRL(subtotal)}\n`;
+      msg += `*TAXA DE ENTREGA:* ${formatBRL(delivery.fee)}\n`;
+      msg += `*TOTAL:* ${formatBRL(total)}\n`;
+      msg += `*PAGAMENTO:* ${pagamento}\n`;
+      if (obs) {
+        msg += `*OBSERVAÇÕES:* ${obs}\n`;
+      }
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    initBackgroundMotion();
+    renderMenu();
+  </script>
+</body>
+</html>
