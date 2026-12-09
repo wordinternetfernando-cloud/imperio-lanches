@@ -4,27 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Império Lanches | Hamburgueria Artesanal & Combos</title>
-  <link rel="icon" type="image/jpeg" href="./img/Logo Imperio.jpeg" />
-  <link rel="icon" type="image/png" href="./img/Logo Imperio.png" />
-  <link rel="apple-touch-icon" href="./img/Logo Imperio.jpeg" />
+  <link rel="icon" type="image/jpeg" href="./img/Logo%20Imperio.jpeg" />
+  <link rel="icon" type="image/png" href="./img/Logo%20Imperio.png" />
+  <link rel="apple-touch-icon" href="./img/Logo%20Imperio.jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #07080c;
-      --surface: rgba(16, 18, 25, 0.86);
-      --surface-elevated: rgba(23, 26, 36, 0.96);
-      --gold: #f59e0b;
-      --gold-bright: #fcd34d;
-      --gold-dark: #b45309;
-      --cyan: #38bdf8;
+      --bg: #050506;
+      --matte-surface: rgba(16, 14, 13, 0.92);
+      --matte-card: linear-gradient(165deg, rgba(22, 19, 17, 0.94), rgba(11, 10, 9, 0.97));
+      --matte-elevated: #141110;
+      --matte-input: #0a0908;
+      --orange-core: #ff5a00;
+      --orange-bright: #ff8c1a;
+      --orange-hot: #ff3d00;
+      --orange-deep: #9a3412;
+      --orange-glow: rgba(255, 90, 0, 0.45);
+      --orange-glow-strong: rgba(255, 115, 0, 0.72);
       --whatsapp: #22c55e;
       --whatsapp-hover: #16a34a;
-      --text: #f8fafc;
-      --muted: #9ca3af;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-gold: rgba(251, 191, 36, 0.45);
+      --text: #ffffff;
+      --muted: #a19b95;
+      --border-matte: rgba(255, 255, 255, 0.08);
+      --border-orange: rgba(255, 106, 0, 0.55);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -37,9 +41,9 @@
       padding-bottom: 120px;
       position: relative;
       overflow-x: hidden;
-      -webkit-tap-highlight-color: rgba(251, 191, 36, 0.2);
+      -webkit-tap-highlight-color: rgba(255, 90, 0, 0.25);
     }
-    .bg-stage { position: fixed; inset: 0; z-index: -3; overflow: hidden; background: #07080c; }
+    .bg-stage { position: fixed; inset: 0; z-index: -3; overflow: hidden; background: #050506; }
     .bg-slide {
       position: absolute;
       inset: -4%;
@@ -49,8 +53,8 @@
       transform: scale(1);
       transition: opacity 1.4s ease, transform 9s ease;
     }
-    .bg-slide.active { opacity: 0.36; transform: scale(1.08); }
-    .bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.38; display: none; }
+    .bg-slide.active { opacity: 0.32; transform: scale(1.08); }
+    .bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.34; display: none; }
     .bg-video.active { display: block; }
     .cyber-grid {
       position: fixed;
@@ -58,10 +62,10 @@
       z-index: -2;
       pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(251, 191, 36, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(251, 191, 36, 0.045) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255, 90, 0, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 90, 0, 0.06) 1px, transparent 1px);
       background-size: 44px 44px;
-      mask-image: radial-gradient(circle at 50% 20%, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.25) 85%);
+      mask-image: radial-gradient(circle at 50% 20%, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.2) 85%);
     }
     .bg-overlay {
       position: fixed;
@@ -69,17 +73,20 @@
       z-index: -1;
       pointer-events: none;
       background:
-        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.18), transparent 55%),
-        radial-gradient(circle at 85% 25%, rgba(56, 189, 248, 0.08), transparent 45%),
-        linear-gradient(180deg, rgba(7, 8, 12, 0.72) 0%, rgba(7, 8, 12, 0.9) 60%, rgba(7, 8, 12, 0.98) 100%);
+        radial-gradient(circle at 50% 0%, rgba(255, 90, 0, 0.26), transparent 54%),
+        radial-gradient(circle at 85% 25%, rgba(255, 61, 0, 0.14), transparent 45%),
+        linear-gradient(180deg, rgba(5, 5, 6, 0.74) 0%, rgba(5, 5, 6, 0.92) 60%, rgba(5, 5, 6, 0.99) 100%);
     }
+
+    /* HUD Fosco com brilho laranja interativo */
     .top-hud {
       position: sticky;
       top: 0;
       z-index: 80;
-      backdrop-filter: blur(14px);
-      background: rgba(10, 12, 18, 0.78);
-      border-bottom: 1px solid rgba(251, 191, 36, 0.18);
+      backdrop-filter: blur(16px);
+      background: rgba(10, 9, 8, 0.88);
+      border-bottom: 1px solid rgba(255, 90, 0, 0.28);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.75);
     }
     .top-hud-inner {
       max-width: 1080px;
@@ -95,103 +102,139 @@
       align-items: center;
       gap: 10px;
       font-family: "Bebas Neue", sans-serif;
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       letter-spacing: 0.06em;
-      color: var(--gold-bright);
+      color: var(--orange-bright);
+      text-shadow: 0 0 18px rgba(255, 90, 0, 0.45);
       min-width: 0;
     }
     .hud-tag {
       font-family: "Plus Jakarta Sans", sans-serif;
       font-size: 0.7rem;
-      font-weight: 700;
-      padding: 3px 8px;
+      font-weight: 800;
+      padding: 3px 9px;
       border-radius: 6px;
-      background: rgba(251, 191, 36, 0.14);
-      color: var(--gold-bright);
-      border: 1px solid rgba(251, 191, 36, 0.3);
+      background: rgba(255, 90, 0, 0.16);
+      color: var(--orange-bright);
+      border: 1px solid rgba(255, 115, 0, 0.45);
+      box-shadow: 0 0 12px rgba(255, 90, 0, 0.25);
       white-space: nowrap;
     }
     .hud-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .hud-btn {
-      background: rgba(255, 255, 255, 0.05);
+      background: #141210;
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       padding: 7px 13px;
       border-radius: 10px;
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
-      transition: all 0.2s ease;
+      transition: all 0.22s ease;
       white-space: nowrap;
     }
-    .hud-btn:hover { border-color: var(--border-gold); color: var(--gold-bright); transform: translateY(-1px); }
-    .hud-btn.wa { background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.4); color: #4ade80; }
-    .hud-btn.wa:hover { background: rgba(34, 197, 94, 0.26); }
+    .hud-btn:hover {
+      background: rgba(255, 90, 0, 0.16);
+      border-color: var(--orange-bright);
+      color: var(--orange-bright);
+      box-shadow: 0 0 18px var(--orange-glow);
+      transform: translateY(-1px);
+    }
+    .hud-btn.wa {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #4ade80;
+    }
+    .hud-btn.wa:hover {
+      background: rgba(34, 197, 94, 0.26);
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.35);
+    }
+
+    /* Hero Dark Matte + Brilho Neon Laranja */
     .hero { position: relative; padding: 36px 20px 30px; }
     .hero-card {
       max-width: 880px;
       margin: 0 auto;
-      background: linear-gradient(160deg, rgba(20, 23, 33, 0.88), rgba(12, 14, 20, 0.92));
-      border: 1px solid var(--border-gold);
+      background: var(--matte-card);
+      border: 1px solid var(--border-orange);
       border-radius: 28px;
-      padding: 34px 24px;
+      padding: 36px 24px;
       text-align: center;
       box-shadow:
-        0 26px 64px rgba(0, 0, 0, 0.72),
-        0 0 38px rgba(245, 158, 11, 0.12),
-        0 0 0 1px rgba(251, 191, 36, 0.12) inset;
+        0 28px 68px rgba(0, 0, 0, 0.85),
+        0 0 42px rgba(255, 90, 0, 0.2),
+        0 0 0 1px rgba(255, 115, 0, 0.15) inset;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 12px;
       position: relative;
       overflow: hidden;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hero-card:hover {
+      border-color: var(--orange-bright);
+      box-shadow:
+        0 30px 72px rgba(0, 0, 0, 0.88),
+        0 0 56px rgba(255, 90, 0, 0.32),
+        0 0 0 1px rgba(255, 140, 26, 0.28) inset;
     }
     .hero-card::after {
       content: "";
       position: absolute;
       top: 0;
-      left: 15%;
-      right: 15%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold-bright), var(--cyan), var(--gold-bright), transparent);
-      opacity: 0.75;
+      left: 12%;
+      right: 12%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--orange-hot), var(--orange-bright), var(--orange-hot), transparent);
+      box-shadow: 0 0 18px var(--orange-core);
+    }
+    .hero-logo-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+      position: relative;
     }
     .logo-ring {
-      width: 128px;
-      height: 128px;
+      width: 132px;
+      height: 132px;
       border-radius: 50%;
       padding: 4px;
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--cyan));
-      box-shadow: 0 0 28px rgba(245, 158, 11, 0.35);
-      margin-bottom: 4px;
+      background: linear-gradient(135deg, var(--orange-bright), var(--orange-core), var(--orange-hot));
+      box-shadow: 0 0 34px rgba(255, 90, 0, 0.55), 0 0 12px rgba(255, 140, 26, 0.4) inset;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-    .brand-logo { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; background: #141417; }
+    .logo-ring:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 46px rgba(255, 106, 0, 0.8);
+    }
+    .brand-logo { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; background: #0d0b0a; }
     .logo-fallback {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, #2b2310, #0d0f16 78%);
+      background: radial-gradient(circle at 30% 25%, #2a1408, #090807 78%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      color: var(--gold-bright);
+      color: var(--orange-bright);
       font-family: "Bebas Neue", sans-serif;
       line-height: 0.95;
       letter-spacing: 0.06em;
       padding: 8px;
     }
-    .logo-fallback .crown { font-size: 1rem; margin-bottom: 2px; color: var(--gold-bright); }
+    .logo-fallback .crown { font-size: 1rem; margin-bottom: 2px; color: var(--orange-bright); }
     .logo-fallback strong { font-size: 1.75rem; color: #ffffff; }
-    .logo-fallback span { font-size: 0.95rem; color: var(--gold-bright); }
+    .logo-fallback span { font-size: 0.95rem; color: var(--orange-bright); }
     .status-badge {
       display: inline-flex;
       align-items: center;
@@ -199,73 +242,94 @@
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.78rem;
-      font-weight: 700;
-      background: rgba(34, 197, 94, 0.14);
-      color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.38);
+      font-weight: 800;
+      background: rgba(255, 90, 0, 0.14);
+      color: var(--orange-bright);
+      border: 1px solid rgba(255, 115, 0, 0.45);
+      box-shadow: 0 0 16px rgba(255, 90, 0, 0.22);
     }
     .status-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 12px #22c55e;
+      background: var(--orange-bright);
+      box-shadow: 0 0 12px var(--orange-core);
       animation: pulse 2s infinite;
     }
     @keyframes pulse {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.3); opacity: 0.65; }
+      50% { transform: scale(1.35); opacity: 0.65; }
     }
-    .hero h1 { font-family: "Bebas Neue", sans-serif; font-size: clamp(3rem, 7.2vw, 4.4rem); letter-spacing: 0.05em; line-height: 0.98; color: var(--text); }
+    .hero h1 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(3.1rem, 7.2vw, 4.5rem);
+      letter-spacing: 0.05em;
+      line-height: 0.98;
+      color: var(--text);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    }
     .hero h1 span {
-      background: linear-gradient(90deg, var(--gold-bright), var(--gold));
+      background: linear-gradient(90deg, #ffb347, var(--orange-core), var(--orange-hot));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(255, 90, 0, 0.45));
     }
     .hero-sub { color: var(--muted); max-width: 560px; font-size: 0.98rem; }
     .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; width: 100%; }
+
+    /* Botões Laranja Brilhante Interativo */
     .btn-primary-hero {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #09090b;
+      background: linear-gradient(135deg, var(--orange-bright), var(--orange-core), var(--orange-hot));
+      color: #090706;
       text-decoration: none;
       font-weight: 800;
-      font-size: 0.9rem;
-      padding: 12px 22px;
+      font-size: 0.92rem;
+      padding: 13px 23px;
       border-radius: 12px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.22s ease, filter 0.2s ease;
+      box-shadow: 0 8px 24px rgba(255, 90, 0, 0.42), 0 0 0 1px rgba(255, 180, 100, 0.35) inset;
       text-align: center;
     }
-    .btn-primary-hero:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(245, 158, 11, 0.4); }
+    .btn-primary-hero:hover {
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.08);
+      box-shadow: 0 12px 34px rgba(255, 90, 0, 0.68), 0 0 22px rgba(255, 140, 26, 0.45);
+    }
+    .btn-primary-hero:active { transform: scale(0.98); }
+
     .btn-wa-hero {
       background: linear-gradient(135deg, #4ade80, var(--whatsapp-hover));
       color: #052e16;
       text-decoration: none;
       font-weight: 800;
       font-size: 0.9rem;
-      padding: 12px 22px;
+      padding: 13px 22px;
       border-radius: 12px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-      box-shadow: 0 8px 22px rgba(34, 197, 94, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.22s ease;
+      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.32);
     }
-    .btn-wa-hero:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(34, 197, 94, 0.42); }
+    .btn-wa-hero:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(34, 197, 94, 0.5); }
+
     .container { max-width: 1080px; margin: 0 auto; padding: 24px 18px; }
+
+    /* Toolbar Dark Fosco */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
       align-items: center;
       justify-content: space-between;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--matte-surface);
+      border: 1px solid rgba(255, 90, 0, 0.22);
       padding: 14px 16px;
       border-radius: 18px;
       margin-bottom: 28px;
       backdrop-filter: blur(12px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7);
     }
     .tabs {
       display: flex;
@@ -277,113 +341,143 @@
     }
     .tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
-      background: rgba(255, 255, 255, 0.04);
+      background: #14110f;
       color: var(--muted);
-      border: 1px solid transparent;
+      border: 1px solid rgba(255, 255, 255, 0.08);
       padding: 9px 16px;
       border-radius: 11px;
       cursor: pointer;
       font-weight: 700;
       font-size: 0.84rem;
       white-space: nowrap;
-      transition: all 0.2s ease;
+      transition: all 0.22s ease;
       flex-shrink: 0;
     }
-    .tab-btn.active { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: #09090b; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.25); }
-    .tab-btn:hover:not(.active) { color: var(--text); border-color: var(--border-gold); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--orange-bright), var(--orange-core));
+      color: #090706;
+      border-color: var(--orange-bright);
+      box-shadow: 0 6px 22px rgba(255, 90, 0, 0.5);
+    }
+    .tab-btn:hover:not(.active) {
+      color: var(--orange-bright);
+      border-color: var(--border-orange);
+      background: rgba(255, 90, 0, 0.1);
+      box-shadow: 0 0 14px rgba(255, 90, 0, 0.22);
+    }
     .search-box { position: relative; flex: 1; min-width: 220px; max-width: 320px; }
     .search-box input {
       width: 100%;
       padding: 10px 14px;
       border-radius: 11px;
-      border: 1px solid var(--border);
-      background: rgba(9, 10, 15, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--matte-input);
       color: var(--text);
       font-size: 16px;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
     }
-    .search-box input:focus { border-color: var(--gold-bright); box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.14); }
+    .search-box input:focus {
+      border-color: var(--orange-bright);
+      box-shadow: 0 0 0 3px rgba(255, 90, 0, 0.22), 0 0 16px rgba(255, 90, 0, 0.25);
+    }
+
     .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
-    .section-title { font-family: "Bebas Neue", sans-serif; font-size: 2.1rem; letter-spacing: 0.04em; color: var(--text); display: flex; align-items: center; gap: 10px; }
+    .section-title { font-family: "Bebas Neue", sans-serif; font-size: 2.15rem; letter-spacing: 0.04em; color: var(--text); display: flex; align-items: center; gap: 10px; }
     .section-title::before {
       content: "";
       width: 6px;
-      height: 26px;
+      height: 28px;
       border-radius: 99px;
-      background: linear-gradient(180deg, var(--gold-bright), var(--gold-dark));
-      box-shadow: 0 0 12px rgba(251, 191, 36, 0.5);
+      background: linear-gradient(180deg, var(--orange-bright), var(--orange-hot));
+      box-shadow: 0 0 16px var(--orange-core);
     }
     .count-pill {
       font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--gold-bright);
-      background: rgba(251, 191, 36, 0.08);
-      border: 1px solid rgba(251, 191, 36, 0.25);
+      font-weight: 800;
+      color: var(--orange-bright);
+      background: rgba(255, 90, 0, 0.12);
+      border: 1px solid rgba(255, 115, 0, 0.35);
       padding: 5px 12px;
       border-radius: 999px;
       white-space: nowrap;
+      box-shadow: 0 0 14px rgba(255, 90, 0, 0.16);
     }
+
+    /* Cards Dark Foscos + Spotlight Laranja Brilhante */
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 22px; }
     .card {
       --mx: 50%;
       --my: 50%;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--matte-card);
+      border: 1px solid var(--border-matte);
       border-radius: 22px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       backdrop-filter: blur(12px);
       position: relative;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.78);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .card::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(320px circle at var(--mx) var(--my), rgba(251, 191, 36, 0.14), transparent 70%);
+      background: radial-gradient(340px circle at var(--mx) var(--my), rgba(255, 95, 0, 0.22), transparent 70%);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
       z-index: 1;
     }
     .card:hover::before { opacity: 1; }
-    .card:hover { transform: translateY(-6px); border-color: var(--border-gold); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.72), 0 0 24px rgba(245, 158, 11, 0.12); }
-    .img-wrap { position: relative; height: 235px; background: #12141c; overflow: hidden; cursor: pointer; }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--orange-bright);
+      box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.86),
+        0 0 32px rgba(255, 90, 0, 0.28),
+        0 0 0 1px rgba(255, 140, 26, 0.22) inset;
+    }
+    .img-wrap { position: relative; height: 235px; background: #0d0b0a; overflow: hidden; cursor: pointer; }
     .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
     .card:hover .img-wrap img { transform: scale(1.06); }
-    .img-gradient { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 45%, rgba(16, 18, 25, 0.94) 100%); pointer-events: none; }
+    .img-gradient { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.06) 45%, rgba(14, 12, 11, 0.96) 100%); pointer-events: none; }
     .badge {
       position: absolute;
       top: 12px;
       left: 12px;
       z-index: 2;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
       font-size: 0.74rem;
-      font-weight: 700;
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #09090b;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--orange-bright), var(--orange-core));
+      color: #090706;
+      box-shadow: 0 4px 16px rgba(255, 90, 0, 0.55);
     }
     .btn-zoom {
       position: absolute;
       bottom: 12px;
       right: 12px;
       z-index: 2;
-      background: rgba(9, 10, 15, 0.82);
+      background: rgba(12, 10, 9, 0.88);
       color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 115, 0, 0.35);
       padding: 6px 11px;
       border-radius: 9px;
       font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
       backdrop-filter: blur(6px);
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
-    .btn-zoom:hover { background: var(--gold-bright); color: #09090b; border-color: var(--gold-bright); }
+    .btn-zoom:hover {
+      background: var(--orange-core);
+      color: #090706;
+      border-color: var(--orange-bright);
+      box-shadow: 0 0 16px var(--orange-glow-strong);
+    }
     .img-placeholder {
       width: 100%;
       height: 100%;
@@ -397,38 +491,49 @@
       font-size: 0.84rem;
       gap: 6px;
     }
-    .img-placeholder code { color: var(--gold-bright); background: rgba(0, 0, 0, 0.55); padding: 3px 8px; border-radius: 6px; }
+    .img-placeholder code { color: var(--orange-bright); background: rgba(0, 0, 0, 0.65); padding: 3px 8px; border-radius: 6px; }
     .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 16px; position: relative; z-index: 2; }
-    .card-title { font-size: 1.14rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; color: var(--text); margin-bottom: 6px; cursor: pointer; transition: color 0.2s ease; }
-    .card-title:hover { color: var(--gold-bright); }
+    .card-title { font-size: 1.14rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; color: var(--text); margin-bottom: 6px; cursor: pointer; transition: color 0.2s ease, text-shadow 0.2s ease; }
+    .card-title:hover { color: var(--orange-bright); text-shadow: 0 0 14px rgba(255, 90, 0, 0.45); }
     .card-desc { font-size: 0.9rem; color: var(--muted); }
-    .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
     .price-box { display: flex; flex-direction: column; }
     .price-label { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
-    .price { font-size: 1.32rem; font-weight: 800; color: var(--gold-bright); }
+    .price {
+      font-size: 1.34rem;
+      font-weight: 800;
+      color: var(--orange-bright);
+      text-shadow: 0 0 14px rgba(255, 90, 0, 0.35);
+    }
     .btn-add {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #09090b;
-      border: none;
+      background: linear-gradient(135deg, var(--orange-bright), var(--orange-core));
+      color: #090706;
+      border: 1px solid rgba(255, 180, 100, 0.35);
       padding: 11px 16px;
       border-radius: 12px;
       font-weight: 800;
       font-size: 0.86rem;
       cursor: pointer;
-      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 18px rgba(255, 90, 0, 0.34);
       white-space: nowrap;
     }
-    .btn-add:hover { filter: brightness(1.07); transform: translateY(-1px); box-shadow: 0 8px 18px rgba(251, 191, 36, 0.28); }
-    .btn-add:active { transform: scale(0.97); }
+    .btn-add:hover {
+      filter: brightness(1.09);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(255, 90, 0, 0.65), 0 0 16px rgba(255, 140, 26, 0.45);
+    }
+    .btn-add:active { transform: scale(0.96); }
 
+    /* Mini Cardápio Fosco + Hover Interativo */
     .pizzeria-menu-section { margin-top: 44px; }
     .pizzeria-sheet {
-      background: var(--surface);
-      border: 1px solid var(--border-gold);
+      background: var(--matte-card);
+      border: 1px solid var(--border-orange);
       border-radius: 24px;
       padding: 24px;
       backdrop-filter: blur(12px);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78), 0 0 28px rgba(255, 90, 0, 0.12);
     }
     .pizzeria-intro { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
     .pizzeria-list { display: flex; flex-direction: column; }
@@ -437,37 +542,43 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 16px 4px;
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
+      padding: 16px 10px;
+      border-radius: 14px;
+      border-bottom: 1px dashed rgba(255, 115, 0, 0.22);
+      transition: background 0.2s ease, transform 0.2s ease;
     }
-    .pizzeria-row:last-child { border-bottom: none; padding-bottom: 4px; }
+    .pizzeria-row:hover {
+      background: rgba(255, 90, 0, 0.08);
+    }
+    .pizzeria-row:last-child { border-bottom: none; padding-bottom: 6px; }
     .pizzeria-info { flex: 1; min-width: 0; }
     .pizzeria-name {
       font-size: 1.06rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.02em;
-      color: var(--gold-bright);
+      color: var(--orange-bright);
       margin-bottom: 4px;
     }
     .pizzeria-ingredients { font-size: 0.9rem; color: var(--muted); }
     .pizzeria-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
-    .pizzeria-price { font-size: 1.15rem; font-weight: 800; color: var(--text); white-space: nowrap; }
+    .pizzeria-price { font-size: 1.16rem; font-weight: 800; color: var(--text); white-space: nowrap; }
 
+    /* Avaliação Dark Fosca */
     .feedback-section { margin-top: 44px; }
     .feedback-card {
-      background: var(--surface);
-      border: 1px solid var(--border-gold);
+      background: var(--matte-card);
+      border: 1px solid var(--border-orange);
       border-radius: 24px;
       padding: 24px;
       backdrop-filter: blur(12px);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78), 0 0 28px rgba(255, 90, 0, 0.12);
     }
     .feedback-sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
     .stars-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .star-btn {
-      background: rgba(9, 10, 15, 0.9);
-      border: 1px solid var(--border);
+      background: var(--matte-input);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       color: var(--muted);
       font-size: 1.55rem;
       line-height: 1;
@@ -475,11 +586,16 @@
       height: 48px;
       border-radius: 12px;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease, color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
     }
-    .star-btn:hover { transform: translateY(-2px); border-color: var(--border-gold); color: var(--gold-bright); }
-    .star-btn.active { background: rgba(251, 191, 36, 0.16); border-color: var(--gold-bright); color: var(--gold-bright); box-shadow: 0 0 14px rgba(251, 191, 36, 0.22); }
-    .rating-label { font-size: 0.86rem; font-weight: 700; color: var(--gold-bright); margin-left: 6px; }
+    .star-btn:hover { transform: translateY(-2px); border-color: var(--orange-bright); color: var(--orange-bright); box-shadow: 0 0 16px var(--orange-glow); }
+    .star-btn.active {
+      background: rgba(255, 90, 0, 0.18);
+      border-color: var(--orange-bright);
+      color: var(--orange-bright);
+      box-shadow: 0 0 18px rgba(255, 90, 0, 0.35);
+    }
+    .rating-label { font-size: 0.86rem; font-weight: 700; color: var(--orange-bright); margin-left: 6px; }
     .feedback-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
     .btn-feedback-send {
       background: linear-gradient(135deg, #4ade80, var(--whatsapp-hover));
@@ -490,9 +606,10 @@
       font-size: 0.9rem;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(34, 197, 94, 0.25);
+      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.3);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .btn-feedback-send:hover { filter: brightness(1.06); }
+    .btn-feedback-send:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(34, 197, 94, 0.45); }
     .privacy-note { font-size: 0.8rem; color: var(--muted); }
     .admin-trigger {
       background: transparent;
@@ -504,29 +621,31 @@
       text-decoration: underline;
       margin-top: 12px;
     }
-    .admin-trigger:hover { color: var(--gold-bright); }
+    .admin-trigger:hover { color: var(--orange-bright); }
     .admin-entry {
-      background: rgba(9, 10, 15, 0.85);
-      border: 1px solid var(--border);
+      background: var(--matte-input);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 14px;
       padding: 12px 14px;
       margin-bottom: 10px;
     }
-    .admin-entry-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--gold-bright); font-weight: 700; margin-bottom: 4px; }
+    .admin-entry-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--orange-bright); font-weight: 700; margin-bottom: 4px; }
     .admin-entry-msg { font-size: 0.9rem; color: var(--text); white-space: pre-line; }
+
+    /* Toast & Barra do Carrinho Laranja Neon */
     .toast {
       position: fixed;
       top: 66px;
       right: 20px;
       z-index: 120;
-      background: rgba(18, 21, 31, 0.96);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-bright);
+      background: #14110f;
+      border: 1px solid var(--orange-bright);
+      color: var(--orange-bright);
       padding: 12px 16px;
       border-radius: 14px;
       font-size: 0.86rem;
-      font-weight: 700;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.7);
+      font-weight: 800;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.85), 0 0 22px var(--orange-glow);
       transform: translateY(-20px);
       opacity: 0;
       pointer-events: none;
@@ -540,8 +659,8 @@
       transform: translateX(-50%);
       width: calc(100% - 104px);
       max-width: 620px;
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #09090b;
+      background: linear-gradient(135deg, var(--orange-bright), var(--orange-core), var(--orange-hot));
+      color: #090706;
       padding: 15px 22px;
       border-radius: 18px;
       display: flex;
@@ -549,31 +668,76 @@
       justify-content: space-between;
       gap: 10px;
       font-weight: 800;
-      font-size: 0.9rem;
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.82), 0 0 24px rgba(251, 191, 36, 0.3);
+      font-size: 0.92rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.88), 0 0 32px rgba(255, 90, 0, 0.58);
       cursor: pointer;
       z-index: 90;
-      transition: transform 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .cart-bar:hover { transform: translateX(-50%) translateY(-2px); }
+    .cart-bar:hover {
+      transform: translateX(-50%) translateY(-3px);
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.92), 0 0 42px rgba(255, 115, 0, 0.8);
+    }
     .cart-bar.hidden { display: none; }
-    .cart-badge { background: #09090b; color: var(--gold-bright); padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; white-space: nowrap; }
+    .cart-badge { background: #090706; color: var(--orange-bright); padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; white-space: nowrap; }
+
+    /* Mascote + WhatsApp Flutuante */
     .wa-float-wrap { position: fixed; bottom: 20px; right: 20px; z-index: 95; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+    .wa-mascot-balloon {
+      background: #14110f;
+      border: 2px solid var(--orange-bright);
+      color: var(--orange-bright);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+      margin-bottom: -4px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.75), 0 0 14px var(--orange-glow);
+      position: relative;
+      animation: floatMascotBalloon 2.8s ease-in-out infinite;
+    }
+    .wa-mascot-balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      right: 22px;
+      border-width: 6px 6px 0;
+      border-style: solid;
+      border-color: var(--orange-bright) transparent;
+    }
+    @keyframes floatMascotBalloon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .wa-mascot-img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      margin-bottom: -6px;
+      filter: drop-shadow(0 6px 14px rgba(255, 90, 0, 0.45));
+      cursor: pointer;
+      animation: bounceMascotWa 3s ease-in-out infinite;
+    }
+    @keyframes bounceMascotWa {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-4px) scale(1.03); }
+    }
     .wa-popover {
       width: 268px;
       max-width: calc(100vw - 32px);
-      background: var(--surface-elevated);
-      border: 1px solid rgba(34, 197, 94, 0.45);
+      background: var(--matte-elevated);
+      border: 1px solid var(--border-orange);
       border-radius: 18px;
       padding: 14px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.88), 0 0 24px rgba(255, 90, 0, 0.22);
       display: none;
       flex-direction: column;
       gap: 10px;
       backdrop-filter: blur(12px);
     }
     .wa-popover.open { display: flex; }
-    .wa-popover-title { font-size: 0.84rem; font-weight: 800; color: #4ade80; }
+    .wa-popover-title { font-size: 0.84rem; font-weight: 800; color: var(--orange-bright); }
     .wa-popover-text { font-size: 0.84rem; color: var(--muted); }
     .wa-popover-link {
       display: flex;
@@ -594,28 +758,30 @@
       width: 58px;
       height: 58px;
       border-radius: 50%;
-      border: 2px solid rgba(134, 239, 172, 0.65);
+      border: 2px solid rgba(134, 239, 172, 0.7);
       background: linear-gradient(135deg, #4ade80, var(--whatsapp-hover));
       color: #052e16;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 12px 28px rgba(34, 197, 94, 0.42), 0 0 0 0 rgba(34, 197, 94, 0.5);
+      box-shadow: 0 12px 28px rgba(34, 197, 94, 0.45), 0 0 0 0 rgba(34, 197, 94, 0.5);
       animation: waGlow 2.4s infinite;
       transition: transform 0.2s ease;
     }
     .wa-float-btn:hover { transform: scale(1.07); }
     @keyframes waGlow {
-      0% { box-shadow: 0 12px 28px rgba(34, 197, 94, 0.42), 0 0 0 0 rgba(34, 197, 94, 0.45); }
-      70% { box-shadow: 0 12px 28px rgba(34, 197, 94, 0.42), 0 0 0 14px rgba(34, 197, 94, 0); }
-      100% { box-shadow: 0 12px 28px rgba(34, 197, 94, 0.42), 0 0 0 0 rgba(34, 197, 94, 0); }
+      0% { box-shadow: 0 12px 28px rgba(34, 197, 94, 0.45), 0 0 0 0 rgba(34, 197, 94, 0.45); }
+      70% { box-shadow: 0 12px 28px rgba(34, 197, 94, 0.45), 0 0 0 14px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 12px 28px rgba(34, 197, 94, 0.45), 0 0 0 0 rgba(34, 197, 94, 0); }
     }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.84); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+
+    /* Modais Dark Fosco */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: var(--surface-elevated);
-      border: 1px solid var(--border-gold);
+      background: var(--matte-elevated);
+      border: 1px solid var(--border-orange);
       width: 100%;
       max-width: 540px;
       border-radius: 24px;
@@ -623,33 +789,39 @@
       max-height: 90vh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.92), 0 0 34px rgba(255, 90, 0, 0.22);
     }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-    .modal-header h2 { font-size: 1.2rem; font-weight: 800; }
-    .close-btn { background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: var(--text); width: 38px; height: 38px; border-radius: 10px; font-size: 1.3rem; cursor: pointer; flex-shrink: 0; }
-    .detail-img { width: 100%; max-height: 280px; object-fit: cover; border-radius: 16px; margin-bottom: 14px; border: 1px solid var(--border); }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .modal-header h2 { font-size: 1.2rem; font-weight: 800; color: var(--orange-bright); }
+    .close-btn { background: #1e1916; border: 1px solid rgba(255, 255, 255, 0.1); color: var(--text); width: 38px; height: 38px; border-radius: 10px; font-size: 1.3rem; cursor: pointer; flex-shrink: 0; transition: all 0.2s ease; }
+    .close-btn:hover { border-color: var(--orange-bright); color: var(--orange-bright); box-shadow: 0 0 14px var(--orange-glow); }
+    .detail-img { width: 100%; max-height: 280px; object-fit: cover; border-radius: 16px; margin-bottom: 14px; border: 1px solid rgba(255, 115, 0, 0.3); }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
     .qty-controls { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .qty-btn { width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.06); color: var(--text); font-weight: 800; font-size: 1rem; cursor: pointer; }
+    .qty-btn { width: 36px; height: 36px; border-radius: 9px; border: 1px solid rgba(255, 255, 255, 0.12); background: #1c1815; color: var(--text); font-weight: 800; font-size: 1rem; cursor: pointer; transition: all 0.18s ease; }
+    .qty-btn:hover { border-color: var(--orange-bright); color: var(--orange-bright); box-shadow: 0 0 12px var(--orange-glow); }
     .form-group { margin-top: 14px; }
     .form-group label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
     .form-group input, .form-group select, .form-group textarea {
       width: 100%;
       padding: 12px 14px;
       border-radius: 11px;
-      border: 1px solid var(--border);
-      background: rgba(9, 10, 15, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--matte-input);
       color: var(--text);
       font-size: 16px;
       outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold-bright); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--orange-bright);
+      box-shadow: 0 0 0 3px rgba(255, 90, 0, 0.2);
+    }
     .cep-row { display: flex; gap: 8px; }
     .cep-row input { flex: 1; min-width: 0; }
     .btn-cep {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #09090b;
+      background: linear-gradient(135deg, var(--orange-bright), var(--orange-core));
+      color: #090706;
       border: none;
       padding: 0 14px;
       min-height: 44px;
@@ -658,12 +830,15 @@
       font-size: 0.82rem;
       cursor: pointer;
       white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(255, 90, 0, 0.35);
+      transition: filter 0.18s ease, box-shadow 0.18s ease;
     }
-    .fee-box { margin-top: 16px; padding: 14px 16px; border-radius: 16px; background: rgba(9, 10, 15, 0.8); border: 1px solid var(--border-gold); }
+    .btn-cep:hover { filter: brightness(1.08); box-shadow: 0 6px 20px rgba(255, 90, 0, 0.55); }
+    .fee-box { margin-top: 16px; padding: 14px 16px; border-radius: 16px; background: var(--matte-input); border: 1px solid var(--border-orange); }
     .fee-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; }
     .fee-line:last-child { margin-bottom: 0; }
-    .fee-status { font-size: 0.8rem; color: var(--gold-bright); font-weight: 600; margin-top: 4px; }
-    .total-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 1.25rem; font-weight: 800; margin: 20px 0 16px; color: var(--gold-bright); }
+    .fee-status { font-size: 0.8rem; color: var(--orange-bright); font-weight: 600; margin-top: 4px; }
+    .total-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 1.25rem; font-weight: 800; margin: 20px 0 16px; color: var(--orange-bright); text-shadow: 0 0 14px rgba(255, 90, 0, 0.3); }
     .btn-whatsapp {
       width: 100%;
       background: linear-gradient(135deg, #4ade80, var(--whatsapp-hover));
@@ -674,18 +849,19 @@
       font-size: 0.94rem;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(34, 197, 94, 0.28);
+      box-shadow: 0 10px 26px rgba(34, 197, 94, 0.32);
+      transition: filter 0.18s ease, transform 0.18s ease;
     }
-    .btn-whatsapp:hover { filter: brightness(1.06); }
+    .btn-whatsapp:hover { filter: brightness(1.06); transform: translateY(-1px); }
     footer {
       text-align: center;
       color: var(--muted);
       font-size: 0.86rem;
       padding: 28px 18px;
-      border-top: 1px solid var(--border);
-      background: rgba(7, 8, 12, 0.92);
-      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(255, 90, 0, 0.22);
+      background: #080707;
     }
+    footer strong { color: var(--orange-bright); }
     @media (max-width: 640px) {
       body { padding-bottom: 145px; }
       .top-hud-inner { padding: 8px 12px; gap: 8px; }
@@ -710,7 +886,7 @@
       .price { font-size: 1.2rem; }
       .btn-add { padding: 11px 14px; font-size: 0.82rem; }
       .pizzeria-sheet { padding: 18px 16px; border-radius: 18px; }
-      .pizzeria-row { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 0; }
+      .pizzeria-row { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 4px; }
       .pizzeria-right { width: 100%; justify-content: space-between; }
       .feedback-card { padding: 18px 16px; border-radius: 18px; }
       .star-btn { width: 44px; height: 44px; font-size: 1.35rem; }
@@ -729,6 +905,7 @@
       .cart-badge { font-size: 0.72rem; padding: 3px 8px; }
       .wa-float-wrap { bottom: 16px; right: 14px; }
       .wa-float-btn { width: 52px; height: 52px; }
+      .wa-mascot-img { width: 56px; height: 56px; }
       .modal-backdrop { padding: 10px; align-items: flex-end; }
       .modal { padding: 18px 16px; border-radius: 20px; max-height: 92vh; }
       .total-row { font-size: 1.08rem; }
@@ -743,11 +920,11 @@
 <body>
   <div class="bg-stage" aria-hidden="true">
     <video id="bg-video" class="bg-video active" autoplay loop muted playsinline>
-      <source src="./img/Hambúrguer em Chamas_ Animação Cinematogr.mp4" type="video/mp4" />
+      <source src="./img/Hamb%C3%BArguer%20em%20Chamas_%20Anima%C3%A7%C3%A3o%20Cinematogr.mp4" type="video/mp4" />
     </video>
-    <div class="bg-slide active" style="background-image: url('./img/Combo Amigos Turbinado.jpg');"></div>
-    <div class="bg-slide" style="background-image: url('./img/Combo Imperio Trio.jpg');"></div>
-    <div class="bg-slide" style="background-image: url('./img/Combo Casal Brabo.jpg');"></div>
+    <div class="bg-slide active" style="background-image: url('./img/Combo%20Amigos%20Turbinado.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('./img/Combo%20Imperio%20Trio.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('./img/Combo%20Casal%20Brabo.jpg');"></div>
   </div>
   <div class="cyber-grid" aria-hidden="true"></div>
   <div class="bg-overlay" aria-hidden="true"></div>
@@ -771,12 +948,14 @@
 
   <header class="hero">
     <div class="hero-card">
-      <div class="logo-ring" id="logo-ring">
-        <img id="brand-logo-img" class="brand-logo" src="./img/Logo Imperio.jpeg" alt="Logo Império Lanches" data-fallback-attempt="0" onerror="tryLogoFallback(this);" />
-        <div id="logo-fallback" class="logo-fallback" style="display: none;">
-          <div class="crown">👑</div>
-          <strong>IMPÉRIO</strong>
-          <span>LANCHES</span>
+      <div class="hero-logo-box">
+        <div class="logo-ring" id="logo-ring">
+          <img id="brand-logo-img" class="brand-logo" src="./img/Logo%20Imperio.jpeg" alt="Logo Império Lanches" data-fallback-attempt="0" onerror="tryLogoFallback(this);" />
+          <div id="logo-fallback" class="logo-fallback" style="display: none;">
+            <div class="crown">👑</div>
+            <strong>IMPÉRIO</strong>
+            <span>LANCHES</span>
+          </div>
         </div>
       </div>
       <div class="status-badge"><span class="status-dot"></span> Pedidos abertos</div>
@@ -867,11 +1046,13 @@
   </div>
 
   <div class="wa-float-wrap">
+    <div class="wa-mascot-balloon">Peça no Zap!</div>
+    <img class="wa-mascot-img" src="./img/Mascote%20Chef%20do%20Hamb%C3%BArguer%20em%20A%C3%A7%C3%A3o.gif" alt="Mascote Chef do Hambúrguer em Ação" onclick="toggleWaPopover()" onerror="this.style.display='none';" />
     <div id="wa-popover" class="wa-popover" role="dialog" aria-label="Atendimento WhatsApp">
       <div class="wa-popover-title">Atendimento Império Lanches</div>
       <p class="wa-popover-text">Tire dúvidas, peça combos ou envie seu pedido pronto pelo WhatsApp.</p>
       <a href="https://wa.me/5511946295309?text=Ol%C3%A1%2C%20quero%20fazer%20um%20pedido%20no%20Imp%C3%A9rio%20Lanches!" target="_blank" rel="noopener noreferrer" class="wa-popover-link">Abrir chat no WhatsApp</a>
-      <button type="button" class="wa-popover-link" style="background: rgba(251, 191, 36, 0.16); color: var(--gold-bright);" onclick="openCart()">Montar pedido no carrinho</button>
+      <button type="button" class="wa-popover-link" style="background: rgba(255, 90, 0, 0.18); color: var(--orange-bright);" onclick="openCart()">Montar pedido no carrinho</button>
     </div>
     <button type="button" class="wa-float-btn" aria-label="Abrir opções de WhatsApp" onclick="toggleWaPopover()">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -969,7 +1150,7 @@
         </div>
         <div class="fee-line">
           <span>Taxa de entrega:</span>
-          <strong id="taxa-entrega-valor" style="color: var(--gold-bright);">R$ 5,00</strong>
+          <strong id="taxa-entrega-valor" style="color: var(--orange-bright);">R$ 5,00</strong>
         </div>
         <div id="fee-status-text" class="fee-status">Informe o CEP para calcular a entrega.</div>
       </div>
@@ -992,15 +1173,15 @@
     const BASE_RADIUS_KM = 1.5;
 
     const menuItems = [
-      { id: 1, category: "trio", badge: "Coxinha crocante", name: "COMBO TRIO AMIGOS TURBINADO", desc: "3 hambúrgueres suculentos + porção completa de fritas com ketchup, maionese, cheddar e bacon + coxinha crocante", price: 110.00, img: "./img/Combo Amigos Turbinado.jpg" },
-      { id: 2, category: "trio", badge: "3 hambúrgueres", name: "COMBO TRIO IMPÉRIO", desc: "3 hambúrgueres suculentos + porção completa de fritas com ketchup, maionese, cheddar e bacon + porção de calabresa", price: 99.99, img: "./img/Combo Imperio Trio.jpg" },
-      { id: 3, category: "trio", badge: "Especial amigos", name: "COMBO TRIO AMIGOS SUPREMO", desc: "Hambúrgueres suculentos + batata frita completa com cheddar e bacon + anéis de cebola (onions) e porções", price: 119.99, img: "./img/Combo amigos Supremo.jpg" },
-      { id: 4, category: "casal", badge: "3 porções", name: "COMBO CASAL BRABO", desc: "2 hambúrgueres suculentos + porção de onions + fritas completa com ketchup, maionese, cheddar e bacon + calabresa", price: 89.99, img: "./img/Combo Casal Brabo.jpg" },
-      { id: 5, category: "casal", badge: "Destaque bacon", name: "COMBO CASAL SUPREMO BACON", desc: "2 hambúrgueres bem suculentos de bacon + porção de fritas completa com ketchup, maionese, cheddar e bacon + coxinha", price: 84.99, img: "./img/Combo Casal Supremo Bacon.jpg" },
-      { id: 6, category: "casal", badge: "Clássico", name: "COMBO CASAL SUCULENTO", desc: "2 hambúrgueres suculentos + porção de fritas completa com ketchup, maionese, cheddar e bacon + nuggets", price: 79.99, img: "./img/Combo Casal Suculento.jpg" },
-      { id: 7, category: "familia", badge: "Família", name: "COMBO FAMÍLIA SUPREMO", desc: "Hambúrgueres artesanais + batata frita completa com cheddar e bacon + porções variadas para a família", price: 149.99, img: "./img/COMBO FAMILIA SUPREMO.jpg" },
-      { id: 8, category: "familia", badge: "Turbinado", name: "COMBO FAMÍLIA TURBINADO", desc: "Hambúrgueres suculentos + porção completa de fritas com cheddar e bacon + porções crocantes", price: 159.99, img: "./img/COMBO FAMILIA TURBINADO.jpg" },
-      { id: 9, category: "familia", badge: "Mega porção", name: "COMBO FAMÍLIA MONSTRO", desc: "Combo família caprichado com hambúrgueres, batata completa com cheddar e bacon, calabresa e onions", price: 169.99, img: "./img/Combo Familia Monstro.jpg" }
+      { id: 1, category: "trio", badge: "Coxinha crocante", name: "COMBO TRIO AMIGOS TURBINADO", desc: "3 hambúrgueres suculentos + porção completa de fritas com ketchup, maionese, cheddar e bacon + coxinha crocante", price: 110.00, img: "./img/Combo%20Amigos%20Turbinado.jpg" },
+      { id: 2, category: "trio", badge: "3 hambúrgueres", name: "COMBO TRIO IMPÉRIO", desc: "3 hambúrgueres suculentos + porção completa de fritas com ketchup, maionese, cheddar e bacon + porção de calabresa", price: 99.99, img: "./img/Combo%20Imperio%20Trio.jpg" },
+      { id: 3, category: "trio", badge: "Especial amigos", name: "COMBO TRIO AMIGOS SUPREMO", desc: "Hambúrgueres suculentos + batata frita completa com cheddar e bacon + anéis de cebola (onions) e porções", price: 119.99, img: "./img/Combo%20amigos%20Supremo.jpg" },
+      { id: 4, category: "casal", badge: "3 porções", name: "COMBO CASAL BRABO", desc: "2 hambúrgueres suculentos + porção de onions + fritas completa com ketchup, maionese, cheddar e bacon + calabresa", price: 89.99, img: "./img/Combo%20Casal%20Brabo.jpg" },
+      { id: 5, category: "casal", badge: "Destaque bacon", name: "COMBO CASAL SUPREMO BACON", desc: "2 hambúrgueres bem suculentos de bacon + porção de fritas completa com ketchup, maionese, cheddar e bacon + coxinha", price: 84.99, img: "./img/Combo%20Casal%20Supremo%20Bacon.jpg" },
+      { id: 6, category: "casal", badge: "Clássico", name: "COMBO CASAL SUCULENTO", desc: "2 hambúrgueres suculentos + porção de fritas completa com ketchup, maionese, cheddar e bacon + nuggets", price: 79.99, img: "./img/Combo%20Casal%20Suculento.jpg" },
+      { id: 7, category: "familia", badge: "Família", name: "COMBO FAMÍLIA SUPREMO", desc: "Hambúrgueres artesanais + batata frita completa com cheddar e bacon + porções variadas para a família", price: 149.99, img: "./img/COMBO%20FAMILIA%20SUPREMO.jpg" },
+      { id: 8, category: "familia", badge: "Turbinado", name: "COMBO FAMÍLIA TURBINADO", desc: "Hambúrgueres suculentos + porção completa de fritas com cheddar e bacon + porções crocantes", price: 159.99, img: "./img/COMBO%20FAMILIA%20TURBINADO.jpg" },
+      { id: 9, category: "familia", badge: "Mega porção", name: "COMBO FAMÍLIA MONSTRO", desc: "Combo família caprichado com hambúrgueres, batata completa com cheddar e bacon, calabresa e onions", price: 169.99, img: "./img/Combo%20Familia%20Monstro.jpg" }
     ].map(item => ({ ...item, name: item.name.toUpperCase() }));
 
     const individualSandwiches = [
@@ -1010,7 +1191,7 @@
         name: "IMPÉRIO BURG",
         desc: "Pão gergelim, hambúrguer 90 gramas, queijo e maionese especial",
         price: 19.99,
-        img: "./img/Logo Imperio.jpeg"
+        img: "./img/Logo%20Imperio.jpeg"
       },
       {
         id: 102,
@@ -1018,7 +1199,7 @@
         name: "IMPÉRIO SALADA",
         desc: "Pão gergelim, hambúrguer 90 gramas, alface, tomate, maionese e molho especial",
         price: 22.99,
-        img: "./img/Logo Imperio.jpeg"
+        img: "./img/Logo%20Imperio.jpeg"
       },
       {
         id: 103,
@@ -1026,14 +1207,14 @@
         name: "IMPÉRIO BACON",
         desc: "Pão gergelim, hambúrguer 90 gramas, bacon, queijo e maionese especial",
         price: 24.99,
-        img: "./img/Logo Imperio.jpeg"
+        img: "./img/Logo%20Imperio.jpeg"
       }
     ].map(item => ({ ...item, name: item.name.toUpperCase() }));
 
     const pizzeriaMenuItems = [...individualSandwiches, ...menuItems];
     const allOrderableItems = [...menuItems, ...individualSandwiches];
 
-    const logoCandidates = ["./img/Logo Imperio.jpeg", "./img/Logo Imperio.jpg", "./img/Logo Imperio.png", "./img/logo imperio.jpeg", "./img/logo imperio.jpg"];
+    const logoCandidates = ["./img/Logo%20Imperio.jpeg", "./img/Logo%20Imperio.jpg", "./img/Logo%20Imperio.png", "./img/logo%20imperio.jpeg", "./img/logo%20imperio.jpg"];
     const ratingLabels = {
       1: "1 estrela — Precisa melhorar",
       2: "2 estrelas — Regular",
@@ -1458,7 +1639,7 @@
           <div class="cart-item">
             <div>
               <strong>${item.name}</strong><br/>
-              <small style="color: var(--gold-bright); font-weight: 700;">${formatBRL(item.price * cart[id])}</small>
+              <small style="color: var(--orange-bright); font-weight: 700;">${formatBRL(item.price * cart[id])}</small>
             </div>
             <div class="qty-controls">
               <button type="button" class="qty-btn" onclick="changeQty(${id}, -1)">-</button>
