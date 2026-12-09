@@ -420,6 +420,40 @@
     }
     .btn-add:hover { filter: brightness(1.07); transform: translateY(-1px); box-shadow: 0 8px 18px rgba(251, 191, 36, 0.28); }
     .btn-add:active { transform: scale(0.97); }
+
+    .pizzeria-menu-section { margin-top: 44px; }
+    .pizzeria-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+    .pizzeria-intro { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+    .pizzeria-list { display: flex; flex-direction: column; }
+    .pizzeria-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 4px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
+    }
+    .pizzeria-row:last-child { border-bottom: none; padding-bottom: 4px; }
+    .pizzeria-info { flex: 1; min-width: 0; }
+    .pizzeria-name {
+      font-size: 1.06rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+    .pizzeria-ingredients { font-size: 0.9rem; color: var(--muted); }
+    .pizzeria-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+    .pizzeria-price { font-size: 1.15rem; font-weight: 800; color: var(--text); white-space: nowrap; }
+
     .feedback-section { margin-top: 44px; }
     .feedback-card {
       background: var(--surface);
@@ -675,6 +709,9 @@
       .card-title { font-size: 1.06rem; }
       .price { font-size: 1.2rem; }
       .btn-add { padding: 11px 14px; font-size: 0.82rem; }
+      .pizzeria-sheet { padding: 18px 16px; border-radius: 18px; }
+      .pizzeria-row { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 0; }
+      .pizzeria-right { width: 100%; justify-content: space-between; }
       .feedback-card { padding: 18px 16px; border-radius: 18px; }
       .star-btn { width: 44px; height: 44px; font-size: 1.35rem; }
       .btn-feedback-send { width: 100%; }
@@ -723,6 +760,7 @@
       </div>
       <div class="hud-actions">
         <a href="#cardapio" class="hud-btn">Cardápio</a>
+        <a href="#mini-cardapio" class="hud-btn">Mini cardápio</a>
         <button type="button" class="hud-btn" onclick="openCart()">Carrinho</button>
         <a href="https://wa.me/5511946295309" target="_blank" rel="noopener noreferrer" class="hud-btn wa">WhatsApp</a>
       </div>
@@ -746,6 +784,7 @@
       <p class="hero-sub">Combos caprichados com hambúrgueres suculentos, batata completa e porções crocantes. Monte seu pedido e envie direto no WhatsApp.</p>
       <div class="hero-actions">
         <a href="#cardapio" class="btn-primary-hero">Ver combos</a>
+        <a href="#mini-cardapio" class="btn-primary-hero">Ver mini cardápio</a>
         <a href="https://wa.me/5511946295309" target="_blank" rel="noopener noreferrer" class="btn-wa-hero">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.76 14.02c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.19-1.58-1.19-3.01 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.57.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/>
@@ -769,6 +808,17 @@
       </div>
     </div>
     <div id="menu-container"></div>
+
+    <section id="mini-cardapio" class="pizzeria-menu-section" aria-label="Mini cardápio completo de lanches e combos">
+      <div class="section-head">
+        <h2 class="section-title">Mini cardápio completo</h2>
+        <span class="count-pill" id="pizzeria-count">Todos os itens</span>
+      </div>
+      <div class="pizzeria-sheet">
+        <p class="pizzeria-intro">Lista completa com todos os lanches e combos do site: veja o nome, o que vai no preparo e o preço de cada opção.</p>
+        <div id="pizzeria-menu-list" class="pizzeria-list"></div>
+      </div>
+    </section>
 
     <section id="avaliacao" class="feedback-section" aria-label="Avaliar atendimento e sugestões">
       <div class="section-head">
@@ -842,7 +892,7 @@
       <div id="admin-auth-box">
         <div class="form-group" style="margin-top: 0;">
           <label for="admin-pin-input">Digite seu PIN de acesso</label>
-          <input type="password" id="admin-pin-input" placeholder="PIN (padrão: ****)" />
+          <input type="password" id="admin-pin-input" placeholder="PIN (padrão: 1999)" />
         </div>
         <button type="button" class="btn-add" style="width: 100%; margin-top: 12px; padding: 12px;" onclick="unlockAdminList()">Desbloquear visualização</button>
       </div>
@@ -856,7 +906,7 @@
   <div id="detail-backdrop" class="modal-backdrop" onclick="closeDetailOutside(event)">
     <div class="modal">
       <div class="modal-header">
-        <h2 id="detail-title">DETALHES DO COMBO</h2>
+        <h2 id="detail-title">DETALHES DO ITEM</h2>
         <button class="close-btn" onclick="closeDetail()" aria-label="Fechar">&times;</button>
       </div>
       <img id="detail-img" class="detail-img" src="" alt="" />
@@ -914,7 +964,7 @@
       </div>
       <div class="fee-box">
         <div class="fee-line">
-          <span>Subtotal dos combos:</span>
+          <span>Subtotal dos itens:</span>
           <strong id="subtotal-combos">R$ 0,00</strong>
         </div>
         <div class="fee-line">
@@ -937,9 +987,10 @@
 
   <script>
     const WHATSAPP_NUMBER = "5511946295309";
-    const ADMIN_PIN = "8684";
+    const ADMIN_PIN = "1999";
     const PRIVATE_FEEDBACK_KEY = "imperio_lanches_private_feedback_v1";
     const BASE_RADIUS_KM = 1.5;
+
     const menuItems = [
       { id: 1, category: "trio", badge: "Coxinha crocante", name: "COMBO TRIO AMIGOS TURBINADO", desc: "3 hambúrgueres suculentos + porção completa de fritas com ketchup, maionese, cheddar e bacon + coxinha crocante", price: 110.00, img: "./img/Combo Amigos Turbinado.jpg" },
       { id: 2, category: "trio", badge: "3 hambúrgueres", name: "COMBO TRIO IMPÉRIO", desc: "3 hambúrgueres suculentos + porção completa de fritas com ketchup, maionese, cheddar e bacon + porção de calabresa", price: 99.99, img: "./img/Combo Imperio Trio.jpg" },
@@ -951,6 +1002,37 @@
       { id: 8, category: "familia", badge: "Turbinado", name: "COMBO FAMÍLIA TURBINADO", desc: "Hambúrgueres suculentos + porção completa de fritas com cheddar e bacon + porções crocantes", price: 159.99, img: "./img/COMBO FAMILIA TURBINADO.jpg" },
       { id: 9, category: "familia", badge: "Mega porção", name: "COMBO FAMÍLIA MONSTRO", desc: "Combo família caprichado com hambúrgueres, batata completa com cheddar e bacon, calabresa e onions", price: 169.99, img: "./img/Combo Familia Monstro.jpg" }
     ].map(item => ({ ...item, name: item.name.toUpperCase() }));
+
+    const individualSandwiches = [
+      {
+        id: 101,
+        category: "lanche",
+        name: "IMPÉRIO BURG",
+        desc: "Pão gergelim, hambúrguer 90 gramas, queijo e maionese especial",
+        price: 19.99,
+        img: "./img/Logo Imperio.jpeg"
+      },
+      {
+        id: 102,
+        category: "lanche",
+        name: "IMPÉRIO SALADA",
+        desc: "Pão gergelim, hambúrguer 90 gramas, alface, tomate, maionese e molho especial",
+        price: 22.99,
+        img: "./img/Logo Imperio.jpeg"
+      },
+      {
+        id: 103,
+        category: "lanche",
+        name: "IMPÉRIO BACON",
+        desc: "Pão gergelim, hambúrguer 90 gramas, bacon, queijo e maionese especial",
+        price: 24.99,
+        img: "./img/Logo Imperio.jpeg"
+      }
+    ].map(item => ({ ...item, name: item.name.toUpperCase() }));
+
+    const pizzeriaMenuItems = [...individualSandwiches, ...menuItems];
+    const allOrderableItems = [...menuItems, ...individualSandwiches];
+
     const logoCandidates = ["./img/Logo Imperio.jpeg", "./img/Logo Imperio.jpg", "./img/Logo Imperio.png", "./img/logo imperio.jpeg", "./img/logo imperio.jpg"];
     const ratingLabels = {
       1: "1 estrela — Precisa melhorar",
@@ -964,6 +1046,31 @@
     let currentCategory = "todos";
     let toastTimer = null;
     let deliveryState = { fee: 5.00, label: "União de Vila Nova / Lapena", detail: "União de Vila Nova e Lapena — R$ 5,00", distanceKm: null };
+
+    function findOrderableItem(id) {
+      return allOrderableItems.find(i => i.id == id);
+    }
+
+    function renderPizzeriaMenu() {
+      const listEl = document.getElementById("pizzeria-menu-list");
+      const countEl = document.getElementById("pizzeria-count");
+      if (countEl) {
+        countEl.textContent = `${pizzeriaMenuItems.length} itens`;
+      }
+      if (!listEl) return;
+      listEl.innerHTML = pizzeriaMenuItems.map(item => `
+        <div class="pizzeria-row">
+          <div class="pizzeria-info">
+            <div class="pizzeria-name">${item.name}</div>
+            <p class="pizzeria-ingredients">${item.desc}</p>
+          </div>
+          <div class="pizzeria-right">
+            <span class="pizzeria-price">${formatBRL(item.price)}</span>
+            <button type="button" class="btn-add" onclick="addToCart(${item.id})">+ Adicionar</button>
+          </div>
+        </div>
+      `).join("");
+    }
 
     function setRating(stars) {
       selectedRating = stars;
@@ -1185,7 +1292,7 @@
       initCardSpotlight();
     }
     function openDetail(id) {
-      const item = menuItems.find(i => i.id === id);
+      const item = findOrderableItem(id);
       if (!item) return;
       document.getElementById("detail-title").textContent = item.name;
       const detailImg = document.getElementById("detail-img");
@@ -1209,7 +1316,7 @@
     }
     function addToCart(id) {
       cart[id] = (cart[id] || 0) + 1;
-      const item = menuItems.find(i => i.id === id);
+      const item = findOrderableItem(id);
       updateTotals();
       if (item) showToast(`Adicionado: ${item.name}`);
     }
@@ -1317,7 +1424,7 @@
       let totalQty = 0;
       let subtotal = 0;
       for (const id in cart) {
-        const item = menuItems.find(i => i.id == id);
+        const item = findOrderableItem(id);
         if (item) {
           totalQty += cart[id];
           subtotal += item.price * cart[id];
@@ -1346,7 +1453,7 @@
         return;
       }
       container.innerHTML = ids.map(id => {
-        const item = menuItems.find(i => i.id == id);
+        const item = findOrderableItem(id);
         return `
           <div class="cart-item">
             <div>
@@ -1377,7 +1484,7 @@
     }
     function sendWhatsApp() {
       const ids = Object.keys(cart);
-      if (ids.length === 0) { alert("Adicione pelo menos um combo ao carrinho."); return; }
+      if (ids.length === 0) { alert("Adicione pelo menos um item ao carrinho."); return; }
       const nome = document.getElementById("cliente-nome").value.trim();
       const tipo = document.getElementById("tipo-entrega").value;
       const cep = document.getElementById("cliente-cep").value.trim();
@@ -1389,7 +1496,7 @@
       let subtotal = 0;
       let linhasItens = "";
       ids.forEach(id => {
-        const item = menuItems.find(i => i.id == id);
+        const item = findOrderableItem(id);
         const itemSubtotal = item.price * cart[id];
         subtotal += itemSubtotal;
         linhasItens += `• ${cart[id]}x ${item.name} — ${formatBRL(itemSubtotal)}\n`;
@@ -1414,6 +1521,7 @@
     }
     initBackgroundMotion();
     renderMenu();
+    renderPizzeriaMenu();
   </script>
 </body>
 </html>
