@@ -190,13 +190,7 @@
       background: linear-gradient(90deg, transparent, var(--orange-hot), var(--orange-bright), var(--orange-hot), transparent);
       box-shadow: 0 0 18px var(--orange-core);
     }
-    .hero-logo-box {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 6px;
-      position: relative;
-    }
+    .hero-logo-box { display: flex; align-items: center; justify-content: center; margin-bottom: 6px; position: relative; }
     .logo-ring {
       width: 132px;
       height: 132px;
@@ -211,10 +205,7 @@
       overflow: hidden;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-    .logo-ring:hover {
-      transform: scale(1.04);
-      box-shadow: 0 0 46px rgba(255, 106, 0, 0.8);
-    }
+    .logo-ring:hover { transform: scale(1.04); box-shadow: 0 0 46px rgba(255, 106, 0, 0.8); }
     .brand-logo { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; background: #0d0b0a; }
     .logo-fallback {
       width: 100%;
@@ -277,7 +268,6 @@
     .hero-sub { color: var(--muted); max-width: 560px; font-size: 0.98rem; }
     .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; width: 100%; }
 
-    /* Botões Laranja Brilhante Interativo */
     .btn-primary-hero {
       background: linear-gradient(135deg, var(--orange-bright), var(--orange-core), var(--orange-hot));
       color: #090706;
@@ -316,7 +306,6 @@
 
     .container { max-width: 1080px; margin: 0 auto; padding: 24px 18px; }
 
-    /* Toolbar Dark Fosco */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -331,14 +320,7 @@
       backdrop-filter: blur(12px);
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7);
     }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      max-width: 100%;
-    }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; max-width: 100%; }
     .tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
       background: #14110f;
@@ -404,7 +386,6 @@
       box-shadow: 0 0 14px rgba(255, 90, 0, 0.16);
     }
 
-    /* Cards Dark Foscos + Spotlight Laranja Brilhante */
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 22px; }
     .card {
       --mx: 50%;
@@ -472,25 +453,8 @@
       backdrop-filter: blur(6px);
       transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
-    .btn-zoom:hover {
-      background: var(--orange-core);
-      color: #090706;
-      border-color: var(--orange-bright);
-      box-shadow: 0 0 16px var(--orange-glow-strong);
-    }
-    .img-placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.84rem;
-      gap: 6px;
-    }
+    .btn-zoom:hover { background: var(--orange-core); color: #090706; border-color: var(--orange-bright); box-shadow: 0 0 16px var(--orange-glow-strong); }
+    .img-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; text-align: center; color: var(--muted); font-size: 0.84rem; gap: 6px; }
     .img-placeholder code { color: var(--orange-bright); background: rgba(0, 0, 0, 0.65); padding: 3px 8px; border-radius: 6px; }
     .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 16px; position: relative; z-index: 2; }
     .card-title { font-size: 1.14rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; color: var(--text); margin-bottom: 6px; cursor: pointer; transition: color 0.2s ease, text-shadow 0.2s ease; }
@@ -499,12 +463,7 @@
     .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
     .price-box { display: flex; flex-direction: column; }
     .price-label { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
-    .price {
-      font-size: 1.34rem;
-      font-weight: 800;
-      color: var(--orange-bright);
-      text-shadow: 0 0 14px rgba(255, 90, 0, 0.35);
-    }
+    .price { font-size: 1.34rem; font-weight: 800; color: var(--orange-bright); text-shadow: 0 0 14px rgba(255, 90, 0, 0.35); }
     .btn-add {
       background: linear-gradient(135deg, var(--orange-bright), var(--orange-core));
       color: #090706;
@@ -518,14 +477,9 @@
       box-shadow: 0 6px 18px rgba(255, 90, 0, 0.34);
       white-space: nowrap;
     }
-    .btn-add:hover {
-      filter: brightness(1.09);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 26px rgba(255, 90, 0, 0.65), 0 0 16px rgba(255, 140, 26, 0.45);
-    }
+    .btn-add:hover { filter: brightness(1.09); transform: translateY(-2px); box-shadow: 0 10px 26px rgba(255, 90, 0, 0.65), 0 0 16px rgba(255, 140, 26, 0.45); }
     .btn-add:active { transform: scale(0.96); }
 
-    /* Mini Cardápio Fosco + Hover Interativo */
     .pizzeria-menu-section { margin-top: 44px; }
     .pizzeria-sheet {
       background: var(--matte-card);
@@ -545,26 +499,26 @@
       padding: 16px 10px;
       border-radius: 14px;
       border-bottom: 1px dashed rgba(255, 115, 0, 0.22);
-      transition: background 0.2s ease, transform 0.2s ease;
+      transition: background 0.2s ease;
     }
-    .pizzeria-row:hover {
-      background: rgba(255, 90, 0, 0.08);
-    }
+    .pizzeria-row:hover { background: rgba(255, 90, 0, 0.08); }
     .pizzeria-row:last-child { border-bottom: none; padding-bottom: 6px; }
-    .pizzeria-info { flex: 1; min-width: 0; }
-    .pizzeria-name {
-      font-size: 1.06rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      color: var(--orange-bright);
-      margin-bottom: 4px;
+    .pizzeria-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 115, 0, 0.35);
+      background: #0d0b0a;
+      cursor: pointer;
     }
+    .pizzeria-info { flex: 1; min-width: 0; }
+    .pizzeria-name { font-size: 1.06rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; color: var(--orange-bright); margin-bottom: 4px; }
     .pizzeria-ingredients { font-size: 0.9rem; color: var(--muted); }
     .pizzeria-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
     .pizzeria-price { font-size: 1.16rem; font-weight: 800; color: var(--text); white-space: nowrap; }
 
-    /* Avaliação Dark Fosca */
     .feedback-section { margin-top: 44px; }
     .feedback-card {
       background: var(--matte-card);
@@ -589,12 +543,7 @@
       transition: transform 0.16s ease, border-color 0.16s ease, color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
     }
     .star-btn:hover { transform: translateY(-2px); border-color: var(--orange-bright); color: var(--orange-bright); box-shadow: 0 0 16px var(--orange-glow); }
-    .star-btn.active {
-      background: rgba(255, 90, 0, 0.18);
-      border-color: var(--orange-bright);
-      color: var(--orange-bright);
-      box-shadow: 0 0 18px rgba(255, 90, 0, 0.35);
-    }
+    .star-btn.active { background: rgba(255, 90, 0, 0.18); border-color: var(--orange-bright); color: var(--orange-bright); box-shadow: 0 0 18px rgba(255, 90, 0, 0.35); }
     .rating-label { font-size: 0.86rem; font-weight: 700; color: var(--orange-bright); margin-left: 6px; }
     .feedback-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
     .btn-feedback-send {
@@ -611,28 +560,12 @@
     }
     .btn-feedback-send:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(34, 197, 94, 0.45); }
     .privacy-note { font-size: 0.8rem; color: var(--muted); }
-    .admin-trigger {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: underline;
-      margin-top: 12px;
-    }
+    .admin-trigger { background: transparent; border: none; color: var(--muted); font-size: 0.78rem; font-weight: 600; cursor: pointer; text-decoration: underline; margin-top: 12px; }
     .admin-trigger:hover { color: var(--orange-bright); }
-    .admin-entry {
-      background: var(--matte-input);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-    }
+    .admin-entry { background: var(--matte-input); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
     .admin-entry-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--orange-bright); font-weight: 700; margin-bottom: 4px; }
     .admin-entry-msg { font-size: 0.9rem; color: var(--text); white-space: pre-line; }
 
-    /* Toast & Barra do Carrinho Laranja Neon */
     .toast {
       position: fixed;
       top: 66px;
@@ -674,14 +607,10 @@
       z-index: 90;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .cart-bar:hover {
-      transform: translateX(-50%) translateY(-3px);
-      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.92), 0 0 42px rgba(255, 115, 0, 0.8);
-    }
+    .cart-bar:hover { transform: translateX(-50%) translateY(-3px); box-shadow: 0 20px 46px rgba(0, 0, 0, 0.92), 0 0 42px rgba(255, 115, 0, 0.8); }
     .cart-bar.hidden { display: none; }
     .cart-badge { background: #090706; color: var(--orange-bright); padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; white-space: nowrap; }
 
-    /* Mascote + WhatsApp Flutuante */
     .wa-float-wrap { position: fixed; bottom: 20px; right: 20px; z-index: 95; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
     .wa-mascot-balloon {
       background: #14110f;
@@ -697,32 +626,10 @@
       position: relative;
       animation: floatMascotBalloon 2.8s ease-in-out infinite;
     }
-    .wa-mascot-balloon::after {
-      content: "";
-      position: absolute;
-      bottom: -6px;
-      right: 22px;
-      border-width: 6px 6px 0;
-      border-style: solid;
-      border-color: var(--orange-bright) transparent;
-    }
-    @keyframes floatMascotBalloon {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
-    }
-    .wa-mascot-img {
-      width: 68px;
-      height: 68px;
-      object-fit: contain;
-      margin-bottom: -6px;
-      filter: drop-shadow(0 6px 14px rgba(255, 90, 0, 0.45));
-      cursor: pointer;
-      animation: bounceMascotWa 3s ease-in-out infinite;
-    }
-    @keyframes bounceMascotWa {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-4px) scale(1.03); }
-    }
+    .wa-mascot-balloon::after { content: ""; position: absolute; bottom: -6px; right: 22px; border-width: 6px 6px 0; border-style: solid; border-color: var(--orange-bright) transparent; }
+    @keyframes floatMascotBalloon { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .wa-mascot-img { width: 68px; height: 68px; object-fit: contain; margin-bottom: -6px; filter: drop-shadow(0 6px 14px rgba(255, 90, 0, 0.45)); cursor: pointer; animation: bounceMascotWa 3s ease-in-out infinite; }
+    @keyframes bounceMascotWa { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-4px) scale(1.03); } }
     .wa-popover {
       width: 268px;
       max-width: calc(100vw - 32px);
@@ -739,21 +646,7 @@
     .wa-popover.open { display: flex; }
     .wa-popover-title { font-size: 0.84rem; font-weight: 800; color: var(--orange-bright); }
     .wa-popover-text { font-size: 0.84rem; color: var(--muted); }
-    .wa-popover-link {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: linear-gradient(135deg, #4ade80, var(--whatsapp-hover));
-      color: #052e16;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.84rem;
-      padding: 10px 12px;
-      border-radius: 11px;
-      border: none;
-      cursor: pointer;
-    }
+    .wa-popover-link { display: flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(135deg, #4ade80, var(--whatsapp-hover)); color: #052e16; text-decoration: none; font-weight: 800; font-size: 0.84rem; padding: 10px 12px; border-radius: 11px; border: none; cursor: pointer; }
     .wa-float-btn {
       width: 58px;
       height: 58px;
@@ -776,7 +669,6 @@
       100% { box-shadow: 0 12px 28px rgba(34, 197, 94, 0.45), 0 0 0 0 rgba(34, 197, 94, 0); }
     }
 
-    /* Modais Dark Fosco */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .modal-backdrop.open { display: flex; }
     .modal {
@@ -813,54 +705,19 @@
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-      border-color: var(--orange-bright);
-      box-shadow: 0 0 0 3px rgba(255, 90, 0, 0.2);
-    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--orange-bright); box-shadow: 0 0 0 3px rgba(255, 90, 0, 0.2); }
     .cep-row { display: flex; gap: 8px; }
     .cep-row input { flex: 1; min-width: 0; }
-    .btn-cep {
-      background: linear-gradient(135deg, var(--orange-bright), var(--orange-core));
-      color: #090706;
-      border: none;
-      padding: 0 14px;
-      min-height: 44px;
-      border-radius: 11px;
-      font-weight: 800;
-      font-size: 0.82rem;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 4px 14px rgba(255, 90, 0, 0.35);
-      transition: filter 0.18s ease, box-shadow 0.18s ease;
-    }
+    .btn-cep { background: linear-gradient(135deg, var(--orange-bright), var(--orange-core)); color: #090706; border: none; padding: 0 14px; min-height: 44px; border-radius: 11px; font-weight: 800; font-size: 0.82rem; cursor: pointer; white-space: nowrap; box-shadow: 0 4px 14px rgba(255, 90, 0, 0.35); transition: filter 0.18s ease, box-shadow 0.18s ease; }
     .btn-cep:hover { filter: brightness(1.08); box-shadow: 0 6px 20px rgba(255, 90, 0, 0.55); }
     .fee-box { margin-top: 16px; padding: 14px 16px; border-radius: 16px; background: var(--matte-input); border: 1px solid var(--border-orange); }
     .fee-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; }
     .fee-line:last-child { margin-bottom: 0; }
     .fee-status { font-size: 0.8rem; color: var(--orange-bright); font-weight: 600; margin-top: 4px; }
     .total-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 1.25rem; font-weight: 800; margin: 20px 0 16px; color: var(--orange-bright); text-shadow: 0 0 14px rgba(255, 90, 0, 0.3); }
-    .btn-whatsapp {
-      width: 100%;
-      background: linear-gradient(135deg, #4ade80, var(--whatsapp-hover));
-      color: #052e16;
-      border: none;
-      padding: 15px;
-      border-radius: 13px;
-      font-size: 0.94rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(34, 197, 94, 0.32);
-      transition: filter 0.18s ease, transform 0.18s ease;
-    }
+    .btn-whatsapp { width: 100%; background: linear-gradient(135deg, #4ade80, var(--whatsapp-hover)); color: #052e16; border: none; padding: 15px; border-radius: 13px; font-size: 0.94rem; font-weight: 800; cursor: pointer; box-shadow: 0 10px 26px rgba(34, 197, 94, 0.32); transition: filter 0.18s ease, transform 0.18s ease; }
     .btn-whatsapp:hover { filter: brightness(1.06); transform: translateY(-1px); }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.86rem;
-      padding: 28px 18px;
-      border-top: 1px solid rgba(255, 90, 0, 0.22);
-      background: #080707;
-    }
+    footer { text-align: center; color: var(--muted); font-size: 0.86rem; padding: 28px 18px; border-top: 1px solid rgba(255, 90, 0, 0.22); background: #080707; }
     footer strong { color: var(--orange-bright); }
     @media (max-width: 640px) {
       body { padding-bottom: 145px; }
@@ -892,15 +749,7 @@
       .star-btn { width: 44px; height: 44px; font-size: 1.35rem; }
       .btn-feedback-send { width: 100%; }
       .toast { top: 58px; right: 12px; left: 12px; text-align: center; font-size: 0.8rem; }
-      .cart-bar {
-        width: calc(100% - 92px);
-        left: 14px;
-        bottom: 16px;
-        transform: none;
-        padding: 12px 14px;
-        font-size: 0.8rem;
-        border-radius: 15px;
-      }
+      .cart-bar { width: calc(100% - 92px); left: 14px; bottom: 16px; transform: none; padding: 12px 14px; font-size: 0.8rem; border-radius: 15px; }
       .cart-bar:hover { transform: translateY(-2px); }
       .cart-badge { font-size: 0.72rem; padding: 3px 8px; }
       .wa-float-wrap { bottom: 16px; right: 14px; }
@@ -912,9 +761,7 @@
       .cep-row { flex-direction: column; }
       .btn-cep { width: 100%; }
     }
-    @media (max-width: 400px) {
-      .cart-bar span:nth-child(2) { display: none; }
-    }
+    @media (max-width: 400px) { .cart-bar span:nth-child(2) { display: none; } }
   </style>
 </head>
 <body>
@@ -944,7 +791,7 @@
     </div>
   </nav>
 
-  <div id="toast" class="toast">Item adicionado ao pedido!</div>
+  <div id="toast" class="toast" role="status" aria-live="polite">Item adicionado ao pedido!</div>
 
   <header class="hero">
     <div class="hero-card">
@@ -977,10 +824,10 @@
   <main id="cardapio" class="container">
     <div class="toolbar">
       <div class="tabs" role="tablist">
-        <button class="tab-btn active" onclick="filterCategory('todos', this)">Todos os combos</button>
-        <button class="tab-btn" onclick="filterCategory('trio', this)">Combos trio</button>
-        <button class="tab-btn" onclick="filterCategory('casal', this)">Combos casal</button>
-        <button class="tab-btn" onclick="filterCategory('familia', this)">Combos família</button>
+        <button type="button" class="tab-btn active" onclick="filterCategory('todos', this)">Todos os combos</button>
+        <button type="button" class="tab-btn" onclick="filterCategory('trio', this)">Combos trio</button>
+        <button type="button" class="tab-btn" onclick="filterCategory('casal', this)">Combos casal</button>
+        <button type="button" class="tab-btn" onclick="filterCategory('familia', this)">Combos família</button>
       </div>
       <div class="search-box">
         <input type="text" id="search-input" placeholder="Buscar por lanche, bacon, onions..." oninput="renderMenu()" />
@@ -994,7 +841,7 @@
         <span class="count-pill" id="pizzeria-count">Todos os itens</span>
       </div>
       <div class="pizzeria-sheet">
-        <p class="pizzeria-intro">Lista completa com todos os lanches e combos do site: veja o nome, o que vai no preparo e o preço de cada opção.</p>
+        <p class="pizzeria-intro">Lista completa com todos os lanches e combos do site: veja a foto, o que vai no preparo e o preço de cada opção.</p>
         <div id="pizzeria-menu-list" class="pizzeria-list"></div>
       </div>
     </section>
@@ -1062,10 +909,10 @@
   </div>
 
   <div id="admin-backdrop" class="modal-backdrop" onclick="closeAdminOutside(event)">
-    <div class="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Sugestões e avaliações privado">
       <div class="modal-header">
         <h2>Sugestões & avaliações (Privado)</h2>
-        <button class="close-btn" onclick="closeAdminModal()" aria-label="Fechar">&times;</button>
+        <button type="button" class="close-btn" onclick="closeAdminModal()" aria-label="Fechar">&times;</button>
       </div>
       <p style="color: var(--muted); font-size: 0.86rem; margin-bottom: 12px;">
         Este histórico fica salvo apenas neste navegador e é protegido por PIN. Para ver todas as mensagens de qualquer celular, elas também são enviadas ao seu WhatsApp.
@@ -1085,10 +932,10 @@
   </div>
 
   <div id="detail-backdrop" class="modal-backdrop" onclick="closeDetailOutside(event)">
-    <div class="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
       <div class="modal-header">
         <h2 id="detail-title">DETALHES DO ITEM</h2>
-        <button class="close-btn" onclick="closeDetail()" aria-label="Fechar">&times;</button>
+        <button type="button" class="close-btn" onclick="closeDetail()" aria-label="Fechar">&times;</button>
       </div>
       <img id="detail-img" class="detail-img" src="" alt="" />
       <p id="detail-desc" style="color: var(--muted); font-size: 0.94rem; margin-bottom: 16px;"></p>
@@ -1096,23 +943,23 @@
         <span>Valor:</span>
         <span id="detail-price">R$ 0,00</span>
       </div>
-      <button id="detail-add-btn" class="btn-add" style="width: 100%; padding: 14px;">+ Adicionar ao carrinho</button>
+      <button type="button" id="detail-add-btn" class="btn-add" style="width: 100%; padding: 14px;">+ Adicionar ao carrinho</button>
     </div>
   </div>
 
   <div id="modal-backdrop" class="modal-backdrop" onclick="closeCartOutside(event)">
-    <div class="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Seu pedido">
       <div class="modal-header">
         <h2>Seu pedido</h2>
-        <button class="close-btn" onclick="closeCart()" aria-label="Fechar">&times;</button>
+        <button type="button" class="close-btn" onclick="closeCart()" aria-label="Fechar">&times;</button>
       </div>
       <div id="cart-items"></div>
       <div class="form-group">
-        <label>Seu nome *</label>
+        <label for="cliente-nome">Seu nome *</label>
         <input type="text" id="cliente-nome" placeholder="Como podemos te chamar?" />
       </div>
       <div class="form-group">
-        <label>Modalidade *</label>
+        <label for="tipo-entrega">Modalidade *</label>
         <select id="tipo-entrega" onchange="toggleEndereco()">
           <option value="Entrega">Entrega (Delivery)</option>
           <option value="Retirada">Retirar no local</option>
@@ -1120,19 +967,19 @@
       </div>
       <div id="grupo-entrega">
         <div class="form-group">
-          <label>CEP para cálculo automático *</label>
+          <label for="cliente-cep">CEP para cálculo automático *</label>
           <div class="cep-row">
             <input type="text" id="cliente-cep" inputmode="numeric" placeholder="00000-000" maxlength="9" oninput="formatCepInput()" onblur="calculateByCep()" />
             <button type="button" class="btn-cep" onclick="calculateByCep()">Calcular CEP</button>
           </div>
         </div>
         <div class="form-group">
-          <label>Endereço completo (rua, número, bairro) *</label>
+          <label for="cliente-endereco">Endereço completo (rua, número, bairro) *</label>
           <input type="text" id="cliente-endereco" placeholder="Rua, número e bairro" />
         </div>
       </div>
       <div class="form-group">
-        <label>Forma de pagamento *</label>
+        <label for="forma-pagamento">Forma de pagamento *</label>
         <select id="forma-pagamento">
           <option value="Pix">Pix</option>
           <option value="Cartão (Maquininha)">Cartão (Maquininha)</option>
@@ -1140,7 +987,7 @@
         </select>
       </div>
       <div class="form-group">
-        <label>Observações (opcional)</label>
+        <label for="observacoes">Observações (opcional)</label>
         <textarea id="observacoes" rows="2" placeholder="Ex: sem salada, caprichar no cheddar, troco para R$ 100..."></textarea>
       </div>
       <div class="fee-box">
@@ -1158,7 +1005,7 @@
         <span>Total do pedido:</span>
         <span id="modal-total">R$ 0,00</span>
       </div>
-      <button class="btn-whatsapp" onclick="sendWhatsApp()">Enviar pedido no WhatsApp</button>
+      <button type="button" class="btn-whatsapp" onclick="sendWhatsApp()">Enviar pedido no WhatsApp</button>
     </div>
   </div>
 
@@ -1170,6 +1017,7 @@
     const WHATSAPP_NUMBER = "5511946295309";
     const ADMIN_PIN = "1999";
     const PRIVATE_FEEDBACK_KEY = "imperio_lanches_private_feedback_v1";
+    const CART_STORAGE_KEY = "imperio_lanches_cart_v1";
     const BASE_RADIUS_KM = 1.5;
 
     const menuItems = [
@@ -1191,7 +1039,7 @@
         name: "IMPÉRIO BURG",
         desc: "Pão gergelim, hambúrguer 90 gramas, queijo e maionese especial",
         price: 19.99,
-        img: "./img/Logo%20Imperio.jpeg"
+        img: "./img/Imp%C3%A9rio%20Burger.jpg"
       },
       {
         id: 102,
@@ -1207,7 +1055,7 @@
         name: "IMPÉRIO BACON",
         desc: "Pão gergelim, hambúrguer 90 gramas, bacon, queijo e maionese especial",
         price: 24.99,
-        img: "./img/Logo%20Imperio.jpeg"
+        img: "./img/Imp%C3%A9rio%20Bacon.jpg"
       }
     ].map(item => ({ ...item, name: item.name.toUpperCase() }));
 
@@ -1223,27 +1071,49 @@
       5: "5 estrelas — Excelente"
     };
     let selectedRating = 5;
-    let cart = {};
+    let cart = loadCart();
     let currentCategory = "todos";
     let toastTimer = null;
     let deliveryState = { fee: 5.00, label: "União de Vila Nova / Lapena", detail: "União de Vila Nova e Lapena — R$ 5,00", distanceKm: null };
 
-    function findOrderableItem(id) {
-      return allOrderableItems.find(i => i.id == id);
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch (_) { return {}; }
+    }
+    function saveCart() {
+      try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart)); } catch (_) {}
+    }
+    function findOrderableItem(id) { return allOrderableItems.find(i => i.id == id); }
 
     function renderPizzeriaMenu() {
       const listEl = document.getElementById("pizzeria-menu-list");
       const countEl = document.getElementById("pizzeria-count");
-      if (countEl) {
-        countEl.textContent = `${pizzeriaMenuItems.length} itens`;
-      }
+      if (countEl) countEl.textContent = `${pizzeriaMenuItems.length} itens`;
       if (!listEl) return;
       listEl.innerHTML = pizzeriaMenuItems.map(item => `
         <div class="pizzeria-row">
+          <img
+            class="pizzeria-thumb"
+            src="${item.img}"
+            alt="${escapeHtml(item.name)}"
+            data-fallback-attempt="0"
+            onclick="openDetail(${item.id})"
+            onerror="tryFallbackImage(this, '${item.img.replace(/'/g, "\\'")}', '${item.name.replace(/'/g, "\\'")}')"
+          />
           <div class="pizzeria-info">
-            <div class="pizzeria-name">${item.name}</div>
-            <p class="pizzeria-ingredients">${item.desc}</p>
+            <div class="pizzeria-name">${escapeHtml(item.name)}</div>
+            <p class="pizzeria-ingredients">${escapeHtml(item.desc)}</p>
           </div>
           <div class="pizzeria-right">
             <span class="pizzeria-price">${formatBRL(item.price)}</span>
@@ -1273,27 +1143,16 @@
     function sendFeedback() {
       const nome = (document.getElementById("sugestao-nome").value || "").trim() || "Não informado";
       const sugestao = (document.getElementById("sugestao-texto").value || "").trim();
-      if (!sugestao && !selectedRating) {
-        alert("Escolha uma nota ou escreva uma sugestão.");
-        return;
-      }
-      const entry = {
-        date: new Date().toLocaleString("pt-BR"),
-        name: nome,
-        stars: selectedRating,
-        suggestion: sugestao || "Sem sugestão escrita (apenas avaliação)"
-      };
+      if (!sugestao && !selectedRating) { alert("Escolha uma nota ou escreva uma sugestão."); return; }
+      const entry = { date: new Date().toLocaleString("pt-BR"), name: nome, stars: selectedRating, suggestion: sugestao || "Sem sugestão escrita (apenas avaliação)" };
       savePrivateFeedbackEntry(entry);
-
       let msg = `*Avaliação & Sugestão — Império Lanches*\n\n`;
       msg += `*Nota do atendimento:* ${"★".repeat(selectedRating)}${"☆".repeat(5 - selectedRating)} (${selectedRating}/5)\n`;
       msg += `*Cliente:* ${nome}\n`;
-      if (sugestao) {
-        msg += `*Sugestão:* ${sugestao}\n`;
-      }
+      if (sugestao) msg += `*Sugestão:* ${sugestao}\n`;
       document.getElementById("sugestao-texto").value = "";
       showToast("Avaliação pronta para envio no WhatsApp!");
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     }
     function openAdminModal() {
       document.getElementById("admin-pin-input").value = "";
@@ -1305,10 +1164,7 @@
     function closeAdminOutside(e) { if (e.target.id === "admin-backdrop") closeAdminModal(); }
     function unlockAdminList() {
       const pin = document.getElementById("admin-pin-input").value.trim();
-      if (pin !== ADMIN_PIN) {
-        alert("PIN incorreto.");
-        return;
-      }
+      if (pin !== ADMIN_PIN) { alert("PIN incorreto."); return; }
       document.getElementById("admin-auth-box").style.display = "none";
       document.getElementById("admin-entries-box").style.display = "block";
       renderAdminEntries();
@@ -1316,21 +1172,15 @@
     function renderAdminEntries() {
       const box = document.getElementById("admin-entries-list");
       let list = [];
-      try {
-        const raw = localStorage.getItem(PRIVATE_FEEDBACK_KEY);
-        list = raw ? JSON.parse(raw) : [];
-      } catch (_) { list = []; }
-      if (!list.length) {
-        box.innerHTML = `<p style="color: var(--muted); font-size: 0.88rem; padding: 10px 0;">Nenhuma avaliação ou sugestão registrada neste navegador ainda.</p>`;
-        return;
-      }
+      try { const raw = localStorage.getItem(PRIVATE_FEEDBACK_KEY); list = raw ? JSON.parse(raw) : []; } catch (_) { list = []; }
+      if (!list.length) { box.innerHTML = `<p style="color: var(--muted); font-size: 0.88rem; padding: 10px 0;">Nenhuma avaliação ou sugestão registrada neste navegador ainda.</p>`; return; }
       box.innerHTML = list.map(item => `
         <div class="admin-entry">
           <div class="admin-entry-top">
-            <span>${"★".repeat(item.stars || 5)} (${item.stars || 5}/5) • ${item.name || "Cliente"}</span>
-            <span style="color: var(--muted); font-weight: 500;">${item.date || ""}</span>
+            <span>${"★".repeat(item.stars || 5)} (${item.stars || 5}/5) • ${escapeHtml(item.name || "Cliente")}</span>
+            <span style="color: var(--muted); font-weight: 500;">${escapeHtml(item.date || "")}</span>
           </div>
-          <div class="admin-entry-msg">${item.suggestion || ""}</div>
+          <div class="admin-entry-msg">${escapeHtml(item.suggestion || "")}</div>
         </div>
       `).join("");
     }
@@ -1352,17 +1202,15 @@
     function tryLogoFallback(imgEl) {
       const attempt = parseInt(imgEl.dataset.fallbackAttempt || "0", 10);
       const nextAttempt = attempt + 1;
-      if (nextAttempt < logoCandidates.length) {
-        imgEl.dataset.fallbackAttempt = String(nextAttempt);
-        imgEl.src = logoCandidates[nextAttempt];
-        return;
-      }
+      if (nextAttempt < logoCandidates.length) { imgEl.dataset.fallbackAttempt = String(nextAttempt); imgEl.src = logoCandidates[nextAttempt]; return; }
       imgEl.style.display = "none";
       const fallback = document.getElementById("logo-fallback");
       if (fallback) fallback.style.display = "flex";
     }
     function initCardSpotlight() {
       document.querySelectorAll(".card").forEach(card => {
+        if (card.dataset.spotlightBound) return;
+        card.dataset.spotlightBound = "1";
         card.addEventListener("mousemove", e => {
           const rect = card.getBoundingClientRect();
           const x = ((e.clientX - rect.left) / rect.width) * 100;
@@ -1376,14 +1224,8 @@
       const video = document.getElementById("bg-video");
       const slides = Array.from(document.querySelectorAll(".bg-slide"));
       if (video) {
-        video.addEventListener("loadeddata", () => {
-          video.classList.add("active");
-          slides.forEach(s => s.classList.remove("active"));
-        });
-        video.addEventListener("error", () => {
-          video.classList.remove("active");
-          if (slides[0]) slides[0].classList.add("active");
-        });
+        video.addEventListener("loadeddata", () => { video.classList.add("active"); slides.forEach(s => s.classList.remove("active")); });
+        video.addEventListener("error", () => { video.classList.remove("active"); if (slides[0]) slides[0].classList.add("active"); });
       }
       if (slides.length > 1) {
         let idx = 0;
@@ -1411,20 +1253,21 @@
       const attempt = parseInt(imgEl.dataset.fallbackAttempt || "0", 10);
       const candidates = getCandidatePaths(originalPath);
       const nextAttempt = attempt + 1;
-      if (nextAttempt < candidates.length) {
-        imgEl.dataset.fallbackAttempt = String(nextAttempt);
-        imgEl.src = candidates[nextAttempt];
-        return;
-      }
+      if (nextAttempt < candidates.length) { imgEl.dataset.fallbackAttempt = String(nextAttempt); imgEl.src = candidates[nextAttempt]; return; }
       handleImageError(imgEl, originalPath, altText);
     }
     function handleImageError(imgEl, imgPath, altText) {
       const wrap = imgEl.parentElement;
       if (!wrap) return;
+      if (imgEl.classList.contains("pizzeria-thumb")) {
+        imgEl.src = "./img/Logo%20Imperio.jpeg";
+        imgEl.onerror = null;
+        return;
+      }
       imgEl.remove();
       const box = document.createElement("div");
       box.className = "img-placeholder";
-      box.innerHTML = `<strong>${altText}</strong><span>Arquivo não encontrado em:</span><code>${imgPath}</code>`;
+      box.innerHTML = `<strong>${escapeHtml(altText)}</strong><span>Arquivo não encontrado em:</span><code>${escapeHtml(imgPath)}</code>`;
       wrap.appendChild(box);
     }
     function renderMenu() {
@@ -1435,10 +1278,7 @@
         const matchSearch = !searchTerm || item.name.toLowerCase().includes(searchTerm) || item.desc.toLowerCase().includes(searchTerm);
         return matchCat && matchSearch;
       });
-      if (filtered.length === 0) {
-        container.innerHTML = `<p style="color: var(--muted); padding: 24px 0;">Nenhum item encontrado nessa categoria ou busca.</p>`;
-        return;
-      }
+      if (filtered.length === 0) { container.innerHTML = `<p style="color: var(--muted); padding: 24px 0;">Nenhum item encontrado nessa categoria ou busca.</p>`; return; }
       container.innerHTML = `
         <div class="section-head">
           <h2 class="section-title">Combos em destaque</h2>
@@ -1448,15 +1288,15 @@
           ${filtered.map(item => `
             <article class="card">
               <div class="img-wrap" onclick="openDetail(${item.id})">
-                ${item.badge ? `<span class="badge">${item.badge}</span>` : ""}
-                <img src="${item.img}" alt="${item.name}" data-fallback-attempt="0" onerror="tryFallbackImage(this, '${item.img.replace(/'/g, "\\'")}', '${item.name.replace(/'/g, "\\'")}')" />
+                ${item.badge ? `<span class="badge">${escapeHtml(item.badge)}</span>` : ""}
+                <img src="${item.img}" alt="${escapeHtml(item.name)}" data-fallback-attempt="0" onerror="tryFallbackImage(this, '${item.img.replace(/'/g, "\\'")}', '${item.name.replace(/'/g, "\\'")}')" />
                 <div class="img-gradient"></div>
                 <button type="button" class="btn-zoom" onclick="event.stopPropagation(); openDetail(${item.id})">Ampliar</button>
               </div>
               <div class="card-body">
                 <div>
-                  <h3 class="card-title" onclick="openDetail(${item.id})">${item.name}</h3>
-                  <p class="card-desc">${item.desc}</p>
+                  <h3 class="card-title" onclick="openDetail(${item.id})">${escapeHtml(item.name)}</h3>
+                  <p class="card-desc">${escapeHtml(item.desc)}</p>
                 </div>
                 <div class="card-bottom">
                   <div class="price-box">
@@ -1497,6 +1337,7 @@
     }
     function addToCart(id) {
       cart[id] = (cart[id] || 0) + 1;
+      saveCart();
       const item = findOrderableItem(id);
       updateTotals();
       if (item) showToast(`Adicionado: ${item.name}`);
@@ -1505,28 +1346,18 @@
       if (!cart[id]) return;
       cart[id] += delta;
       if (cart[id] <= 0) delete cart[id];
+      saveCart();
       updateTotals();
       renderCartItems();
     }
-    function normalizeText(text) {
-      return (text || "")
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "");
-    }
+    function normalizeText(text) { return (text || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
     function isFixedFeeNeighborhood(normalizedBairro) {
-      return (
-        normalizedBairro.includes("uniao de vila nova") ||
-        normalizedBairro.includes("vila nova uniao") ||
-        normalizedBairro.includes("lapena")
-      );
+      return normalizedBairro.includes("uniao de vila nova") || normalizedBairro.includes("vila nova uniao") || normalizedBairro.includes("lapena");
     }
     function formatCepInput() {
       const input = document.getElementById("cliente-cep");
       let digits = input.value.replace(/\D/g, "").slice(0, 8);
-      if (digits.length > 5) {
-        digits = digits.slice(0, 5) + "-" + digits.slice(5);
-      }
+      if (digits.length > 5) digits = digits.slice(0, 5) + "-" + digits.slice(5);
       input.value = digits;
     }
     function feeFromKm(km) {
@@ -1559,11 +1390,7 @@
       try {
         const res = await fetch(`https://viacep.com.br/ws/${cepDigits}/json/`);
         const data = await res.json();
-        if (data.erro) {
-          deliveryState = { fee: 10.00, label: "CEP não encontrado", detail: "CEP não localizado — verifique o CEP digitado", distanceKm: null };
-          updateTotals();
-          return;
-        }
+        if (data.erro) { deliveryState = { fee: 10.00, label: "CEP não encontrado", detail: "CEP não localizado — verifique o CEP digitado", distanceKm: null }; updateTotals(); return; }
         const bairroNorm = normalizeText(data.bairro);
         const enderecoInput = document.getElementById("cliente-endereco");
         if (!enderecoInput.value.trim()) {
@@ -1596,9 +1423,7 @@
     }
     function getDeliveryInfo() {
       const tipo = document.getElementById("tipo-entrega").value;
-      if (tipo === "Retirada") {
-        return { fee: 0, label: "Retirada no local", detail: "Retirada no local — sem taxa de entrega" };
-      }
+      if (tipo === "Retirada") return { fee: 0, label: "Retirada no local", detail: "Retirada no local — sem taxa de entrega" };
       return deliveryState;
     }
     function updateTotals() {
@@ -1606,21 +1431,13 @@
       let subtotal = 0;
       for (const id in cart) {
         const item = findOrderableItem(id);
-        if (item) {
-          totalQty += cart[id];
-          subtotal += item.price * cart[id];
-        }
+        if (item) { totalQty += cart[id]; subtotal += item.price * cart[id]; }
       }
       const delivery = getDeliveryInfo();
       const grandTotal = subtotal + delivery.fee;
       const bar = document.getElementById("cart-bar");
-      if (totalQty === 0) {
-        bar.classList.add("hidden");
-      } else {
-        bar.classList.remove("hidden");
-        document.getElementById("cart-badge").textContent = `${totalQty} ${totalQty === 1 ? "item" : "itens"}`;
-        document.getElementById("cart-total-bar").textContent = formatBRL(grandTotal);
-      }
+      if (totalQty === 0) { bar.classList.add("hidden"); }
+      else { bar.classList.remove("hidden"); document.getElementById("cart-badge").textContent = `${totalQty} ${totalQty === 1 ? "item" : "itens"}`; document.getElementById("cart-total-bar").textContent = formatBRL(grandTotal); }
       document.getElementById("subtotal-combos").textContent = formatBRL(subtotal);
       document.getElementById("taxa-entrega-valor").textContent = formatBRL(delivery.fee);
       document.getElementById("fee-status-text").textContent = delivery.detail;
@@ -1629,16 +1446,14 @@
     function renderCartItems() {
       const container = document.getElementById("cart-items");
       const ids = Object.keys(cart);
-      if (ids.length === 0) {
-        container.innerHTML = `<p style="color: var(--muted); padding: 12px 0;">Seu carrinho está vazio.</p>`;
-        return;
-      }
+      if (ids.length === 0) { container.innerHTML = `<p style="color: var(--muted); padding: 12px 0;">Seu carrinho está vazio.</p>`; return; }
       container.innerHTML = ids.map(id => {
         const item = findOrderableItem(id);
+        if (!item) return "";
         return `
           <div class="cart-item">
             <div>
-              <strong>${item.name}</strong><br/>
+              <strong>${escapeHtml(item.name)}</strong><br/>
               <small style="color: var(--orange-bright); font-weight: 700;">${formatBRL(item.price * cart[id])}</small>
             </div>
             <div class="qty-controls">
@@ -1650,12 +1465,7 @@
         `;
       }).join("");
     }
-    function openCart() {
-      document.getElementById("wa-popover").classList.remove("open");
-      renderCartItems();
-      updateTotals();
-      document.getElementById("modal-backdrop").classList.add("open");
-    }
+    function openCart() { document.getElementById("wa-popover").classList.remove("open"); renderCartItems(); updateTotals(); document.getElementById("modal-backdrop").classList.add("open"); }
     function closeCart() { document.getElementById("modal-backdrop").classList.remove("open"); }
     function closeCartOutside(e) { if (e.target.id === "modal-backdrop") closeCart(); }
     function toggleEndereco() {
@@ -1678,6 +1488,7 @@
       let linhasItens = "";
       ids.forEach(id => {
         const item = findOrderableItem(id);
+        if (!item) return;
         const itemSubtotal = item.price * cart[id];
         subtotal += itemSubtotal;
         linhasItens += `• ${cart[id]}x ${item.name} — ${formatBRL(itemSubtotal)}\n`;
@@ -1697,12 +1508,21 @@
       msg += `*Taxa de entrega:* ${formatBRL(delivery.fee)}\n`;
       msg += `*Total:* ${formatBRL(total)}\n`;
       msg += `*Pagamento:* ${pagamento}\n`;
-      if (obs) { msg += `*Observações:* ${obs}\n`; }
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+      if (obs) msg += `*Observações:* ${obs}\n`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     }
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeCart();
+        closeDetail();
+        closeAdminModal();
+        document.getElementById("wa-popover").classList.remove("open");
+      }
+    });
     initBackgroundMotion();
     renderMenu();
     renderPizzeriaMenu();
+    updateTotals();
   </script>
 </body>
 </html>
