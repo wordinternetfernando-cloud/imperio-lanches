@@ -78,7 +78,6 @@
         linear-gradient(180deg, rgba(5, 5, 6, 0.74) 0%, rgba(5, 5, 6, 0.92) 60%, rgba(5, 5, 6, 0.99) 100%);
     }
 
-    /* HUD Fosco com brilho laranja interativo */
     .top-hud {
       position: sticky;
       top: 0;
@@ -151,7 +150,6 @@
       box-shadow: 0 0 18px rgba(34, 197, 94, 0.35);
     }
 
-    /* Hero Dark Matte + Brilho Neon Laranja */
     .hero { position: relative; padding: 36px 20px 30px; }
     .hero-card {
       max-width: 880px;
@@ -316,7 +314,7 @@
       border: 1px solid rgba(255, 90, 0, 0.22);
       padding: 14px 16px;
       border-radius: 18px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       backdrop-filter: blur(12px);
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7);
     }
@@ -364,6 +362,29 @@
       box-shadow: 0 0 0 3px rgba(255, 90, 0, 0.22), 0 0 16px rgba(255, 90, 0, 0.25);
     }
 
+    .quick-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: -8px 0 24px;
+    }
+    .chip-btn {
+      background: rgba(20, 17, 15, 0.9);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .chip-btn.active, .chip-btn:hover {
+      color: var(--orange-bright);
+      border-color: var(--orange-bright);
+      background: rgba(255, 90, 0, 0.14);
+    }
+
     .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
     .section-title { font-family: "Bebas Neue", sans-serif; font-size: 2.15rem; letter-spacing: 0.04em; color: var(--text); display: flex; align-items: center; gap: 10px; }
     .section-title::before {
@@ -396,8 +417,9 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      backdrop-filter: blur(12px);
       position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.78);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
@@ -411,7 +433,22 @@
       transition: opacity 0.25s ease;
       z-index: 1;
     }
-    .card:hover::before { opacity: 1; }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      padding: 1px;
+      background: linear-gradient(125deg, transparent 20%, rgba(255, 140, 26, 0.72) 50%, transparent 80%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 2;
+    }
+    .card:hover::before, .card:hover::after { opacity: 1; }
     .card:hover {
       transform: translateY(-6px);
       border-color: var(--orange-bright);
@@ -419,6 +456,10 @@
         0 24px 48px rgba(0, 0, 0, 0.86),
         0 0 32px rgba(255, 90, 0, 0.28),
         0 0 0 1px rgba(255, 140, 26, 0.22) inset;
+    }
+    @media (hover: none), (prefers-reduced-motion: reduce) {
+      .card { transform: none !important; }
+      .card::after { display: none; }
     }
     .img-wrap { position: relative; height: 235px; background: #0d0b0a; overflow: hidden; cursor: pointer; }
     .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
@@ -463,6 +504,7 @@
     .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
     .price-box { display: flex; flex-direction: column; }
     .price-label { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+    .price, .cart-badge, .pizzeria-price { font-variant-numeric: tabular-nums; }
     .price { font-size: 1.34rem; font-weight: 800; color: var(--orange-bright); text-shadow: 0 0 14px rgba(255, 90, 0, 0.35); }
     .btn-add {
       background: linear-gradient(135deg, var(--orange-bright), var(--orange-core));
@@ -486,7 +528,6 @@
       border: 1px solid var(--border-orange);
       border-radius: 24px;
       padding: 24px;
-      backdrop-filter: blur(12px);
       box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78), 0 0 28px rgba(255, 90, 0, 0.12);
     }
     .pizzeria-intro { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
@@ -525,11 +566,10 @@
       border: 1px solid var(--border-orange);
       border-radius: 24px;
       padding: 24px;
-      backdrop-filter: blur(12px);
       box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78), 0 0 28px rgba(255, 90, 0, 0.12);
     }
     .feedback-sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
-    .stars-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .stars-row { position: relative; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .star-btn {
       background: var(--matte-input);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -544,7 +584,25 @@
     }
     .star-btn:hover { transform: translateY(-2px); border-color: var(--orange-bright); color: var(--orange-bright); box-shadow: 0 0 16px var(--orange-glow); }
     .star-btn.active { background: rgba(255, 90, 0, 0.18); border-color: var(--orange-bright); color: var(--orange-bright); box-shadow: 0 0 18px rgba(255, 90, 0, 0.35); }
+    .star-btn.preview {
+      transform: translateY(-3px) scale(1.06);
+      border-color: var(--orange-bright);
+      color: var(--orange-bright);
+      background: rgba(255, 90, 0, 0.22);
+      box-shadow: 0 0 18px var(--orange-glow-strong);
+    }
+    .rating-emoji-pop {
+      font-size: 1.5rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      user-select: none;
+    }
+    .rating-emoji-pop.pop { transform: scale(1.32) rotate(-10deg); }
     .rating-label { font-size: 0.86rem; font-weight: 700; color: var(--orange-bright); margin-left: 6px; }
+    .rating-label.is-preview { opacity: 0.85; }
     .feedback-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
     .btn-feedback-send {
       background: linear-gradient(135deg, #4ade80, var(--whatsapp-hover));
@@ -688,10 +746,35 @@
     .close-btn { background: #1e1916; border: 1px solid rgba(255, 255, 255, 0.1); color: var(--text); width: 38px; height: 38px; border-radius: 10px; font-size: 1.3rem; cursor: pointer; flex-shrink: 0; transition: all 0.2s ease; }
     .close-btn:hover { border-color: var(--orange-bright); color: var(--orange-bright); box-shadow: 0 0 14px var(--orange-glow); }
     .detail-img { width: 100%; max-height: 280px; object-fit: cover; border-radius: 16px; margin-bottom: 14px; border: 1px solid rgba(255, 115, 0, 0.3); }
+    .upsell-box {
+      margin: 14px 0 18px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--matte-input);
+      border: 1px dashed rgba(255, 140, 26, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .upsell-box strong { display: block; font-size: 0.86rem; color: var(--orange-bright); }
+    .upsell-box small { color: var(--muted); font-size: 0.78rem; }
     .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
     .qty-controls { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .qty-btn { width: 36px; height: 36px; border-radius: 9px; border: 1px solid rgba(255, 255, 255, 0.12); background: #1c1815; color: var(--text); font-weight: 800; font-size: 1rem; cursor: pointer; transition: all 0.18s ease; }
     .qty-btn:hover { border-color: var(--orange-bright); color: var(--orange-bright); box-shadow: 0 0 12px var(--orange-glow); }
+    .btn-repeat-order {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-orange);
+      background: rgba(255, 90, 0, 0.12);
+      color: var(--orange-bright);
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
     .form-group { margin-top: 14px; }
     .form-group label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
     .form-group input, .form-group select, .form-group textarea {
@@ -733,7 +816,7 @@
       .hero-actions { flex-direction: column; gap: 10px; }
       .btn-primary-hero, .btn-wa-hero { width: 100%; padding: 12px 16px; font-size: 0.86rem; }
       .container { padding: 14px 14px; }
-      .toolbar { padding: 12px; gap: 10px; margin-bottom: 20px; border-radius: 16px; }
+      .toolbar { padding: 12px; gap: 10px; margin-bottom: 18px; border-radius: 16px; }
       .search-box { max-width: 100%; width: 100%; min-width: 0; }
       .section-title { font-size: 1.75rem; }
       .grid { grid-template-columns: 1fr; gap: 16px; }
@@ -833,6 +916,7 @@
         <input type="text" id="search-input" placeholder="Buscar por lanche, bacon, onions..." oninput="renderMenu()" />
       </div>
     </div>
+    <div id="quick-filters" class="quick-filters" aria-label="Filtros rápidos"></div>
     <div id="menu-container"></div>
 
     <section id="mini-cardapio" class="pizzeria-menu-section" aria-label="Mini cardápio completo de lanches e combos">
@@ -852,8 +936,7 @@
         <span class="count-pill">Privado para você</span>
       </div>
       <div class="feedback-card">
-        <p class="feedback-sub">Como foi o atendimento? Deixe sua nota de 1 a 5 estrelas e sua sugestão. As sugestões não ficam públicas no site e vão direto para o seu WhatsApp.</p>
-
+        <p class="feedback-sub">Como foi o atendimento? Passe o mouse ou clique nas estrelas para escolher sua nota de 1 a 5 e deixe sua sugestão. As sugestões não ficam públicas no site e vão direto para o seu WhatsApp.</p>
         <div class="form-group" style="margin-top: 0;">
           <label>Avaliar atendimento *</label>
           <div class="stars-row" id="stars-row" role="group" aria-label="Nota de 1 a 5 estrelas">
@@ -862,25 +945,22 @@
             <button type="button" class="star-btn active" data-star="3" onclick="setRating(3)" aria-label="3 estrelas">★</button>
             <button type="button" class="star-btn active" data-star="4" onclick="setRating(4)" aria-label="4 estrelas">★</button>
             <button type="button" class="star-btn active" data-star="5" onclick="setRating(5)" aria-label="5 estrelas">★</button>
+            <span id="rating-emoji-pop" class="rating-emoji-pop" aria-hidden="true">🤩</span>
             <span id="rating-text" class="rating-label">5 estrelas — Excelente</span>
           </div>
         </div>
-
         <div class="form-group">
           <label for="sugestao-nome">Seu nome (opcional)</label>
           <input type="text" id="sugestao-nome" placeholder="Ex: Fernando" />
         </div>
-
         <div class="form-group">
           <label for="sugestao-texto">Caixinha de sugestões</label>
           <textarea id="sugestao-texto" rows="3" placeholder="Deixe sua sugestão de lanche, combo, bebida ou atendimento..."></textarea>
         </div>
-
         <div class="feedback-actions">
           <span class="privacy-note">Apenas você recebe no WhatsApp. Nenhuma sugestão é exibida para outros clientes.</span>
           <button type="button" class="btn-feedback-send" onclick="sendFeedback()">Enviar avaliação e sugestão</button>
         </div>
-
         <button type="button" class="admin-trigger" onclick="openAdminModal()">Ver registro privado (Admin)</button>
       </div>
     </section>
@@ -938,7 +1018,8 @@
         <button type="button" class="close-btn" onclick="closeDetail()" aria-label="Fechar">&times;</button>
       </div>
       <img id="detail-img" class="detail-img" src="" alt="" />
-      <p id="detail-desc" style="color: var(--muted); font-size: 0.94rem; margin-bottom: 16px;"></p>
+      <p id="detail-desc" style="color: var(--muted); font-size: 0.94rem; margin-bottom: 12px;"></p>
+      <div id="detail-upsell"></div>
       <div class="total-row" style="margin: 12px 0 18px;">
         <span>Valor:</span>
         <span id="detail-price">R$ 0,00</span>
@@ -954,6 +1035,7 @@
         <button type="button" class="close-btn" onclick="closeCart()" aria-label="Fechar">&times;</button>
       </div>
       <div id="cart-items"></div>
+      <button type="button" class="btn-repeat-order" onclick="repeatLastOrder()">Repetir último pedido</button>
       <div class="form-group">
         <label for="cliente-nome">Seu nome *</label>
         <input type="text" id="cliente-nome" placeholder="Como podemos te chamar?" />
@@ -1018,6 +1100,7 @@
     const ADMIN_PIN = "1999";
     const PRIVATE_FEEDBACK_KEY = "imperio_lanches_private_feedback_v1";
     const CART_STORAGE_KEY = "imperio_lanches_cart_v1";
+    const LAST_ORDER_KEY = "imperio_lanches_last_order_v1";
     const BASE_RADIUS_KM = 1.5;
 
     const menuItems = [
@@ -1033,68 +1116,80 @@
     ].map(item => ({ ...item, name: item.name.toUpperCase() }));
 
     const individualSandwiches = [
-      {
-        id: 101,
-        category: "lanche",
-        name: "IMPÉRIO BURG",
-        desc: "Pão gergelim, hambúrguer 90 gramas, queijo e maionese especial",
-        price: 19.99,
-        img: "./img/Imp%C3%A9rio%20Burger.jpg"
-      },
-      {
-        id: 102,
-        category: "lanche",
-        name: "IMPÉRIO SALADA",
-        desc: "Pão gergelim, hambúrguer 90 gramas, alface, tomate, maionese e molho especial",
-        price: 22.99,
-        img: "./img/Logo%20Imperio.jpeg"
-      },
-      {
-        id: 103,
-        category: "lanche",
-        name: "IMPÉRIO BACON",
-        desc: "Pão gergelim, hambúrguer 90 gramas, bacon, queijo e maionese especial",
-        price: 24.99,
-        img: "./img/Imp%C3%A9rio%20Bacon.jpg"
-      }
+      { id: 101, category: "lanche", name: "IMPÉRIO BURG", desc: "Pão gergelim, hambúrguer 90 gramas, queijo e maionese especial", price: 19.99, img: "./img/Imp%C3%A9rio%20Burger.jpg" },
+      { id: 102, category: "lanche", name: "IMPÉRIO SALADA", desc: "Pão gergelim, hambúrguer 90 gramas, alface, tomate, maionese e molho especial", price: 22.99, img: "./img/Logo%20Imperio.jpeg" },
+      { id: 103, category: "lanche", name: "IMPÉRIO BACON", desc: "Pão gergelim, hambúrguer 90 gramas, bacon, queijo e maionese especial", price: 24.99, img: "./img/Imp%C3%A9rio%20Bacon.jpg" }
     ].map(item => ({ ...item, name: item.name.toUpperCase() }));
 
     const pizzeriaMenuItems = [...individualSandwiches, ...menuItems];
     const allOrderableItems = [...menuItems, ...individualSandwiches];
-
     const logoCandidates = ["./img/Logo%20Imperio.jpeg", "./img/Logo%20Imperio.jpg", "./img/Logo%20Imperio.png", "./img/logo%20imperio.jpeg", "./img/logo%20imperio.jpg"];
-    const ratingLabels = {
-      1: "1 estrela — Precisa melhorar",
-      2: "2 estrelas — Regular",
-      3: "3 estrelas — Bom",
-      4: "4 estrelas — Muito bom",
-      5: "5 estrelas — Excelente"
+    const ratingMeta = {
+      1: { emoji: "😡", text: "1 estrela — Precisa melhorar" },
+      2: { emoji: "😕", text: "2 estrelas — Regular" },
+      3: { emoji: "😐", text: "3 estrelas — Bom" },
+      4: { emoji: "😊", text: "4 estrelas — Muito bom" },
+      5: { emoji: "🤩", text: "5 estrelas — Excelente" }
     };
+
     let selectedRating = 5;
+    let hoverRating = null;
     let cart = loadCart();
     let currentCategory = "todos";
+    let activeQuickChip = "todos";
     let toastTimer = null;
     let deliveryState = { fee: 5.00, label: "União de Vila Nova / Lapena", detail: "União de Vila Nova e Lapena — R$ 5,00", distanceKm: null };
 
+    function getRatingMeta(stars) {
+      return ratingMeta[stars] || { emoji: "⭐", text: `${stars} estrelas` };
+    }
     function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
     function loadCart() {
-      try {
-        const raw = localStorage.getItem(CART_STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : {};
-        return parsed && typeof parsed === "object" ? parsed : {};
-      } catch (_) { return {}; }
+      try { const raw = localStorage.getItem(CART_STORAGE_KEY); const parsed = raw ? JSON.parse(raw) : {}; return parsed && typeof parsed === "object" ? parsed : {}; } catch (_) { return {}; }
     }
-    function saveCart() {
-      try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart)); } catch (_) {}
+    function saveCart() { try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart)); } catch (_) {} }
+    function saveLastOrderSnapshot() {
+      try {
+        localStorage.setItem(LAST_ORDER_KEY, JSON.stringify({
+          cart,
+          nome: document.getElementById("cliente-nome")?.value || "",
+          cep: document.getElementById("cliente-cep")?.value || "",
+          endereco: document.getElementById("cliente-endereco")?.value || ""
+        }));
+      } catch (_) {}
+    }
+    function repeatLastOrder() {
+      try {
+        const raw = localStorage.getItem(LAST_ORDER_KEY);
+        if (!raw) { showToast("Nenhum pedido anterior salvo."); return; }
+        const snap = JSON.parse(raw);
+        if (!snap.cart || !Object.keys(snap.cart).length) return;
+        cart = { ...snap.cart };
+        saveCart();
+        if (snap.nome) document.getElementById("cliente-nome").value = snap.nome;
+        if (snap.cep) document.getElementById("cliente-cep").value = snap.cep;
+        if (snap.endereco) document.getElementById("cliente-endereco").value = snap.endereco;
+        updateTotals();
+        renderCartItems();
+        showToast("Último pedido carregado!");
+      } catch (_) {}
     }
     function findOrderableItem(id) { return allOrderableItems.find(i => i.id == id); }
+
+    function renderQuickChips() {
+      const box = document.getElementById("quick-filters");
+      if (!box) return;
+      const chips = [
+        { id: "todos", label: "Tudo" },
+        { id: "bacon", label: "Com bacon" },
+        { id: "ate90", label: "Até R$ 90" },
+        { id: "lanches", label: "Lanches avulsos" }
+      ];
+      box.innerHTML = chips.map(c => `<button type="button" class="chip-btn ${activeQuickChip === c.id ? "active" : ""}" onclick="setQuickChip('${c.id}')">${c.label}</button>`).join("");
+    }
+    function setQuickChip(chipId) { activeQuickChip = chipId; renderQuickChips(); renderMenu(); }
 
     function renderPizzeriaMenu() {
       const listEl = document.getElementById("pizzeria-menu-list");
@@ -1103,14 +1198,7 @@
       if (!listEl) return;
       listEl.innerHTML = pizzeriaMenuItems.map(item => `
         <div class="pizzeria-row">
-          <img
-            class="pizzeria-thumb"
-            src="${item.img}"
-            alt="${escapeHtml(item.name)}"
-            data-fallback-attempt="0"
-            onclick="openDetail(${item.id})"
-            onerror="tryFallbackImage(this, '${item.img.replace(/'/g, "\\'")}', '${item.name.replace(/'/g, "\\'")}')"
-          />
+          <img class="pizzeria-thumb" src="${item.img}" alt="${escapeHtml(item.name)}" data-fallback-attempt="0" onclick="openDetail(${item.id})" onerror="tryFallbackImage(this, '${item.img.replace(/'/g, "\\'")}', '${item.name.replace(/'/g, "\\'")}')" />
           <div class="pizzeria-info">
             <div class="pizzeria-name">${escapeHtml(item.name)}</div>
             <p class="pizzeria-ingredients">${escapeHtml(item.desc)}</p>
@@ -1123,35 +1211,77 @@
       `).join("");
     }
 
+    function renderRatingVisual(rating, isPreview = false) {
+      const activeScore = rating || selectedRating;
+      const meta = getRatingMeta(activeScore);
+
+      document.querySelectorAll(".star-btn").forEach(btn => {
+        const starVal = parseInt(btn.dataset.star || "0", 10);
+        btn.classList.toggle("active", starVal <= selectedRating);
+        btn.classList.toggle("preview", isPreview && starVal <= activeScore);
+      });
+
+      const txt = document.getElementById("rating-text");
+      if (txt) {
+        txt.textContent = isPreview
+          ? `${meta.text} (prévia — clique para fixar)`
+          : meta.text;
+        txt.classList.toggle("is-preview", isPreview);
+      }
+
+      const emojiEl = document.getElementById("rating-emoji-pop");
+      if (emojiEl) {
+        const changed = emojiEl.textContent !== meta.emoji;
+        emojiEl.textContent = meta.emoji;
+        if (changed || isPreview) {
+          emojiEl.classList.remove("pop");
+          void emojiEl.offsetWidth;
+          emojiEl.classList.add("pop");
+          clearTimeout(emojiEl._popTimer);
+          emojiEl._popTimer = setTimeout(() => emojiEl.classList.remove("pop"), 240);
+        }
+      }
+    }
     function setRating(stars) {
       selectedRating = stars;
-      document.querySelectorAll(".star-btn").forEach(btn => {
+      hoverRating = null;
+      renderRatingVisual(selectedRating, false);
+    }
+    function initInteractiveRating() {
+      const row = document.getElementById("stars-row");
+      if (!row || row.dataset.hoverBound) return;
+      row.dataset.hoverBound = "1";
+
+      row.querySelectorAll(".star-btn").forEach(btn => {
         const val = parseInt(btn.dataset.star || "0", 10);
-        btn.classList.toggle("active", val <= stars);
+        btn.addEventListener("mouseenter", () => {
+          hoverRating = val;
+          renderRatingVisual(val, true);
+        });
+        btn.addEventListener("focus", () => {
+          hoverRating = val;
+          renderRatingVisual(val, true);
+        });
       });
-      const txt = document.getElementById("rating-text");
-      if (txt) txt.textContent = ratingLabels[stars] || `${stars} estrelas`;
+
+      row.addEventListener("mouseleave", () => {
+        hoverRating = null;
+        renderRatingVisual(selectedRating, false);
+      });
     }
     function savePrivateFeedbackEntry(entry) {
-      try {
-        const raw = localStorage.getItem(PRIVATE_FEEDBACK_KEY);
-        const list = raw ? JSON.parse(raw) : [];
-        list.unshift(entry);
-        localStorage.setItem(PRIVATE_FEEDBACK_KEY, JSON.stringify(list.slice(0, 100)));
-      } catch (_) {}
+      try { const raw = localStorage.getItem(PRIVATE_FEEDBACK_KEY); const list = raw ? JSON.parse(raw) : []; list.unshift(entry); localStorage.setItem(PRIVATE_FEEDBACK_KEY, JSON.stringify(list.slice(0, 100))); } catch (_) {}
     }
     function sendFeedback() {
       const nome = (document.getElementById("sugestao-nome").value || "").trim() || "Não informado";
       const sugestao = (document.getElementById("sugestao-texto").value || "").trim();
       if (!sugestao && !selectedRating) { alert("Escolha uma nota ou escreva uma sugestão."); return; }
-      const entry = { date: new Date().toLocaleString("pt-BR"), name: nome, stars: selectedRating, suggestion: sugestao || "Sem sugestão escrita (apenas avaliação)" };
-      savePrivateFeedbackEntry(entry);
-      let msg = `*Avaliação & Sugestão — Império Lanches*\n\n`;
-      msg += `*Nota do atendimento:* ${"★".repeat(selectedRating)}${"☆".repeat(5 - selectedRating)} (${selectedRating}/5)\n`;
-      msg += `*Cliente:* ${nome}\n`;
+      const meta = getRatingMeta(selectedRating);
+      savePrivateFeedbackEntry({ date: new Date().toLocaleString("pt-BR"), name: nome, stars: selectedRating, suggestion: sugestao || "Sem sugestão escrita (apenas avaliação)" });
+      let msg = `*Avaliação & Sugestão — Império Lanches*\n\n*Nota do atendimento:* ${meta.emoji} ${"★".repeat(selectedRating)}${"☆".repeat(5 - selectedRating)} (${selectedRating}/5)\n*Cliente:* ${nome}\n`;
       if (sugestao) msg += `*Sugestão:* ${sugestao}\n`;
       document.getElementById("sugestao-texto").value = "";
-      showToast("Avaliação pronta para envio no WhatsApp!");
+      showToast(`${meta.emoji} Avaliação pronta para envio no WhatsApp!`);
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     }
     function openAdminModal() {
@@ -1163,8 +1293,7 @@
     function closeAdminModal() { document.getElementById("admin-backdrop").classList.remove("open"); }
     function closeAdminOutside(e) { if (e.target.id === "admin-backdrop") closeAdminModal(); }
     function unlockAdminList() {
-      const pin = document.getElementById("admin-pin-input").value.trim();
-      if (pin !== ADMIN_PIN) { alert("PIN incorreto."); return; }
+      if (document.getElementById("admin-pin-input").value.trim() !== ADMIN_PIN) { alert("PIN incorreto."); return; }
       document.getElementById("admin-auth-box").style.display = "none";
       document.getElementById("admin-entries-box").style.display = "block";
       renderAdminEntries();
@@ -1174,21 +1303,12 @@
       let list = [];
       try { const raw = localStorage.getItem(PRIVATE_FEEDBACK_KEY); list = raw ? JSON.parse(raw) : []; } catch (_) { list = []; }
       if (!list.length) { box.innerHTML = `<p style="color: var(--muted); font-size: 0.88rem; padding: 10px 0;">Nenhuma avaliação ou sugestão registrada neste navegador ainda.</p>`; return; }
-      box.innerHTML = list.map(item => `
-        <div class="admin-entry">
-          <div class="admin-entry-top">
-            <span>${"★".repeat(item.stars || 5)} (${item.stars || 5}/5) • ${escapeHtml(item.name || "Cliente")}</span>
-            <span style="color: var(--muted); font-weight: 500;">${escapeHtml(item.date || "")}</span>
-          </div>
-          <div class="admin-entry-msg">${escapeHtml(item.suggestion || "")}</div>
-        </div>
-      `).join("");
+      box.innerHTML = list.map(item => {
+        const meta = getRatingMeta(item.stars || 5);
+        return `<div class="admin-entry"><div class="admin-entry-top"><span>${meta.emoji} ${"★".repeat(item.stars || 5)} (${item.stars || 5}/5) • ${escapeHtml(item.name || "Cliente")}</span><span style="color: var(--muted); font-weight: 500;">${escapeHtml(item.date || "")}</span></div><div class="admin-entry-msg">${escapeHtml(item.suggestion || "")}</div></div>`;
+      }).join("");
     }
-    function clearAdminEntries() {
-      try { localStorage.removeItem(PRIVATE_FEEDBACK_KEY); } catch (_) {}
-      renderAdminEntries();
-      showToast("Histórico local limpo");
-    }
+    function clearAdminEntries() { try { localStorage.removeItem(PRIVATE_FEEDBACK_KEY); } catch (_) {} renderAdminEntries(); showToast("Histórico local limpo"); }
 
     function formatBRL(val) { return val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
     function showToast(text) {
@@ -1200,24 +1320,30 @@
     }
     function toggleWaPopover() { document.getElementById("wa-popover").classList.toggle("open"); }
     function tryLogoFallback(imgEl) {
-      const attempt = parseInt(imgEl.dataset.fallbackAttempt || "0", 10);
-      const nextAttempt = attempt + 1;
-      if (nextAttempt < logoCandidates.length) { imgEl.dataset.fallbackAttempt = String(nextAttempt); imgEl.src = logoCandidates[nextAttempt]; return; }
+      const next = parseInt(imgEl.dataset.fallbackAttempt || "0", 10) + 1;
+      if (next < logoCandidates.length) { imgEl.dataset.fallbackAttempt = String(next); imgEl.src = logoCandidates[next]; return; }
       imgEl.style.display = "none";
       const fallback = document.getElementById("logo-fallback");
       if (fallback) fallback.style.display = "flex";
     }
     function initCardSpotlight() {
+      const canTilt = window.matchMedia("(hover: hover) and (pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       document.querySelectorAll(".card").forEach(card => {
         if (card.dataset.spotlightBound) return;
         card.dataset.spotlightBound = "1";
         card.addEventListener("mousemove", e => {
           const rect = card.getBoundingClientRect();
-          const x = ((e.clientX - rect.left) / rect.width) * 100;
-          const y = ((e.clientY - rect.top) / rect.height) * 100;
-          card.style.setProperty("--mx", `${x}%`);
-          card.style.setProperty("--my", `${y}%`);
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+          card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+          if (canTilt) {
+            const rotY = (px - 0.5) * 8;
+            const rotX = (0.5 - py) * 7;
+            card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-6px)`;
+          }
         });
+        card.addEventListener("mouseleave", () => { card.style.removeProperty("--mx"); card.style.removeProperty("--my"); card.style.transform = ""; });
       });
     }
     function initBackgroundMotion() {
@@ -1229,59 +1355,49 @@
       }
       if (slides.length > 1) {
         let idx = 0;
-        setInterval(() => {
-          if (video && video.classList.contains("active")) return;
-          slides[idx].classList.remove("active");
-          idx = (idx + 1) % slides.length;
-          slides[idx].classList.add("active");
-        }, 5500);
+        setInterval(() => { if (video && video.classList.contains("active")) return; slides[idx].classList.remove("active"); idx = (idx + 1) % slides.length; slides[idx].classList.add("active"); }, 5500);
       }
     }
     function getCandidatePaths(basePath) {
-      const candidates = [basePath];
-      if (basePath.endsWith(".jpg")) {
-        candidates.push(basePath.slice(0, -4) + ".jpeg");
-        candidates.push(basePath.slice(0, -4) + ".png");
-        candidates.push(basePath.slice(0, -4) + ".JPG");
-      } else if (basePath.endsWith(".jpeg")) {
-        candidates.push(basePath.slice(0, -5) + ".jpg");
-        candidates.push(basePath.slice(0, -5) + ".png");
-      }
-      return candidates;
+      const c = [basePath];
+      if (basePath.endsWith(".jpg")) c.push(basePath.slice(0, -4) + ".jpeg", basePath.slice(0, -4) + ".png", basePath.slice(0, -4) + ".JPG");
+      else if (basePath.endsWith(".jpeg")) c.push(basePath.slice(0, -5) + ".jpg", basePath.slice(0, -5) + ".png");
+      return c;
     }
     function tryFallbackImage(imgEl, originalPath, altText) {
-      const attempt = parseInt(imgEl.dataset.fallbackAttempt || "0", 10);
-      const candidates = getCandidatePaths(originalPath);
-      const nextAttempt = attempt + 1;
-      if (nextAttempt < candidates.length) { imgEl.dataset.fallbackAttempt = String(nextAttempt); imgEl.src = candidates[nextAttempt]; return; }
+      const next = parseInt(imgEl.dataset.fallbackAttempt || "0", 10) + 1;
+      const c = getCandidatePaths(originalPath);
+      if (next < c.length) { imgEl.dataset.fallbackAttempt = String(next); imgEl.src = c[next]; return; }
       handleImageError(imgEl, originalPath, altText);
     }
     function handleImageError(imgEl, imgPath, altText) {
       const wrap = imgEl.parentElement;
       if (!wrap) return;
-      if (imgEl.classList.contains("pizzeria-thumb")) {
-        imgEl.src = "./img/Logo%20Imperio.jpeg";
-        imgEl.onerror = null;
-        return;
-      }
+      if (imgEl.classList.contains("pizzeria-thumb")) { imgEl.src = "./img/Logo%20Imperio.jpeg"; imgEl.onerror = null; return; }
       imgEl.remove();
       const box = document.createElement("div");
       box.className = "img-placeholder";
       box.innerHTML = `<strong>${escapeHtml(altText)}</strong><span>Arquivo não encontrado em:</span><code>${escapeHtml(imgPath)}</code>`;
       wrap.appendChild(box);
     }
+
     function renderMenu() {
       const container = document.getElementById("menu-container");
       const searchTerm = (document.getElementById("search-input").value || "").toLowerCase().trim();
-      const filtered = menuItems.filter(item => {
-        const matchCat = currentCategory === "todos" || item.category === currentCategory;
+      const source = activeQuickChip === "lanches" ? individualSandwiches : menuItems;
+      const filtered = source.filter(item => {
+        const matchCat = activeQuickChip === "lanches" || currentCategory === "todos" || item.category === currentCategory;
+        const matchChip = activeQuickChip === "todos" || activeQuickChip === "lanches"
+          || (activeQuickChip === "bacon" && (item.name + " " + item.desc).toLowerCase().includes("bacon"))
+          || (activeQuickChip === "ate90" && item.price <= 90);
         const matchSearch = !searchTerm || item.name.toLowerCase().includes(searchTerm) || item.desc.toLowerCase().includes(searchTerm);
-        return matchCat && matchSearch;
+        return matchCat && matchChip && matchSearch;
       });
       if (filtered.length === 0) { container.innerHTML = `<p style="color: var(--muted); padding: 24px 0;">Nenhum item encontrado nessa categoria ou busca.</p>`; return; }
+      const heading = activeQuickChip === "lanches" ? "Lanches avulsos" : "Combos em destaque";
       container.innerHTML = `
         <div class="section-head">
-          <h2 class="section-title">Combos em destaque</h2>
+          <h2 class="section-title">${heading}</h2>
           <span class="count-pill">${filtered.length} ${filtered.length === 1 ? "opção" : "opções"}</span>
         </div>
         <div class="grid">
@@ -1299,10 +1415,7 @@
                   <p class="card-desc">${escapeHtml(item.desc)}</p>
                 </div>
                 <div class="card-bottom">
-                  <div class="price-box">
-                    <span class="price-label">Valor</span>
-                    <span class="price">${formatBRL(item.price)}</span>
-                  </div>
+                  <div class="price-box"><span class="price-label">Valor</span><span class="price">${formatBRL(item.price)}</span></div>
                   <button type="button" class="btn-add" onclick="addToCart(${item.id})">+ Adicionar</button>
                 </div>
               </div>
@@ -1311,6 +1424,19 @@
         </div>
       `;
       initCardSpotlight();
+    }
+
+    function renderDetailUpsell(currentItem) {
+      const slot = document.getElementById("detail-upsell");
+      if (!slot) return;
+      const suggestion = individualSandwiches.find(s => s.id !== currentItem.id) || menuItems[0];
+      if (!suggestion) { slot.innerHTML = ""; return; }
+      slot.innerHTML = `
+        <div class="upsell-box">
+          <div><strong>Combina com o pedido: ${escapeHtml(suggestion.name)}</strong><small>${formatBRL(suggestion.price)} — adicionar junto</small></div>
+          <button type="button" class="btn-add" style="padding: 8px 12px; font-size: 0.78rem;" onclick="addToCart(${suggestion.id}); showToast('Extra adicionado!');">+ Extra</button>
+        </div>
+      `;
     }
     function openDetail(id) {
       const item = findOrderableItem(id);
@@ -1323,64 +1449,21 @@
       detailImg.alt = item.name;
       document.getElementById("detail-desc").textContent = item.desc;
       document.getElementById("detail-price").textContent = formatBRL(item.price);
-      const addBtn = document.getElementById("detail-add-btn");
-      addBtn.onclick = () => { addToCart(item.id); closeDetail(); };
+      renderDetailUpsell(item);
+      document.getElementById("detail-add-btn").onclick = () => { addToCart(item.id); closeDetail(); };
       document.getElementById("detail-backdrop").classList.add("open");
     }
     function closeDetail() { document.getElementById("detail-backdrop").classList.remove("open"); }
     function closeDetailOutside(e) { if (e.target.id === "detail-backdrop") closeDetail(); }
-    function filterCategory(cat, btn) {
-      currentCategory = cat;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderMenu();
-    }
-    function addToCart(id) {
-      cart[id] = (cart[id] || 0) + 1;
-      saveCart();
-      const item = findOrderableItem(id);
-      updateTotals();
-      if (item) showToast(`Adicionado: ${item.name}`);
-    }
-    function changeQty(id, delta) {
-      if (!cart[id]) return;
-      cart[id] += delta;
-      if (cart[id] <= 0) delete cart[id];
-      saveCart();
-      updateTotals();
-      renderCartItems();
-    }
+    function filterCategory(cat, btn) { currentCategory = cat; activeQuickChip = "todos"; renderQuickChips(); document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderMenu(); }
+    function addToCart(id) { cart[id] = (cart[id] || 0) + 1; saveCart(); const item = findOrderableItem(id); updateTotals(); if (item) showToast(`Adicionado: ${item.name}`); }
+    function changeQty(id, delta) { if (!cart[id]) return; cart[id] += delta; if (cart[id] <= 0) delete cart[id]; saveCart(); updateTotals(); renderCartItems(); }
     function normalizeText(text) { return (text || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
-    function isFixedFeeNeighborhood(normalizedBairro) {
-      return normalizedBairro.includes("uniao de vila nova") || normalizedBairro.includes("vila nova uniao") || normalizedBairro.includes("lapena");
-    }
-    function formatCepInput() {
-      const input = document.getElementById("cliente-cep");
-      let digits = input.value.replace(/\D/g, "").slice(0, 8);
-      if (digits.length > 5) digits = digits.slice(0, 5) + "-" + digits.slice(5);
-      input.value = digits;
-    }
-    function feeFromKm(km) {
-      if (km <= 3) return { fee: 5.00, label: `Fora do bairro (${km.toFixed(1)} km — 1 a 3 km)` };
-      if (km <= 6) return { fee: 8.00, label: `Fora do bairro (${km.toFixed(1)} km — 4 a 6 km)` };
-      return { fee: 10.00, label: `Fora do bairro (${km.toFixed(1)} km — 7 a 8 km)` };
-    }
-    async function geocodeAddress(query) {
-      const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q=${encodeURIComponent(query)}`;
-      const res = await fetch(url, { headers: { "Accept": "application/json" } });
-      if (!res.ok) return null;
-      const data = await res.json();
-      if (!data || !data.length) return null;
-      return { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) };
-    }
-    async function routeDistanceKm(origin, dest) {
-      const url = `https://router.project-osrm.org/route/v1/driving/${origin.lon},${origin.lat};${dest.lon},${dest.lat}?overview=false`;
-      const res = await fetch(url);
-      if (!res.ok) return null;
-      const data = await res.json();
-      if (!data || !data.routes || !data.routes.length) return null;
-      return data.routes[0].distance / 1000;
-    }
+    function isFixedFeeNeighborhood(normalizedBairro) { return normalizedBairro.includes("uniao de vila nova") || normalizedBairro.includes("vila nova uniao") || normalizedBairro.includes("lapena"); }
+    function formatCepInput() { const input = document.getElementById("cliente-cep"); let digits = input.value.replace(/\D/g, "").slice(0, 8); if (digits.length > 5) digits = digits.slice(0, 5) + "-" + digits.slice(5); input.value = digits; }
+    function feeFromKm(km) { if (km <= 3) return { fee: 5.00, label: `Fora do bairro (${km.toFixed(1)} km — 1 a 3 km)` }; if (km <= 6) return { fee: 8.00, label: `Fora do bairro (${km.toFixed(1)} km — 4 a 6 km)` }; return { fee: 10.00, label: `Fora do bairro (${km.toFixed(1)} km — 7 a 8 km)` }; }
+    async function geocodeAddress(query) { const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q=${encodeURIComponent(query)}`, { headers: { "Accept": "application/json" } }); if (!res.ok) return null; const data = await res.json(); return data && data.length ? { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) } : null; }
+    async function routeDistanceKm(origin, dest) { const res = await fetch(`https://router.project-osrm.org/route/v1/driving/${origin.lon},${origin.lat};${dest.lon},${dest.lat}?overview=false`); if (!res.ok) return null; const data = await res.json(); return data && data.routes && data.routes.length ? data.routes[0].distance / 1000 : null; }
     async function calculateByCep() {
       const tipo = document.getElementById("tipo-entrega").value;
       if (tipo !== "Entrega") { updateTotals(); return; }
@@ -1388,55 +1471,23 @@
       if (cepDigits.length !== 8) { updateTotals(); return; }
       document.getElementById("fee-status-text").textContent = "Consultando CEP e calculando taxa...";
       try {
-        const res = await fetch(`https://viacep.com.br/ws/${cepDigits}/json/`);
-        const data = await res.json();
+        const data = await (await fetch(`https://viacep.com.br/ws/${cepDigits}/json/`)).json();
         if (data.erro) { deliveryState = { fee: 10.00, label: "CEP não encontrado", detail: "CEP não localizado — verifique o CEP digitado", distanceKm: null }; updateTotals(); return; }
-        const bairroNorm = normalizeText(data.bairro);
         const enderecoInput = document.getElementById("cliente-endereco");
-        if (!enderecoInput.value.trim()) {
-          const rua = data.logradouro ? `${data.logradouro}, ` : "";
-          enderecoInput.value = `${rua}${data.bairro} - ${data.localidade}/${data.uf}`;
-        }
-        if (isFixedFeeNeighborhood(bairroNorm)) {
-          deliveryState = { fee: 5.00, label: `Bairro ${data.bairro || ""}`, detail: `Bairro ${data.bairro || ""} — taxa fixa de R$ 5,00`, distanceKm: BASE_RADIUS_KM };
-          updateTotals();
-          return;
-        }
-        const [originCoord, destCoord] = await Promise.all([
-          geocodeAddress("Uniao de Vila Nova, Sao Paulo, SP, Brazil"),
-          geocodeAddress(`${data.logradouro || ""}, ${data.bairro || ""}, ${data.localidade}, ${data.uf}, Brazil`)
-        ]);
-        if (originCoord && destCoord) {
-          const km = await routeDistanceKm(originCoord, destCoord);
-          if (typeof km === "number" && !Number.isNaN(km)) {
-            const tier = feeFromKm(km);
-            deliveryState = { fee: tier.fee, label: tier.label, detail: `${data.bairro || "Fora do bairro"} (${km.toFixed(1)} km) — ${formatBRL(tier.fee)}`, distanceKm: km };
-            updateTotals();
-            return;
-          }
-        }
+        if (!enderecoInput.value.trim()) enderecoInput.value = `${data.logradouro ? data.logradouro + ", " : ""}${data.bairro} - ${data.localidade}/${data.uf}`;
+        if (isFixedFeeNeighborhood(normalizeText(data.bairro))) { deliveryState = { fee: 5.00, label: `Bairro ${data.bairro || ""}`, detail: `Bairro ${data.bairro || ""} — taxa fixa de R$ 5,00`, distanceKm: BASE_RADIUS_KM }; updateTotals(); return; }
+        const [originCoord, destCoord] = await Promise.all([geocodeAddress("Uniao de Vila Nova, Sao Paulo, SP, Brazil"), geocodeAddress(`${data.logradouro || ""}, ${data.bairro || ""}, ${data.localidade}, ${data.uf}, Brazil`)]);
+        if (originCoord && destCoord) { const km = await routeDistanceKm(originCoord, destCoord); if (typeof km === "number" && !Number.isNaN(km)) { const tier = feeFromKm(km); deliveryState = { fee: tier.fee, label: tier.label, detail: `${data.bairro || "Fora do bairro"} (${km.toFixed(1)} km) — ${formatBRL(tier.fee)}`, distanceKm: km }; updateTotals(); return; } }
         deliveryState = { fee: 10.00, label: `Fora do bairro (${data.bairro || "CEP " + cepDigits})`, detail: "Fora da área de R$ 5,00 — distância estimada na faixa máxima (R$ 10,00)", distanceKm: null };
-      } catch (_) {
-        deliveryState = { fee: 10.00, label: "Consulta indisponível no momento", detail: "Não foi possível calcular automaticamente agora — tente novamente pelo CEP", distanceKm: null };
-      }
+      } catch (_) { deliveryState = { fee: 10.00, label: "Consulta indisponível no momento", detail: "Não foi possível calcular automaticamente agora — tente novamente pelo CEP", distanceKm: null }; }
       updateTotals();
     }
-    function getDeliveryInfo() {
-      const tipo = document.getElementById("tipo-entrega").value;
-      if (tipo === "Retirada") return { fee: 0, label: "Retirada no local", detail: "Retirada no local — sem taxa de entrega" };
-      return deliveryState;
-    }
+    function getDeliveryInfo() { return document.getElementById("tipo-entrega").value === "Retirada" ? { fee: 0, label: "Retirada no local", detail: "Retirada no local — sem taxa de entrega" } : deliveryState; }
     function updateTotals() {
-      let totalQty = 0;
-      let subtotal = 0;
-      for (const id in cart) {
-        const item = findOrderableItem(id);
-        if (item) { totalQty += cart[id]; subtotal += item.price * cart[id]; }
-      }
-      const delivery = getDeliveryInfo();
-      const grandTotal = subtotal + delivery.fee;
-      const bar = document.getElementById("cart-bar");
-      if (totalQty === 0) { bar.classList.add("hidden"); }
+      let totalQty = 0, subtotal = 0;
+      for (const id in cart) { const item = findOrderableItem(id); if (item) { totalQty += cart[id]; subtotal += item.price * cart[id]; } }
+      const delivery = getDeliveryInfo(), grandTotal = subtotal + delivery.fee, bar = document.getElementById("cart-bar");
+      if (totalQty === 0) bar.classList.add("hidden");
       else { bar.classList.remove("hidden"); document.getElementById("cart-badge").textContent = `${totalQty} ${totalQty === 1 ? "item" : "itens"}`; document.getElementById("cart-total-bar").textContent = formatBRL(grandTotal); }
       document.getElementById("subtotal-combos").textContent = formatBRL(subtotal);
       document.getElementById("taxa-entrega-valor").textContent = formatBRL(delivery.fee);
@@ -1444,82 +1495,35 @@
       document.getElementById("modal-total").textContent = formatBRL(grandTotal);
     }
     function renderCartItems() {
-      const container = document.getElementById("cart-items");
-      const ids = Object.keys(cart);
-      if (ids.length === 0) { container.innerHTML = `<p style="color: var(--muted); padding: 12px 0;">Seu carrinho está vazio.</p>`; return; }
-      container.innerHTML = ids.map(id => {
-        const item = findOrderableItem(id);
-        if (!item) return "";
-        return `
-          <div class="cart-item">
-            <div>
-              <strong>${escapeHtml(item.name)}</strong><br/>
-              <small style="color: var(--orange-bright); font-weight: 700;">${formatBRL(item.price * cart[id])}</small>
-            </div>
-            <div class="qty-controls">
-              <button type="button" class="qty-btn" onclick="changeQty(${id}, -1)">-</button>
-              <span style="font-weight: 800; min-width: 18px; text-align: center;">${cart[id]}</span>
-              <button type="button" class="qty-btn" onclick="changeQty(${id}, 1)">+</button>
-            </div>
-          </div>
-        `;
-      }).join("");
+      const container = document.getElementById("cart-items"), ids = Object.keys(cart);
+      if (!ids.length) { container.innerHTML = `<p style="color: var(--muted); padding: 12px 0;">Seu carrinho está vazio.</p>`; return; }
+      container.innerHTML = ids.map(id => { const item = findOrderableItem(id); if (!item) return ""; return `<div class="cart-item"><div><strong>${escapeHtml(item.name)}</strong><br/><small style="color: var(--orange-bright); font-weight: 700;">${formatBRL(item.price * cart[id])}</small></div><div class="qty-controls"><button type="button" class="qty-btn" onclick="changeQty(${id}, -1)">-</button><span style="font-weight: 800; min-width: 18px; text-align: center;">${cart[id]}</span><button type="button" class="qty-btn" onclick="changeQty(${id}, 1)">+</button></div></div>`; }).join("");
     }
     function openCart() { document.getElementById("wa-popover").classList.remove("open"); renderCartItems(); updateTotals(); document.getElementById("modal-backdrop").classList.add("open"); }
     function closeCart() { document.getElementById("modal-backdrop").classList.remove("open"); }
     function closeCartOutside(e) { if (e.target.id === "modal-backdrop") closeCart(); }
-    function toggleEndereco() {
-      const tipo = document.getElementById("tipo-entrega").value;
-      document.getElementById("grupo-entrega").style.display = tipo === "Entrega" ? "block" : "none";
-      updateTotals();
-    }
+    function toggleEndereco() { document.getElementById("grupo-entrega").style.display = document.getElementById("tipo-entrega").value === "Entrega" ? "block" : "none"; updateTotals(); }
     function sendWhatsApp() {
       const ids = Object.keys(cart);
-      if (ids.length === 0) { alert("Adicione pelo menos um item ao carrinho."); return; }
-      const nome = document.getElementById("cliente-nome").value.trim();
-      const tipo = document.getElementById("tipo-entrega").value;
-      const cep = document.getElementById("cliente-cep").value.trim();
-      const endereco = document.getElementById("cliente-endereco").value.trim();
-      const pagamento = document.getElementById("forma-pagamento").value;
-      const obs = document.getElementById("observacoes").value.trim();
+      if (!ids.length) { alert("Adicione pelo menos um item ao carrinho."); return; }
+      const nome = document.getElementById("cliente-nome").value.trim(), tipo = document.getElementById("tipo-entrega").value, cep = document.getElementById("cliente-cep").value.trim(), endereco = document.getElementById("cliente-endereco").value.trim(), pagamento = document.getElementById("forma-pagamento").value, obs = document.getElementById("observacoes").value.trim();
       if (!nome) { alert("Preencha o seu nome para enviar o pedido."); return; }
       if (tipo === "Entrega" && !endereco) { alert("Informe o endereço de entrega."); return; }
-      let subtotal = 0;
-      let linhasItens = "";
-      ids.forEach(id => {
-        const item = findOrderableItem(id);
-        if (!item) return;
-        const itemSubtotal = item.price * cart[id];
-        subtotal += itemSubtotal;
-        linhasItens += `• ${cart[id]}x ${item.name} — ${formatBRL(itemSubtotal)}\n`;
-      });
-      const delivery = getDeliveryInfo();
-      const total = subtotal + delivery.fee;
-      let msg = `*Novo Pedido — Império Lanches*\n\n`;
-      msg += `*Cliente:* ${nome}\n`;
-      msg += `*Modalidade:* ${tipo}\n`;
-      if (tipo === "Entrega") {
-        if (cep) msg += `*CEP:* ${cep}\n`;
-        msg += `*Endereço:* ${endereco}\n`;
-        msg += `*Regra de entrega:* ${delivery.label}\n`;
-      }
-      msg += `\n*Itens:*\n${linhasItens}`;
-      msg += `\n*Subtotal:* ${formatBRL(subtotal)}\n`;
-      msg += `*Taxa de entrega:* ${formatBRL(delivery.fee)}\n`;
-      msg += `*Total:* ${formatBRL(total)}\n`;
-      msg += `*Pagamento:* ${pagamento}\n`;
+      saveLastOrderSnapshot();
+      let subtotal = 0, linhasItens = "";
+      ids.forEach(id => { const item = findOrderableItem(id); if (!item) return; const s = item.price * cart[id]; subtotal += s; linhasItens += `• ${cart[id]}x ${item.name} — ${formatBRL(s)}\n`; });
+      const delivery = getDeliveryInfo(), total = subtotal + delivery.fee;
+      let msg = `*Novo Pedido — Império Lanches*\n\n*Cliente:* ${nome}\n*Modalidade:* ${tipo}\n`;
+      if (tipo === "Entrega") { if (cep) msg += `*CEP:* ${cep}\n`; msg += `*Endereço:* ${endereco}\n*Regra de entrega:* ${delivery.label}\n`; }
+      msg += `\n*Itens:*\n${linhasItens}\n*Subtotal:* ${formatBRL(subtotal)}\n*Taxa de entrega:* ${formatBRL(delivery.fee)}\n*Total:* ${formatBRL(total)}\n*Pagamento:* ${pagamento}\n`;
       if (obs) msg += `*Observações:* ${obs}\n`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     }
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") {
-        closeCart();
-        closeDetail();
-        closeAdminModal();
-        document.getElementById("wa-popover").classList.remove("open");
-      }
-    });
+    document.addEventListener("visibilitychange", () => { const video = document.getElementById("bg-video"); if (!video) return; if (document.hidden) video.pause(); else video.play().catch(() => {}); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { closeCart(); closeDetail(); closeAdminModal(); document.getElementById("wa-popover").classList.remove("open"); } });
     initBackgroundMotion();
+    initInteractiveRating();
+    renderQuickChips();
     renderMenu();
     renderPizzeriaMenu();
     updateTotals();
