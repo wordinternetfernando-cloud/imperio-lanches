@@ -1377,11 +1377,11 @@
     ].map(item => ({ ...item, name: item.name.toUpperCase() }));
 
     const drinkItems = [
-      { id: 201, group: "lata", sizeLabel: "Lata 350ml", name: "GUARANÁ LATA", desc: "Refrigerante Guaraná lata gelado", price: 7.00, img: "./img/Logo%20Imperio.jpeg" },
-      { id: 202, group: "lata", sizeLabel: "Lata 350ml", name: "COCA-COLA LATA", desc: "Refrigerante Coca-Cola lata gelado", price: 7.00, img: "./img/Logo%20Imperio.jpeg" },
-      { id: 203, group: "2l", sizeLabel: "Garrafa 2 Litros", name: "GUARANÁ 2 LITROS", desc: "Refrigerante Guaraná 2 litros gelado", price: 14.00, img: "./img/Logo%20Imperio.jpeg" },
-      { id: 204, group: "2l", sizeLabel: "Garrafa 2 Litros", name: "COCA-COLA 2 LITROS", desc: "Refrigerante Coca-Cola 2 litros gelado", price: 15.00, img: "./img/Logo%20Imperio.jpeg" },
-      { id: 205, group: "2l", sizeLabel: "Garrafa 2 Litros", name: "GUARANÁ TISS 2 LITROS", desc: "Refrigerante Guaraná Tiss 2 litros gelado", price: 8.00, img: "./img/Logo%20Imperio.jpeg" }
+      { id: 201, group: "lata", sizeLabel: "Lata 350ml", name: "GUARANÁ LATA", desc: "Refrigerante Guaraná lata gelado", price: 7.00, img: "./img/lata%20Guarana%20antartica.jpg" },
+      { id: 202, group: "lata", sizeLabel: "Lata 350ml", name: "COCA-COLA LATA", desc: "Refrigerante Coca-Cola lata gelado", price: 7.00, img: "./img/Coca%20Cola%20lata.avif" },
+      { id: 203, group: "2l", sizeLabel: "Garrafa 2 Litros", name: "GUARANÁ 2 LITROS", desc: "Refrigerante Guaraná 2 litros gelado", price: 14.00, img: "./img/Guarana%20antartica%202l.webp" },
+      { id: 204, group: "2l", sizeLabel: "Garrafa 2 Litros", name: "COCA-COLA 2 LITROS", desc: "Refrigerante Coca-Cola 2 litros gelado", price: 15.00, img: "./img/Coca%20cola%202L.jpg" },
+      { id: 205, group: "2l", sizeLabel: "Garrafa 2 Litros", name: "GUARANÁ TISS 2 LITROS", desc: "Refrigerante Guaraná Tiss 2 litros gelado", price: 8.00, img: "./img/Tiss%202L.png" }
     ].map(item => ({ ...item, name: item.name.toUpperCase() }));
 
     const pizzeriaMenuItems = [...individualSandwiches, ...menuItems];
@@ -1566,9 +1566,12 @@
           </div>
           ${list.map(d => `
             <div class="drink-item-row">
-              <div>
-                <div class="drink-name">${escapeHtml(d.name)}</div>
-                <div class="drink-sub">${escapeHtml(d.desc)}</div>
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                <img src="${d.img}" alt="${escapeHtml(d.name)}" onclick="openDetail(${d.id})" onerror="this.src='./img/Logo%20Imperio.jpeg';" style="width:46px;height:46px;border-radius:10px;object-fit:cover;flex-shrink:0;cursor:pointer;border:1px solid rgba(255,115,0,0.35);" />
+                <div>
+                  <div class="drink-name">${escapeHtml(d.name)}</div>
+                  <div class="drink-sub">${escapeHtml(d.desc)}</div>
+                </div>
               </div>
               <div class="drink-actions">
                 <span class="pizzeria-price">${formatBRL(d.price)}</span>
