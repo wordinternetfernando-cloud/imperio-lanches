@@ -43,6 +43,17 @@
       overflow-x: hidden;
       -webkit-tap-highlight-color: rgba(255, 90, 0, 0.25);
     }
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 130;
+      background: linear-gradient(90deg, var(--orange-hot), var(--orange-bright), #ffe082);
+      box-shadow: 0 0 14px var(--orange-core);
+      transition: width 0.08s linear;
+    }
     .bg-stage { position: fixed; inset: 0; z-index: -3; overflow: hidden; background: #050506; }
     .bg-slide {
       position: absolute;
@@ -139,6 +150,15 @@
       color: var(--orange-bright);
       box-shadow: 0 0 18px var(--orange-glow);
       transform: translateY(-1px);
+    }
+    .hud-btn.surprise {
+      background: rgba(255, 140, 26, 0.14);
+      border-color: rgba(255, 140, 26, 0.55);
+      color: #ffd08a;
+    }
+    .hud-btn.surprise:hover {
+      background: linear-gradient(135deg, var(--orange-bright), var(--orange-core));
+      color: #090706;
     }
     .hud-btn.wa {
       background: rgba(34, 197, 94, 0.14);
@@ -345,7 +365,8 @@
       background: rgba(255, 90, 0, 0.1);
       box-shadow: 0 0 14px rgba(255, 90, 0, 0.22);
     }
-    .search-box { position: relative; flex: 1; min-width: 220px; max-width: 340px; }
+    .toolbar-right { display: flex; align-items: center; gap: 8px; flex: 1; justify-content: flex-end; min-width: 220px; }
+    .search-box { position: relative; flex: 1; min-width: 180px; max-width: 300px; }
     .search-box input {
       width: 100%;
       padding: 10px 14px;
@@ -361,6 +382,19 @@
       border-color: var(--orange-bright);
       box-shadow: 0 0 0 3px rgba(255, 90, 0, 0.22), 0 0 16px rgba(255, 90, 0, 0.25);
     }
+    .view-toggle-btn {
+      background: #14110f;
+      color: var(--orange-bright);
+      border: 1px solid var(--border-orange);
+      padding: 10px 13px;
+      border-radius: 11px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .view-toggle-btn.compact { background: rgba(255, 90, 0, 0.2); box-shadow: 0 0 14px rgba(255, 90, 0, 0.35); }
 
     .quick-filters {
       display: flex;
@@ -408,6 +442,7 @@
     }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 315px), 1fr)); gap: 22px; }
+    .grid.compact-grid { grid-template-columns: 1fr; gap: 12px; }
     .card {
       --mx: 50%;
       --my: 50%;
@@ -423,6 +458,7 @@
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.78);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
+    .grid.compact-grid .card { flex-direction: row; align-items: center; border-radius: 16px; padding: 10px 14px; gap: 14px; }
     .card::before {
       content: "";
       position: absolute;
@@ -457,11 +493,14 @@
         0 0 32px rgba(255, 90, 0, 0.28),
         0 0 0 1px rgba(255, 140, 26, 0.22) inset;
     }
+    .grid.compact-grid .card:hover { transform: translateY(-2px); }
     @media (hover: none), (prefers-reduced-motion: reduce) {
       .card { transform: none !important; }
       .card::after { display: none; }
     }
     .img-wrap { position: relative; height: clamp(195px, 24vw, 240px); background: #0d0b0a; overflow: hidden; cursor: pointer; }
+    .grid.compact-grid .img-wrap { width: 84px; height: 84px; flex-shrink: 0; border-radius: 12px; }
+    .grid.compact-grid .btn-zoom, .grid.compact-grid .badge { display: none; }
     .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
     .card:hover .img-wrap img { transform: scale(1.06); }
     .img-gradient { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.06) 45%, rgba(14, 12, 11, 0.96) 100%); pointer-events: none; }
@@ -478,6 +517,21 @@
       color: #090706;
       box-shadow: 0 4px 16px rgba(255, 90, 0, 0.55);
     }
+    .card-qty-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: rgba(9, 7, 6, 0.92);
+      color: #ffb347;
+      border: 1px solid var(--orange-bright);
+      box-shadow: 0 0 14px rgba(255, 90, 0, 0.55);
+    }
+    .grid.compact-grid .card-qty-pill { position: static; margin-left: 8px; }
     .btn-zoom {
       position: absolute;
       bottom: 12px;
@@ -498,10 +552,13 @@
     .img-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; text-align: center; color: var(--muted); font-size: 0.84rem; gap: 6px; }
     .img-placeholder code { color: var(--orange-bright); background: rgba(0, 0, 0, 0.65); padding: 3px 8px; border-radius: 6px; }
     .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 16px; position: relative; z-index: 2; }
+    .grid.compact-grid .card-body { padding: 0; flex-direction: row; align-items: center; gap: 12px; }
     .card-title { font-size: 1.14rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; color: var(--text); margin-bottom: 6px; cursor: pointer; transition: color 0.2s ease, text-shadow 0.2s ease; }
     .card-title:hover { color: var(--orange-bright); text-shadow: 0 0 14px rgba(255, 90, 0, 0.45); }
     .card-desc { font-size: 0.9rem; color: var(--muted); }
+    .grid.compact-grid .card-desc { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.82rem; }
     .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .grid.compact-grid .card-bottom { border-top: none; padding-top: 0; flex-shrink: 0; }
     .price-box { display: flex; flex-direction: column; }
     .price-label { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
     .price, .cart-badge, .pizzeria-price { font-variant-numeric: tabular-nums; }
@@ -559,6 +616,42 @@
     .pizzeria-ingredients { font-size: 0.9rem; color: var(--muted); }
     .pizzeria-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
     .pizzeria-price { font-size: 1.16rem; font-weight: 800; color: var(--text); white-space: nowrap; }
+
+    .drinks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+      gap: 18px;
+    }
+    .drink-group-card {
+      background: rgba(12, 10, 9, 0.92);
+      border: 1px solid rgba(255, 115, 0, 0.28);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .drink-group-title {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.05em;
+      color: var(--orange-bright);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drink-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 6px;
+      border-bottom: 1px dashed rgba(255, 115, 0, 0.2);
+    }
+    .drink-item-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .drink-name { font-size: 0.96rem; font-weight: 800; color: var(--text); }
+    .drink-sub { font-size: 0.8rem; color: var(--muted); }
+    .drink-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 
     .feedback-section { margin-top: 44px; }
     .feedback-card {
@@ -740,10 +833,13 @@
       -webkit-overflow-scrolling: touch;
       box-shadow: 0 26px 64px rgba(0, 0, 0, 0.92), 0 0 34px rgba(255, 90, 0, 0.22);
     }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
     .modal-header h2 { font-size: clamp(1.05rem, 2vw, 1.25rem); font-weight: 800; color: var(--orange-bright); }
     .close-btn { background: #1e1916; border: 1px solid rgba(255, 255, 255, 0.1); color: var(--text); width: 38px; height: 38px; border-radius: 10px; font-size: 1.3rem; cursor: pointer; flex-shrink: 0; transition: all 0.2s ease; }
     .close-btn:hover { border-color: var(--orange-bright); color: var(--orange-bright); box-shadow: 0 0 14px var(--orange-glow); }
+    .stepper-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .step-pill { padding: 8px 10px; border-radius: 10px; text-align: center; font-size: 0.75rem; font-weight: 800; background: var(--matte-input); border: 1px solid rgba(255, 255, 255, 0.08); color: var(--muted); }
+    .step-pill.done { border-color: rgba(255, 140, 26, 0.65); color: var(--orange-bright); background: rgba(255, 90, 0, 0.14); box-shadow: 0 0 12px rgba(255, 90, 0, 0.2); }
     .detail-img { width: 100%; max-height: 280px; object-fit: cover; border-radius: 16px; margin-bottom: 14px; border: 1px solid rgba(255, 115, 0, 0.3); }
     .upsell-box {
       margin: 14px 0 18px;
@@ -800,6 +896,76 @@
     .total-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 1.25rem; font-weight: 800; margin: 20px 0 16px; color: var(--orange-bright); text-shadow: 0 0 14px rgba(255, 90, 0, 0.3); }
     .btn-whatsapp { width: 100%; background: linear-gradient(135deg, #4ade80, var(--whatsapp-hover)); color: #052e16; border: none; padding: 15px; border-radius: 13px; font-size: 0.94rem; font-weight: 800; cursor: pointer; box-shadow: 0 10px 26px rgba(34, 197, 94, 0.32); transition: filter 0.18s ease, transform 0.18s ease; }
     .btn-whatsapp:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+    .great-choice-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(5, 5, 6, 0.84);
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+    }
+    .great-choice-overlay.show { display: flex; }
+    .great-choice-particles { position: absolute; inset: 0; pointer-events: none; }
+    .spark-particle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #fff7d6, var(--orange-bright) 60%, transparent 100%);
+      box-shadow: 0 0 16px var(--orange-bright), 0 0 32px var(--orange-hot);
+      animation: sparkBurst 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes sparkBurst {
+      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0); opacity: 0; }
+    }
+    .great-choice-box {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 32px 38px;
+      border-radius: 30px;
+      background: radial-gradient(circle at 50% 25%, rgba(255, 140, 26, 0.34), rgba(15, 12, 10, 0.97) 72%);
+      border: 1.5px solid var(--orange-bright);
+      box-shadow: 0 0 60px rgba(255, 90, 0, 0.82), 0 0 125px rgba(255, 140, 26, 0.44);
+      animation: greatChoicePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .great-choice-emoji {
+      font-size: clamp(5.5rem, 20vw, 8.8rem);
+      line-height: 1;
+      filter: drop-shadow(0 0 28px rgba(255, 140, 26, 0.98)) drop-shadow(0 0 64px rgba(255, 61, 0, 0.78));
+    }
+    .great-choice-title {
+      margin-top: 12px;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      letter-spacing: 0.06em;
+      color: #ffb347;
+      text-shadow: 0 0 26px rgba(255, 90, 0, 0.95);
+    }
+    .great-choice-sound-btn {
+      margin-top: 14px;
+      background: rgba(255, 140, 26, 0.16);
+      border: 1px solid rgba(255, 179, 71, 0.6);
+      color: #ffd99b;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    @keyframes greatChoicePop {
+      0% { transform: scale(0.55); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
     footer { text-align: center; color: var(--muted); font-size: 0.86rem; padding: 28px 18px; border-top: 1px solid rgba(255, 90, 0, 0.22); background: #080707; }
     footer strong { color: var(--orange-bright); }
     @media (max-width: 640px) {
@@ -807,11 +973,14 @@
       .top-hud-inner { padding: 8px 12px; gap: 8px; }
       .hud-tag { display: none; }
       .hud-actions { gap: 5px; }
-      .hud-btn { padding: 6px 9px; font-size: 0.74rem; border-radius: 8px; }
+      .hud-btn { padding: 6px 8px; font-size: 0.72rem; border-radius: 8px; }
       .hero-actions { flex-direction: column; gap: 10px; }
       .btn-primary-hero, .btn-wa-hero { width: 100%; padding: 12px 16px; font-size: 0.86rem; }
       .toolbar { padding: 12px; gap: 10px; margin-bottom: 18px; border-radius: 16px; }
+      .toolbar-right { width: 100%; justify-content: stretch; }
       .search-box { max-width: 100%; width: 100%; min-width: 0; }
+      .grid.compact-grid .card-body { flex-direction: column; align-items: flex-start; }
+      .grid.compact-grid .card-bottom { width: 100%; }
       .pizzeria-row { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 4px; }
       .pizzeria-right { width: 100%; justify-content: space-between; }
       .star-btn { width: 42px; height: 42px; font-size: 1.3rem; }
@@ -835,6 +1004,7 @@
   </style>
 </head>
 <body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
   <div class="bg-stage" aria-hidden="true">
     <video id="bg-video" class="bg-video active" autoplay loop muted playsinline>
       <source src="./img/Hamb%C3%BArguer%20em%20Chamas_%20Anima%C3%A7%C3%A3o%20Cinematogr.mp4" type="video/mp4" />
@@ -853,8 +1023,10 @@
         <span class="hud-tag">Delivery Pro</span>
       </div>
       <div class="hud-actions">
-        <a href="#cardapio" class="hud-btn">Cardápio</a>
-        <a href="#mini-cardapio" class="hud-btn">Mini cardápio</a>
+        <a href="#cardapio" class="hud-btn">Combos</a>
+        <a href="#mini-cardapio" class="hud-btn">Lanches & Dogs</a>
+        <a href="#refrigerantes" class="hud-btn">Refris</a>
+        <button type="button" class="hud-btn surprise" onclick="surpriseOrder()">⚡ Surpresa</button>
         <button type="button" class="hud-btn" onclick="openCart()">Carrinho</button>
         <a href="https://wa.me/5511946295309" target="_blank" rel="noopener noreferrer" class="hud-btn wa">WhatsApp</a>
       </div>
@@ -877,10 +1049,11 @@
       </div>
       <div class="status-badge"><span class="status-dot"></span> Pedidos abertos</div>
       <h1>Império <span>Lanches</span></h1>
-      <p class="hero-sub">Combos caprichados com hambúrgueres suculentos, batata completa e porções crocantes. Monte seu pedido e envie direto no WhatsApp.</p>
+      <p class="hero-sub">Combos caprichados com hambúrgueres suculentos, hot dogs completos, batata com cheddar e bacon e refrigerantes gelados. Monte seu pedido e envie direto no WhatsApp.</p>
       <div class="hero-actions">
         <a href="#cardapio" class="btn-primary-hero">Ver combos</a>
-        <a href="#mini-cardapio" class="btn-primary-hero">Ver mini cardápio</a>
+        <a href="#mini-cardapio" class="btn-primary-hero">Lanches & Dogs</a>
+        <a href="#refrigerantes" class="btn-primary-hero">Refrigerantes</a>
         <a href="https://wa.me/5511946295309" target="_blank" rel="noopener noreferrer" class="btn-wa-hero">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.76 14.02c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.19-1.58-1.19-3.01 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.57.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/>
@@ -898,22 +1071,37 @@
         <button type="button" class="tab-btn" onclick="filterCategory('trio', this)">Combos trio</button>
         <button type="button" class="tab-btn" onclick="filterCategory('casal', this)">Combos casal</button>
         <button type="button" class="tab-btn" onclick="filterCategory('familia', this)">Combos família</button>
+        <button type="button" class="tab-btn" onclick="filterCategory('dog', this)">Hot Dogs</button>
       </div>
-      <div class="search-box">
-        <input type="text" id="search-input" placeholder="Buscar por lanche, bacon, onions..." oninput="renderMenu()" />
+      <div class="toolbar-right">
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Buscar por lanche, dog, bacon, onions..." oninput="renderMenu()" />
+        </div>
+        <button type="button" id="view-toggle-btn" class="view-toggle-btn" onclick="toggleCompactView()">☰ Lista rápida</button>
       </div>
     </div>
     <div id="quick-filters" class="quick-filters" aria-label="Filtros rápidos"></div>
     <div id="menu-container"></div>
 
-    <section id="mini-cardapio" class="pizzeria-menu-section" aria-label="Mini cardápio completo de lanches e combos">
+    <section id="mini-cardapio" class="pizzeria-menu-section" aria-label="Mini cardápio completo de lanches, dogs e combos">
       <div class="section-head">
         <h2 class="section-title">Mini cardápio completo</h2>
         <span class="count-pill" id="pizzeria-count">Todos os itens</span>
       </div>
       <div class="pizzeria-sheet">
-        <p class="pizzeria-intro">Lista completa com todos os lanches e combos do site: veja a foto, o que vai no preparo e o preço de cada opção.</p>
+        <p class="pizzeria-intro">Lista completa com todos os hambúrgueres avulsos, hot dogs, combos dog e combos de lanche do Império: veja a foto, o que vai no preparo e o preço de cada opção.</p>
         <div id="pizzeria-menu-list" class="pizzeria-list"></div>
+      </div>
+    </section>
+
+    <section id="refrigerantes" class="pizzeria-menu-section" aria-label="Mini cardápio de refrigerantes">
+      <div class="section-head">
+        <h2 class="section-title">Mini cardápio de refrigerantes</h2>
+        <span class="count-pill" id="drinks-count">5 opções</span>
+      </div>
+      <div class="pizzeria-sheet">
+        <p class="pizzeria-intro">Escolha sua bebida gelada em lata ou 2 litros e adicione direto ao carrinho junto com seu lanche ou combo.</p>
+        <div id="drinks-menu-container" class="drinks-grid"></div>
       </div>
     </section>
 
@@ -987,7 +1175,7 @@
       <div id="admin-auth-box">
         <div class="form-group" style="margin-top: 0;">
           <label for="admin-pin-input">Digite seu PIN de acesso</label>
-          <input type="password" id="admin-pin-input" placeholder="PIN (padrão: ****)" />
+          <input type="password" id="admin-pin-input" placeholder="PIN (padrão: 1999)" />
         </div>
         <button type="button" class="btn-add" style="width: 100%; margin-top: 12px; padding: 12px;" onclick="unlockAdminList()">Desbloquear visualização</button>
       </div>
@@ -1021,15 +1209,20 @@
         <h2>Seu pedido</h2>
         <button type="button" class="close-btn" onclick="closeCart()" aria-label="Fechar">&times;</button>
       </div>
+      <div id="cart-stepper" class="stepper-bar" aria-label="Progresso do pedido">
+        <div class="step-pill" id="step-1">1. Itens</div>
+        <div class="step-pill" id="step-2">2. Entrega</div>
+        <div class="step-pill" id="step-3">3. WhatsApp</div>
+      </div>
       <div id="cart-items"></div>
       <button type="button" class="btn-repeat-order" onclick="repeatLastOrder()">Repetir último pedido</button>
       <div class="form-group">
         <label for="cliente-nome">Seu nome *</label>
-        <input type="text" id="cliente-nome" placeholder="Como podemos te chamar?" />
+        <input type="text" id="cliente-nome" placeholder="Como podemos te chamar?" oninput="updateCartStepper()" />
       </div>
       <div class="form-group">
         <label for="tipo-entrega">Modalidade *</label>
-        <select id="tipo-entrega" onchange="toggleEndereco()">
+        <select id="tipo-entrega" onchange="toggleEndereco(); updateCartStepper();">
           <option value="Entrega">Entrega (Delivery)</option>
           <option value="Retirada">Retirar no local</option>
         </select>
@@ -1044,13 +1237,13 @@
         </div>
         <div class="form-group">
           <label for="cliente-endereco">Endereço (rua e bairro) *</label>
-          <input type="text" id="cliente-endereco" placeholder="Rua e bairro" />
+          <input type="text" id="cliente-endereco" placeholder="Rua e bairro" oninput="updateCartStepper()" />
         </div>
         <div id="grupo-entrega-detalhes" style="display: none;">
           <div class="address-details-grid">
             <div class="form-group" style="margin-top: 10px;">
               <label for="cliente-numero">Número *</label>
-              <input type="text" id="cliente-numero" placeholder="Ex: 142" />
+              <input type="text" id="cliente-numero" placeholder="Ex: 142" oninput="updateCartStepper()" />
             </div>
             <div class="form-group" style="margin-top: 10px;">
               <label for="cliente-referencia">Ponto de referência (opcional)</label>
@@ -1087,6 +1280,15 @@
         <span id="modal-total">R$ 0,00</span>
       </div>
       <button type="button" class="btn-whatsapp" onclick="sendWhatsApp()">Enviar pedido no WhatsApp</button>
+    </div>
+  </div>
+
+  <div id="great-choice-overlay" class="great-choice-overlay" aria-live="assertive" aria-hidden="true">
+    <div id="great-choice-particles" class="great-choice-particles"></div>
+    <div class="great-choice-box">
+      <div class="great-choice-emoji">🤩</div>
+      <div class="great-choice-title">Ótima Escolha!</div>
+      <button type="button" id="sound-toggle-btn" class="great-choice-sound-btn" onclick="toggleSound(event)">🔊 Som: Ligado</button>
     </div>
   </div>
 
@@ -1148,26 +1350,43 @@
     const menuItems = [
       { id: 1, category: "trio", badge: "Coxinha crocante", name: "COMBO TRIO AMIGOS TURBINADO", desc: "3 hambúrgueres suculentos + porção completa de fritas com ketchup, maionese, cheddar e bacon + coxinha crocante", price: 110.00, img: "./img/Combo%20Amigos%20Turbinado.jpg" },
       { id: 2, category: "trio", badge: "3 hambúrgueres", name: "COMBO TRIO IMPÉRIO", desc: "3 hambúrgueres suculentos + porção completa de fritas com ketchup, maionese, cheddar e bacon + porção de calabresa", price: 99.99, img: "./img/Combo%20Imperio%20Trio.jpg" },
-      { id: 3, category: "trio", badge: "Especial amigos", name: "COMBO TRIO AMIGOS SUPREMO", desc: "Hambúrgueres suculentos + batata frita completa com cheddar e bacon + anéis de cebola (onions) e porções", price: 119.99, img: "./img/Combo%20amigos%20Supremo.jpg" },
+      { id: 3, category: "trio", badge: "Especial amigos", name: "COMBO TRIO AMIGOS SUPREMO", desc: "Hambúrgueres suculentos + batata frita completa com cheddar e bacon + anéis de cebola (onions) e porções", price: 94.99, img: "./img/Combo%20amigos%20Supremo.jpg" },
       { id: 4, category: "casal", badge: "3 porções", name: "COMBO CASAL BRABO", desc: "2 hambúrgueres suculentos + porção de onions + fritas completa com ketchup, maionese, cheddar e bacon + calabresa", price: 89.99, img: "./img/Combo%20Casal%20Brabo.jpg" },
       { id: 5, category: "casal", badge: "Destaque bacon", name: "COMBO CASAL SUPREMO BACON", desc: "2 hambúrgueres bem suculentos de bacon + porção de fritas completa com ketchup, maionese, cheddar e bacon + coxinha", price: 84.99, img: "./img/Combo%20Casal%20Supremo%20Bacon.jpg" },
       { id: 6, category: "casal", badge: "Clássico", name: "COMBO CASAL SUCULENTO", desc: "2 hambúrgueres suculentos + porção de fritas completa com ketchup, maionese, cheddar e bacon + nuggets", price: 79.99, img: "./img/Combo%20Casal%20Suculento.jpg" },
-      { id: 7, category: "familia", badge: "Família", name: "COMBO FAMÍLIA SUPREMO", desc: "Hambúrgueres artesanais + batata frita completa com cheddar e bacon + porções variadas para a família", price: 149.99, img: "./img/COMBO%20FAMILIA%20SUPREMO.jpg" },
-      { id: 8, category: "familia", badge: "Turbinado", name: "COMBO FAMÍLIA TURBINADO", desc: "Hambúrgueres suculentos + porção completa de fritas com cheddar e bacon + porções crocantes", price: 159.99, img: "./img/COMBO%20FAMILIA%20TURBINADO.jpg" },
-      { id: 9, category: "familia", badge: "Mega porção", name: "COMBO FAMÍLIA MONSTRO", desc: "Combo família caprichado com hambúrgueres, batata completa com cheddar e bacon, calabresa e onions", price: 169.99, img: "./img/Combo%20Familia%20Monstro.jpg" }
+      { id: 7, category: "familia", badge: "Família", name: "COMBO FAMÍLIA SUPREMO", desc: "Hambúrgueres artesanais + batata frita completa com cheddar e bacon + porções variadas para a família", price: 124.99, img: "./img/COMBO%20FAMILIA%20SUPREMO.jpg" },
+      { id: 8, category: "familia", badge: "Turbinado", name: "COMBO FAMÍLIA TURBINADO", desc: "Hambúrgueres suculentos + porção completa de fritas com cheddar e bacon + porções crocantes", price: 139.99, img: "./img/COMBO%20FAMILIA%20TURBINADO.jpg" },
+      { id: 9, category: "familia", badge: "Mega porção", name: "COMBO FAMÍLIA MONSTRO", desc: "4 x salada + porção de fritas completa com cheddar e bacon, calabresa e onions", price: 119.99, img: "./img/Combo%20Familia%20Monstro.jpg" }
     ].map(item => ({ ...item, name: item.name.toUpperCase() }));
 
     const individualSandwiches = [
       { id: 101, category: "lanche", name: "IMPÉRIO BURG", desc: "Pão gergelim, hambúrguer 90 gramas, queijo e maionese especial", price: 19.99, img: "./img/Imp%C3%A9rio%20Burger.jpg" },
       { id: 102, category: "lanche", name: "IMPÉRIO SALADA", desc: "Pão gergelim, hambúrguer 90 gramas, alface, tomate, maionese e molho especial", price: 22.99, img: "./img/Logo%20Imperio.jpeg" },
-      { id: 103, category: "lanche", name: "IMPÉRIO BACON", desc: "Pão gergelim, hambúrguer 90 gramas, bacon, queijo e maionese especial", price: 24.99, img: "./img/Imp%C3%A9rio%20Bacon.jpg" }
+      { id: 103, category: "lanche", name: "IMPÉRIO BACON", desc: "Pão gergelim, hambúrguer 90 gramas, bacon, queijo e maionese especial", price: 24.99, img: "./img/Imp%C3%A9rio%20Bacon.jpg" },
+      { id: 104, category: "lanche", name: "IMPÉRIO CHEDDAR", desc: "Pão gergelim, hambúrguer 90 gramas, queijo, alface, tomate e molho cheddar", price: 23.99, img: "./img/Logo%20Imperio.jpeg" },
+      { id: 105, category: "lanche", name: "X IMPÉRIO", desc: "Pão gergelim, 2 carnes de 90 gramas cada, queijo, alface, tomate, onions, calabresa, bacon e molho especial", price: 34.99, img: "./img/Logo%20Imperio.jpeg" },
+      { id: 106, category: "lanche", name: "IMPÉRIO EGG", desc: "Pão gergelim, hambúrguer 90 gramas, queijo, alface, tomate, ovo e molho especial", price: 23.99, img: "./img/Logo%20Imperio.jpeg" },
+      { id: 107, category: "dog", name: "DOG UNIÃO", desc: "1 salsicha ao molho, purê de batata, ketchup, maionese e mostarda", price: 12.00, img: "./img/Logo%20Imperio.jpeg" },
+      { id: 108, category: "dog", name: "DOG UNIÃO 2.0", desc: "2 salsichas ao molho, purê de batata, batata palha, ketchup, maionese, mostarda e molho verde", price: 15.00, img: "./img/Logo%20Imperio.jpeg" },
+      { id: 109, category: "dog", name: "JD LAPENNA", desc: "2 salsichas ao molho, purê de batata, ketchup, maionese, molho verde, batata palha e milho", price: 16.00, img: "./img/Logo%20Imperio.jpeg" },
+      { id: 110, category: "dog", name: "JD NAIR", desc: "2 salsichas ao molho, purê de batata, ketchup, maionese, milho, vinagrete, calabresa e cheddar", price: 18.00, img: "./img/Logo%20Imperio.jpeg" },
+      { id: 111, category: "dog", name: "JD PANTANAL", desc: "2 salsichas ao molho, purê de batata, ketchup, maionese, milho, vinagrete, cheddar e bacon", price: 19.99, img: "./img/Logo%20Imperio.jpeg" },
+      { id: 112, category: "dog", name: "COMBO DOG UNIÃO (2 DOGS)", desc: "2 Dog União + porção de fritas com cheddar e bacon", price: 49.99, img: "./img/Logo%20Imperio.jpeg" },
+      { id: 113, category: "dog", name: "COMBO DOG UNIÃO (3 DOGS)", desc: "3 Dog União + porção de fritas com cheddar e bacon", price: 59.99, img: "./img/Logo%20Imperio.jpeg" },
+      { id: 114, category: "dog", name: "COMBO DOG UNIÃO (4 DOGS)", desc: "4 Dog União + porção de fritas com cheddar e bacon", price: 69.99, img: "./img/Logo%20Imperio.jpeg" }
+    ].map(item => ({ ...item, name: item.name.toUpperCase() }));
+
+    const drinkItems = [
+      { id: 201, group: "lata", sizeLabel: "Lata 350ml", name: "GUARANÁ LATA", desc: "Refrigerante Guaraná lata gelado", price: 7.00, img: "./img/Logo%20Imperio.jpeg" },
+      { id: 202, group: "lata", sizeLabel: "Lata 350ml", name: "COCA-COLA LATA", desc: "Refrigerante Coca-Cola lata gelado", price: 7.00, img: "./img/Logo%20Imperio.jpeg" },
+      { id: 203, group: "2l", sizeLabel: "Garrafa 2 Litros", name: "GUARANÁ 2 LITROS", desc: "Refrigerante Guaraná 2 litros gelado", price: 14.00, img: "./img/Logo%20Imperio.jpeg" },
+      { id: 204, group: "2l", sizeLabel: "Garrafa 2 Litros", name: "COCA-COLA 2 LITROS", desc: "Refrigerante Coca-Cola 2 litros gelado", price: 15.00, img: "./img/Logo%20Imperio.jpeg" },
+      { id: 205, group: "2l", sizeLabel: "Garrafa 2 Litros", name: "GUARANÁ TISS 2 LITROS", desc: "Refrigerante Guaraná Tiss 2 litros gelado", price: 8.00, img: "./img/Logo%20Imperio.jpeg" }
     ].map(item => ({ ...item, name: item.name.toUpperCase() }));
 
     const pizzeriaMenuItems = [...individualSandwiches, ...menuItems];
-    const allOrderableItems = [...menuItems, ...individualSandwiches];
+    const allOrderableItems = [...menuItems, ...individualSandwiches, ...drinkItems];
     const logoCandidates = ["./img/Logo%20Imperio.jpeg", "./img/Logo%20Imperio.jpg", "./img/Logo%20Imperio.png", "./img/logo%20imperio.jpeg", "./img/logo%20imperio.jpg"];
-
-    // Emojis de 1 ponto Unicode (mais compatíveis entre WhatsApp, Android, iOS e UTF-8)
     const ratingMeta = {
       1: { emoji: "😡", text: "1 estrela — Precisa melhorar" },
       2: { emoji: "😕", text: "2 estrelas — Regular" },
@@ -1183,18 +1402,14 @@
     let cart = loadCart();
     let currentCategory = "todos";
     let activeQuickChip = "todos";
+    let compactView = false;
+    let soundEnabled = true;
     let toastTimer = null;
     let deliveryState = { fee: 5.00, label: "União de Vila Nova / Lapena", detail: "União de Vila Nova e Lapena — R$ 5,00", distanceKm: null };
 
-    function getRatingMeta(stars) {
-      return ratingMeta[stars] || { emoji: "⭐", text: `${stars} estrelas` };
-    }
-    function escapeHtml(str) {
-      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-    }
-    function loadCart() {
-      try { const raw = localStorage.getItem(CART_STORAGE_KEY); const parsed = raw ? JSON.parse(raw) : {}; return parsed && typeof parsed === "object" ? parsed : {}; } catch (_) { return {}; }
-    }
+    function getRatingMeta(stars) { return ratingMeta[stars] || { emoji: "⭐", text: `${stars} estrelas` }; }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+    function loadCart() { try { const raw = localStorage.getItem(CART_STORAGE_KEY); const parsed = raw ? JSON.parse(raw) : {}; return parsed && typeof parsed === "object" ? parsed : {}; } catch (_) { return {}; } }
     function saveCart() { try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart)); } catch (_) {} }
     function saveLastOrderSnapshot() {
       try {
@@ -1223,10 +1438,84 @@
         if (snap.referencia) document.getElementById("cliente-referencia").value = snap.referencia;
         updateTotals();
         renderCartItems();
+        renderMenu();
         showToast("Último pedido carregado!");
       } catch (_) {}
     }
     function findOrderableItem(id) { return allOrderableItems.find(i => i.id == id); }
+
+    function toggleCompactView() {
+      compactView = !compactView;
+      const btn = document.getElementById("view-toggle-btn");
+      if (btn) {
+        btn.classList.toggle("compact", compactView);
+        btn.textContent = compactView ? "⊞ Grade grande" : "☰ Lista rápida";
+      }
+      renderMenu();
+    }
+
+    function surpriseOrder() {
+      const combo = menuItems[Math.floor(Math.random() * menuItems.length)];
+      const drink = drinkItems[Math.floor(Math.random() * drinkItems.length)];
+      addToCart(combo.id);
+      addToCart(drink.id);
+      showToast(`⚡ Surpresa: ${combo.name} + ${drink.name}`);
+      openCart();
+    }
+
+    function updateCartStepper() {
+      const hasItems = Object.keys(cart).length > 0;
+      const tipo = document.getElementById("tipo-entrega")?.value;
+      const nome = (document.getElementById("cliente-nome")?.value || "").trim();
+      const end = (document.getElementById("cliente-endereco")?.value || "").trim();
+      const num = (document.getElementById("cliente-numero")?.value || "").trim();
+      const addrOk = tipo === "Retirada" || (end.length > 2 && num.length > 0);
+      document.getElementById("step-1")?.classList.toggle("done", hasItems);
+      document.getElementById("step-2")?.classList.toggle("done", hasItems && addrOk);
+      document.getElementById("step-3")?.classList.toggle("done", hasItems && addrOk && nome.length > 0);
+    }
+
+    function toggleSound(e) {
+      if (e) e.stopPropagation();
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById("sound-toggle-btn");
+      if (btn) btn.textContent = soundEnabled ? "🔊 Som: Ligado" : "🔇 Som: Mudo";
+    }
+
+    function playChime() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + i * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.08 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.08);
+          osc.stop(ctx.currentTime + i * 0.08 + 0.38);
+        });
+      } catch (_) {}
+    }
+
+    function spawnSparks() {
+      const box = document.getElementById("great-choice-particles");
+      if (!box) return;
+      box.innerHTML = "";
+      for (let i = 0; i < 24; i++) {
+        const angle = (Math.PI * 2 * i) / 24;
+        const dist = 120 + Math.random() * 140;
+        const el = document.createElement("span");
+        el.className = "spark-particle";
+        el.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+        el.style.setProperty("--ty", `${Math.sin(angle) * dist}px`);
+        box.appendChild(el);
+      }
+    }
 
     function renderQuickChips() {
       const box = document.getElementById("quick-filters");
@@ -1235,7 +1524,8 @@
         { id: "todos", label: "Tudo" },
         { id: "bacon", label: "Com bacon" },
         { id: "ate90", label: "Até R$ 90" },
-        { id: "lanches", label: "Lanches avulsos" }
+        { id: "lanches", label: "Lanches avulsos" },
+        { id: "dogs", label: "Hot Dogs & Combos Dog" }
       ];
       box.innerHTML = chips.map(c => `<button type="button" class="chip-btn ${activeQuickChip === c.id ? "active" : ""}" onclick="setQuickChip('${c.id}')">${c.label}</button>`).join("");
     }
@@ -1261,63 +1551,64 @@
       `).join("");
     }
 
+    function renderDrinksMenu() {
+      const box = document.getElementById("drinks-menu-container");
+      const countEl = document.getElementById("drinks-count");
+      if (countEl) countEl.textContent = `${drinkItems.length} opções`;
+      if (!box) return;
+      const latas = drinkItems.filter(d => d.group === "lata");
+      const litros = drinkItems.filter(d => d.group === "2l");
+      const renderGroup = (title, tag, list) => `
+        <div class="drink-group-card">
+          <div class="drink-group-title">
+            <span>${escapeHtml(title)}</span>
+            <span class="count-pill" style="font-family: 'Plus Jakarta Sans', sans-serif;">${escapeHtml(tag)}</span>
+          </div>
+          ${list.map(d => `
+            <div class="drink-item-row">
+              <div>
+                <div class="drink-name">${escapeHtml(d.name)}</div>
+                <div class="drink-sub">${escapeHtml(d.desc)}</div>
+              </div>
+              <div class="drink-actions">
+                <span class="pizzeria-price">${formatBRL(d.price)}</span>
+                <button type="button" class="btn-add" style="padding: 8px 12px; font-size: 0.8rem;" onclick="addToCart(${d.id})">+ Adicionar</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      box.innerHTML = renderGroup("Refrigerante Lata", "350ml", latas) + renderGroup("Refrigerante 2 Litros", "Família", litros);
+    }
+
     function renderRatingVisual(rating, isPreview = false) {
       const activeScore = rating || selectedRating;
       const meta = getRatingMeta(activeScore);
-
       document.querySelectorAll("#stars-row .star-btn").forEach(btn => {
         const starVal = parseInt(btn.dataset.star || "0", 10);
         btn.classList.toggle("active", starVal <= selectedRating);
         btn.classList.toggle("preview", isPreview && starVal <= activeScore);
       });
-
       const txt = document.getElementById("rating-text");
-      if (txt) {
-        txt.textContent = isPreview
-          ? `${meta.text} (prévia — clique para fixar)`
-          : meta.text;
-        txt.classList.toggle("is-preview", isPreview);
-      }
-
+      if (txt) { txt.textContent = isPreview ? `${meta.text} (prévia — clique para fixar)` : meta.text; txt.classList.toggle("is-preview", isPreview); }
       const emojiEl = document.getElementById("rating-emoji-pop");
       if (emojiEl) {
         const changed = emojiEl.textContent !== meta.emoji;
         emojiEl.textContent = meta.emoji;
-        if (changed || isPreview) {
-          emojiEl.classList.remove("pop");
-          void emojiEl.offsetWidth;
-          emojiEl.classList.add("pop");
-          clearTimeout(emojiEl._popTimer);
-          emojiEl._popTimer = setTimeout(() => emojiEl.classList.remove("pop"), 240);
-        }
+        if (changed || isPreview) { emojiEl.classList.remove("pop"); void emojiEl.offsetWidth; emojiEl.classList.add("pop"); clearTimeout(emojiEl._popTimer); emojiEl._popTimer = setTimeout(() => emojiEl.classList.remove("pop"), 240); }
       }
     }
-    function setRating(stars) {
-      selectedRating = stars;
-      hoverRating = null;
-      renderRatingVisual(selectedRating, false);
-    }
+    function setRating(stars) { selectedRating = stars; hoverRating = null; renderRatingVisual(selectedRating, false); }
     function initInteractiveRating() {
       const row = document.getElementById("stars-row");
       if (!row || row.dataset.hoverBound) return;
       row.dataset.hoverBound = "1";
-
       row.querySelectorAll(".star-btn").forEach(btn => {
         const val = parseInt(btn.dataset.star || "0", 10);
-        btn.addEventListener("mouseenter", () => {
-          hoverRating = val;
-          renderRatingVisual(val, true);
-        });
-        btn.addEventListener("focus", () => {
-          hoverRating = val;
-          renderRatingVisual(val, true);
-        });
+        btn.addEventListener("mouseenter", () => { hoverRating = val; renderRatingVisual(val, true); });
+        btn.addEventListener("focus", () => { hoverRating = val; renderRatingVisual(val, true); });
       });
-
-      row.addEventListener("mouseleave", () => {
-        hoverRating = null;
-        renderRatingVisual(selectedRating, false);
-      });
+      row.addEventListener("mouseleave", () => { hoverRating = null; renderRatingVisual(selectedRating, false); });
     }
 
     function renderPostRatingRow(kind, value, isPreview = false) {
@@ -1326,39 +1617,19 @@
       const selectedVal = isService ? postServiceRating : postFoodRating;
       const activeScore = value || selectedVal;
       const meta = getRatingMeta(activeScore);
-
       document.querySelectorAll(selector).forEach(btn => {
         const n = parseInt(btn.dataset.pstar || btn.dataset.fstar || "0", 10);
         btn.classList.toggle("active", n <= selectedVal);
         btn.classList.toggle("preview", isPreview && n <= activeScore);
       });
-
       const lbl = document.getElementById(isService ? "post-service-label" : "post-food-label");
-      if (lbl) {
-        lbl.textContent = isPreview ? `${activeScore} ${activeScore === 1 ? "estrela" : "estrelas"} (prévia)` : `${selectedVal} ${selectedVal === 1 ? "estrela" : "estrelas"}`;
-        lbl.classList.toggle("is-preview", isPreview);
-      }
-
+      if (lbl) { lbl.textContent = isPreview ? `${activeScore} ${activeScore === 1 ? "estrela" : "estrelas"} (prévia)` : `${selectedVal} ${selectedVal === 1 ? "estrela" : "estrelas"}`; lbl.classList.toggle("is-preview", isPreview); }
       const emoji = document.getElementById(isService ? "post-service-emoji" : "post-food-emoji");
-      if (emoji) {
-        emoji.textContent = meta.emoji;
-        emoji.classList.remove("pop");
-        void emoji.offsetWidth;
-        emoji.classList.add("pop");
-        clearTimeout(emoji._t);
-        emoji._t = setTimeout(() => emoji.classList.remove("pop"), 220);
-      }
+      if (emoji) { emoji.textContent = meta.emoji; emoji.classList.remove("pop"); void emoji.offsetWidth; emoji.classList.add("pop"); clearTimeout(emoji._t); emoji._t = setTimeout(() => emoji.classList.remove("pop"), 220); }
     }
-    function setPostRating(kind, val) {
-      if (kind === "service") postServiceRating = val;
-      else postFoodRating = val;
-      renderPostRatingRow(kind, val, false);
-    }
+    function setPostRating(kind, val) { if (kind === "service") postServiceRating = val; else postFoodRating = val; renderPostRatingRow(kind, val, false); }
     function initPostRatingHover() {
-      [
-        { kind: "service", id: "post-service-stars", attr: "pstar" },
-        { kind: "food", id: "post-food-stars", attr: "fstar" }
-      ].forEach(cfg => {
+      [{ kind: "service", id: "post-service-stars", attr: "pstar" }, { kind: "food", id: "post-food-stars", attr: "fstar" }].forEach(cfg => {
         const row = document.getElementById(cfg.id);
         if (!row || row.dataset.hoverBound) return;
         row.dataset.hoverBound = "1";
@@ -1367,35 +1638,18 @@
           btn.addEventListener("mouseenter", () => renderPostRatingRow(cfg.kind, val, true));
           btn.addEventListener("focus", () => renderPostRatingRow(cfg.kind, val, true));
         });
-        row.addEventListener("mouseleave", () => {
-          const cur = cfg.kind === "service" ? postServiceRating : postFoodRating;
-          renderPostRatingRow(cfg.kind, cur, false);
-        });
+        row.addEventListener("mouseleave", () => { const cur = cfg.kind === "service" ? postServiceRating : postFoodRating; renderPostRatingRow(cfg.kind, cur, false); });
       });
     }
-    function openPostOrderReview() {
-      renderPostRatingRow("service", postServiceRating, false);
-      renderPostRatingRow("food", postFoodRating, false);
-      document.getElementById("post-order-backdrop")?.classList.add("open");
-    }
+    function openPostOrderReview() { renderPostRatingRow("service", postServiceRating, false); renderPostRatingRow("food", postFoodRating, false); document.getElementById("post-order-backdrop")?.classList.add("open"); }
     function closePostOrder() { document.getElementById("post-order-backdrop")?.classList.remove("open"); }
     function closePostOrderOutside(e) { if (e.target.id === "post-order-backdrop") closePostOrder(); }
-
     function submitPostOrderReview() {
       const nome = (document.getElementById("cliente-nome")?.value || "").trim() || "Cliente";
       const comment = (document.getElementById("post-comment")?.value || "").trim();
       const sMeta = getRatingMeta(postServiceRating);
       const fMeta = getRatingMeta(postFoodRating);
-
-      savePrivateFeedbackEntry({
-        date: new Date().toLocaleString("pt-BR"),
-        name: nome,
-        stars: Math.round((postServiceRating + postFoodRating) / 2),
-        serviceStars: postServiceRating,
-        foodStars: postFoodRating,
-        suggestion: `Atendimento: ${sMeta.emoji} ${postServiceRating}/5 | Lanche: ${fMeta.emoji} ${postFoodRating}/5${comment ? " — " + comment : ""}`
-      });
-
+      savePrivateFeedbackEntry({ date: new Date().toLocaleString("pt-BR"), name: nome, stars: Math.round((postServiceRating + postFoodRating) / 2), suggestion: `Atendimento: ${postServiceRating}/5 | Lanche: ${postFoodRating}/5${comment ? " — " + comment : ""}` });
       let msg = `*Avaliação Pós-Pedido — Império Lanches*\n\n*Cliente:* ${nome}\n*Atendimento:* ${sMeta.emoji} ${postServiceRating}/5\n*Lanche / Combo:* ${fMeta.emoji} ${postFoodRating}/5\n`;
       if (comment) msg += `*Comentário:* ${comment}\n`;
       document.getElementById("post-comment").value = "";
@@ -1404,9 +1658,21 @@
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     }
 
-    function savePrivateFeedbackEntry(entry) {
-      try { const raw = localStorage.getItem(PRIVATE_FEEDBACK_KEY); const list = raw ? JSON.parse(raw) : []; list.unshift(entry); localStorage.setItem(PRIVATE_FEEDBACK_KEY, JSON.stringify(list.slice(0, 100))); } catch (_) {}
+    function showGreatChoice(callback) {
+      const el = document.getElementById("great-choice-overlay");
+      if (!el) { if (callback) callback(); return; }
+      spawnSparks();
+      playChime();
+      el.classList.add("show");
+      el.setAttribute("aria-hidden", "false");
+      setTimeout(() => {
+        el.classList.remove("show");
+        el.setAttribute("aria-hidden", "true");
+        if (callback) callback();
+      }, 1850);
     }
+
+    function savePrivateFeedbackEntry(entry) { try { const raw = localStorage.getItem(PRIVATE_FEEDBACK_KEY); const list = raw ? JSON.parse(raw) : []; list.unshift(entry); localStorage.setItem(PRIVATE_FEEDBACK_KEY, JSON.stringify(list.slice(0, 100))); } catch (_) {} }
     function sendFeedback() {
       const nome = (document.getElementById("sugestao-nome").value || "").trim() || "Não informado";
       const sugestao = (document.getElementById("sugestao-texto").value || "").trim();
@@ -1419,48 +1685,23 @@
       showToast(`${meta.emoji} Avaliação pronta para envio no WhatsApp!`);
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     }
-    function openAdminModal() {
-      document.getElementById("admin-pin-input").value = "";
-      document.getElementById("admin-auth-box").style.display = "block";
-      document.getElementById("admin-entries-box").style.display = "none";
-      document.getElementById("admin-backdrop").classList.add("open");
-    }
+    function openAdminModal() { document.getElementById("admin-pin-input").value = ""; document.getElementById("admin-auth-box").style.display = "block"; document.getElementById("admin-entries-box").style.display = "none"; document.getElementById("admin-backdrop").classList.add("open"); }
     function closeAdminModal() { document.getElementById("admin-backdrop").classList.remove("open"); }
     function closeAdminOutside(e) { if (e.target.id === "admin-backdrop") closeAdminModal(); }
-    function unlockAdminList() {
-      if (document.getElementById("admin-pin-input").value.trim() !== ADMIN_PIN) { alert("PIN incorreto."); return; }
-      document.getElementById("admin-auth-box").style.display = "none";
-      document.getElementById("admin-entries-box").style.display = "block";
-      renderAdminEntries();
-    }
+    function unlockAdminList() { if (document.getElementById("admin-pin-input").value.trim() !== ADMIN_PIN) { alert("PIN incorreto."); return; } document.getElementById("admin-auth-box").style.display = "none"; document.getElementById("admin-entries-box").style.display = "block"; renderAdminEntries(); }
     function renderAdminEntries() {
       const box = document.getElementById("admin-entries-list");
       let list = [];
       try { const raw = localStorage.getItem(PRIVATE_FEEDBACK_KEY); list = raw ? JSON.parse(raw) : []; } catch (_) { list = []; }
       if (!list.length) { box.innerHTML = `<p style="color: var(--muted); font-size: 0.88rem; padding: 10px 0;">Nenhuma avaliação ou sugestão registrada neste navegador ainda.</p>`; return; }
-      box.innerHTML = list.map(item => {
-        const meta = getRatingMeta(item.stars || 5);
-        return `<div class="admin-entry"><div class="admin-entry-top"><span>${meta.emoji} ${"★".repeat(item.stars || 5)} (${item.stars || 5}/5) • ${escapeHtml(item.name || "Cliente")}</span><span style="color: var(--muted); font-weight: 500;">${escapeHtml(item.date || "")}</span></div><div class="admin-entry-msg">${escapeHtml(item.suggestion || "")}</div></div>`;
-      }).join("");
+      box.innerHTML = list.map(item => { const meta = getRatingMeta(item.stars || 5); return `<div class="admin-entry"><div class="admin-entry-top"><span>${meta.emoji} ${"★".repeat(item.stars || 5)} (${item.stars || 5}/5) • ${escapeHtml(item.name || "Cliente")}</span><span style="color: var(--muted); font-weight: 500;">${escapeHtml(item.date || "")}</span></div><div class="admin-entry-msg">${escapeHtml(item.suggestion || "")}</div></div>`; }).join("");
     }
     function clearAdminEntries() { try { localStorage.removeItem(PRIVATE_FEEDBACK_KEY); } catch (_) {} renderAdminEntries(); showToast("Histórico local limpo"); }
 
     function formatBRL(val) { return val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
-    function showToast(text) {
-      const toast = document.getElementById("toast");
-      toast.textContent = text;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
-    }
+    function showToast(text) { const toast = document.getElementById("toast"); toast.textContent = text; toast.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2000); }
     function toggleWaPopover() { document.getElementById("wa-popover").classList.toggle("open"); }
-    function tryLogoFallback(imgEl) {
-      const next = parseInt(imgEl.dataset.fallbackAttempt || "0", 10) + 1;
-      if (next < logoCandidates.length) { imgEl.dataset.fallbackAttempt = String(next); imgEl.src = logoCandidates[next]; return; }
-      imgEl.style.display = "none";
-      const fallback = document.getElementById("logo-fallback");
-      if (fallback) fallback.style.display = "flex";
-    }
+    function tryLogoFallback(imgEl) { const next = parseInt(imgEl.dataset.fallbackAttempt || "0", 10) + 1; if (next < logoCandidates.length) { imgEl.dataset.fallbackAttempt = String(next); imgEl.src = logoCandidates[next]; return; } imgEl.style.display = "none"; const fallback = document.getElementById("logo-fallback"); if (fallback) fallback.style.display = "flex"; }
     function initCardSpotlight() {
       const canTilt = window.matchMedia("(hover: hover) and (pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       document.querySelectorAll(".card").forEach(card => {
@@ -1472,11 +1713,7 @@
           const py = (e.clientY - rect.top) / rect.height;
           card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
           card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
-          if (canTilt) {
-            const rotY = (px - 0.5) * 8;
-            const rotX = (0.5 - py) * 7;
-            card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-6px)`;
-          }
+          if (canTilt && !compactView) { const rotY = (px - 0.5) * 8; const rotX = (0.5 - py) * 7; card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-6px)`; }
         });
         card.addEventListener("mouseleave", () => { card.style.removeProperty("--mx"); card.style.removeProperty("--my"); card.style.transform = ""; });
       });
@@ -1484,58 +1721,36 @@
     function initBackgroundMotion() {
       const video = document.getElementById("bg-video");
       const slides = Array.from(document.querySelectorAll(".bg-slide"));
-      if (video) {
-        video.addEventListener("loadeddata", () => { video.classList.add("active"); slides.forEach(s => s.classList.remove("active")); });
-        video.addEventListener("error", () => { video.classList.remove("active"); if (slides[0]) slides[0].classList.add("active"); });
-      }
-      if (slides.length > 1) {
-        let idx = 0;
-        setInterval(() => { if (video && video.classList.contains("active")) return; slides[idx].classList.remove("active"); idx = (idx + 1) % slides.length; slides[idx].classList.add("active"); }, 5500);
-      }
+      if (video) { video.addEventListener("loadeddata", () => { video.classList.add("active"); slides.forEach(s => s.classList.remove("active")); }); video.addEventListener("error", () => { video.classList.remove("active"); if (slides[0]) slides[0].classList.add("active"); }); }
+      if (slides.length > 1) { let idx = 0; setInterval(() => { if (video && video.classList.contains("active")) return; slides[idx].classList.remove("active"); idx = (idx + 1) % slides.length; slides[idx].classList.add("active"); }, 5500); }
     }
-    function getCandidatePaths(basePath) {
-      const c = [basePath];
-      if (basePath.endsWith(".jpg")) c.push(basePath.slice(0, -4) + ".jpeg", basePath.slice(0, -4) + ".png", basePath.slice(0, -4) + ".JPG");
-      else if (basePath.endsWith(".jpeg")) c.push(basePath.slice(0, -5) + ".jpg", basePath.slice(0, -5) + ".png");
-      return c;
-    }
-    function tryFallbackImage(imgEl, originalPath, altText) {
-      const next = parseInt(imgEl.dataset.fallbackAttempt || "0", 10) + 1;
-      const c = getCandidatePaths(originalPath);
-      if (next < c.length) { imgEl.dataset.fallbackAttempt = String(next); imgEl.src = c[next]; return; }
-      handleImageError(imgEl, originalPath, altText);
-    }
-    function handleImageError(imgEl, imgPath, altText) {
-      const wrap = imgEl.parentElement;
-      if (!wrap) return;
-      if (imgEl.classList.contains("pizzeria-thumb")) { imgEl.src = "./img/Logo%20Imperio.jpeg"; imgEl.onerror = null; return; }
-      imgEl.remove();
-      const box = document.createElement("div");
-      box.className = "img-placeholder";
-      box.innerHTML = `<strong>${escapeHtml(altText)}</strong><span>Arquivo não encontrado em:</span><code>${escapeHtml(imgPath)}</code>`;
-      wrap.appendChild(box);
-    }
+    function getCandidatePaths(basePath) { const c = [basePath]; if (basePath.endsWith(".jpg")) c.push(basePath.slice(0, -4) + ".jpeg", basePath.slice(0, -4) + ".png", basePath.slice(0, -4) + ".JPG"); else if (basePath.endsWith(".jpeg")) c.push(basePath.slice(0, -5) + ".jpg", basePath.slice(0, -5) + ".png"); return c; }
+    function tryFallbackImage(imgEl, originalPath, altText) { const next = parseInt(imgEl.dataset.fallbackAttempt || "0", 10) + 1; const c = getCandidatePaths(originalPath); if (next < c.length) { imgEl.dataset.fallbackAttempt = String(next); imgEl.src = c[next]; return; } handleImageError(imgEl, originalPath, altText); }
+    function handleImageError(imgEl, imgPath, altText) { const wrap = imgEl.parentElement; if (!wrap) return; if (imgEl.classList.contains("pizzeria-thumb")) { imgEl.src = "./img/Logo%20Imperio.jpeg"; imgEl.onerror = null; return; } imgEl.remove(); const box = document.createElement("div"); box.className = "img-placeholder"; box.innerHTML = `<strong>${escapeHtml(altText)}</strong><span>Arquivo não encontrado em:</span><code>${escapeHtml(imgPath)}</code>`; wrap.appendChild(box); }
 
     function renderMenu() {
       const container = document.getElementById("menu-container");
       const searchTerm = (document.getElementById("search-input").value || "").toLowerCase().trim();
-      const source = activeQuickChip === "lanches" ? individualSandwiches : menuItems;
+      let source = menuItems;
+      let heading = "Combos em destaque";
+      if (currentCategory === "dog" || activeQuickChip === "dogs") {
+        source = individualSandwiches.filter(i => i.category === "dog");
+        heading = "Hot Dogs & Combos Dog";
+      } else if (activeQuickChip === "lanches") {
+        source = individualSandwiches.filter(i => i.category === "lanche");
+        heading = "Lanches avulsos";
+      }
       const filtered = source.filter(item => {
-        const matchCat = activeQuickChip === "lanches" || currentCategory === "todos" || item.category === currentCategory;
-        const matchChip = activeQuickChip === "todos" || activeQuickChip === "lanches"
-          || (activeQuickChip === "bacon" && (item.name + " " + item.desc).toLowerCase().includes("bacon"))
-          || (activeQuickChip === "ate90" && item.price <= 90);
+        const isSpecialView = currentCategory === "dog" || activeQuickChip === "lanches" || activeQuickChip === "dogs";
+        const matchCat = isSpecialView || currentCategory === "todos" || item.category === currentCategory;
+        const matchChip = activeQuickChip === "todos" || isSpecialView || (activeQuickChip === "bacon" && (item.name + " " + item.desc).toLowerCase().includes("bacon")) || (activeQuickChip === "ate90" && item.price <= 90);
         const matchSearch = !searchTerm || item.name.toLowerCase().includes(searchTerm) || item.desc.toLowerCase().includes(searchTerm);
         return matchCat && matchChip && matchSearch;
       });
       if (filtered.length === 0) { container.innerHTML = `<p style="color: var(--muted); padding: 24px 0;">Nenhum item encontrado nessa categoria ou busca.</p>`; return; }
-      const heading = activeQuickChip === "lanches" ? "Lanches avulsos" : "Combos em destaque";
       container.innerHTML = `
-        <div class="section-head">
-          <h2 class="section-title">${heading}</h2>
-          <span class="count-pill">${filtered.length} ${filtered.length === 1 ? "opção" : "opções"}</span>
-        </div>
-        <div class="grid">
+        <div class="section-head"><h2 class="section-title">${heading}</h2><span class="count-pill">${filtered.length} ${filtered.length === 1 ? "opção" : "opções"}</span></div>
+        <div class="grid ${compactView ? "compact-grid" : ""}">
           ${filtered.map(item => `
             <article class="card">
               <div class="img-wrap" onclick="openDetail(${item.id})">
@@ -1546,13 +1761,10 @@
               </div>
               <div class="card-body">
                 <div>
-                  <h3 class="card-title" onclick="openDetail(${item.id})">${escapeHtml(item.name)}</h3>
+                  <h3 class="card-title" onclick="openDetail(${item.id})">${escapeHtml(item.name)} ${cart[item.id] ? `<span class="card-qty-pill">${cart[item.id]}x</span>` : ""}</h3>
                   <p class="card-desc">${escapeHtml(item.desc)}</p>
                 </div>
-                <div class="card-bottom">
-                  <div class="price-box"><span class="price-label">Valor</span><span class="price">${formatBRL(item.price)}</span></div>
-                  <button type="button" class="btn-add" onclick="addToCart(${item.id})">+ Adicionar</button>
-                </div>
+                <div class="card-bottom"><div class="price-box"><span class="price-label">Valor</span><span class="price">${formatBRL(item.price)}</span></div><button type="button" class="btn-add" onclick="addToCart(${item.id})">+ Adicionar</button></div>
               </div>
             </article>
           `).join("")}
@@ -1564,14 +1776,9 @@
     function renderDetailUpsell(currentItem) {
       const slot = document.getElementById("detail-upsell");
       if (!slot) return;
-      const suggestion = individualSandwiches.find(s => s.id !== currentItem.id) || menuItems[0];
+      const suggestion = drinkItems.find(d => d.id === 203) || individualSandwiches.find(s => s.id !== currentItem.id);
       if (!suggestion) { slot.innerHTML = ""; return; }
-      slot.innerHTML = `
-        <div class="upsell-box">
-          <div><strong>Combina com o pedido: ${escapeHtml(suggestion.name)}</strong><small>${formatBRL(suggestion.price)} — adicionar junto</small></div>
-          <button type="button" class="btn-add" style="padding: 8px 12px; font-size: 0.78rem;" onclick="addToCart(${suggestion.id}); showToast('Extra adicionado!');">+ Extra</button>
-        </div>
-      `;
+      slot.innerHTML = `<div class="upsell-box"><div><strong>Combina com o pedido: ${escapeHtml(suggestion.name)}</strong><small>${formatBRL(suggestion.price)} — adicionar bebida</small></div><button type="button" class="btn-add" style="padding: 8px 12px; font-size: 0.78rem;" onclick="addToCart(${suggestion.id}); showToast('Bebida adicionada!');">+ Bebida</button></div>`;
     }
     function openDetail(id) {
       const item = findOrderableItem(id);
@@ -1591,8 +1798,8 @@
     function closeDetail() { document.getElementById("detail-backdrop").classList.remove("open"); }
     function closeDetailOutside(e) { if (e.target.id === "detail-backdrop") closeDetail(); }
     function filterCategory(cat, btn) { currentCategory = cat; activeQuickChip = "todos"; renderQuickChips(); document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderMenu(); }
-    function addToCart(id) { cart[id] = (cart[id] || 0) + 1; saveCart(); const item = findOrderableItem(id); updateTotals(); if (item) showToast(`Adicionado: ${item.name}`); }
-    function changeQty(id, delta) { if (!cart[id]) return; cart[id] += delta; if (cart[id] <= 0) delete cart[id]; saveCart(); updateTotals(); renderCartItems(); }
+    function addToCart(id) { cart[id] = (cart[id] || 0) + 1; saveCart(); const item = findOrderableItem(id); updateTotals(); renderMenu(); if (item) showToast(`Adicionado: ${item.name}`); }
+    function changeQty(id, delta) { if (!cart[id]) return; cart[id] += delta; if (cart[id] <= 0) delete cart[id]; saveCart(); updateTotals(); renderCartItems(); renderMenu(); }
     function normalizeText(text) { return (text || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
     function isFixedFeeNeighborhood(normalizedBairro) { return normalizedBairro.includes("uniao de vila nova") || normalizedBairro.includes("vila nova uniao") || normalizedBairro.includes("lapena"); }
     function formatCepInput() { const input = document.getElementById("cliente-cep"); let digits = input.value.replace(/\D/g, "").slice(0, 8); if (digits.length > 5) digits = digits.slice(0, 5) + "-" + digits.slice(5); input.value = digits; }
@@ -1630,6 +1837,7 @@
       document.getElementById("taxa-entrega-valor").textContent = formatBRL(delivery.fee);
       document.getElementById("fee-status-text").textContent = delivery.detail;
       document.getElementById("modal-total").textContent = formatBRL(grandTotal);
+      updateCartStepper();
     }
     function renderCartItems() {
       const container = document.getElementById("cart-items"), ids = Object.keys(cart);
@@ -1669,10 +1877,18 @@
       }
       msg += `\n*Itens:*\n${linhasItens}\n*Subtotal:* ${formatBRL(subtotal)}\n*Taxa de entrega:* ${formatBRL(delivery.fee)}\n*Total:* ${formatBRL(total)}\n*Pagamento:* ${pagamento}\n`;
       if (obs) msg += `*Observações:* ${obs}\n`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
       closeCart();
-      setTimeout(openPostOrderReview, 450);
+      showGreatChoice(() => {
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+        setTimeout(openPostOrderReview, 450);
+      });
     }
+    window.addEventListener("scroll", () => {
+      const el = document.getElementById("scroll-progress");
+      if (!el) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      el.style.width = `${max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0}%`;
+    }, { passive: true });
     document.addEventListener("visibilitychange", () => { const video = document.getElementById("bg-video"); if (!video) return; if (document.hidden) video.pause(); else video.play().catch(() => {}); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") { closeCart(); closeDetail(); closeAdminModal(); closePostOrder(); document.getElementById("wa-popover").classList.remove("open"); } });
     initBackgroundMotion();
@@ -1681,6 +1897,7 @@
     renderQuickChips();
     renderMenu();
     renderPizzeriaMenu();
+    renderDrinksMenu();
     updateTotals();
   </script>
 </body>
